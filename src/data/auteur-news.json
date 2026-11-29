@@ -1094,5 +1094,35 @@
     "weiboUrl": "https://m.weibo.cn/detail/RttW84Jfv",
     "weiboLabel": "微博·爱看剧的小马达",
     "summaryEn": "\"Drishyam 3\" is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-35688562-first-resource",
+    "filmId": "movie-douban-35688562",
+    "publishedAt": "2026-11-29T14:33:02+08:00",
+    "sourcePublishedAt": "2026-11-29T14:33:02+08:00",
+    "date": "2026-11-29",
+    "kind": "release",
+    "summary": "《白色蜗牛 White Snail》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RtCAVo6Ra",
+    "weiboUrl": "https://m.weibo.cn/detail/RtCAVo6Ra",
+    "weiboLabel": "微博·OtisMilburn_",
+    "summaryEn": "White Snail is now available to stream."
+  },
+  {
+    "id": "movie-peek-movie-douban-37342650-first-resource",
+    "filmId": "movie-douban-37342650",
+    "publishedAt": "2026-11-29T13:01:28+08:00",
+    "sourcePublishedAt": "2026-11-29T13:01:28+08:00",
+    "date": "2026-11-29",
+    "kind": "release",
+    "summary": "《逝去的孩子 El niño》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RtBZL0Awv",
+    "weiboUrl": "https://m.weibo.cn/detail/RtBZL0Awv",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "El niño is now available to stream."
   }
 ]

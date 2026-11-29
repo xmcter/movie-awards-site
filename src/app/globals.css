@@ -61,7 +61,20 @@ html {
 body {
   @apply bg-cinema-bg text-cinema-text antialiased;
   min-height: 100vh;
+  font-size: 16px;
+  overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+/* Phone type floor (2026-11-29). Card copy uses text-sm, badges use text-xs / text-[10px].
+   iPad is handled by the tablet block below; wide mouse screens keep Tailwind defaults. */
+@media (max-width: 699px) {
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\],
+  .text-\[12px\] { font-size: 13px; line-height: 1.35; }
+  .text-xs { font-size: 13px; }
+  .text-sm { font-size: 16px; }
 }
 
 ::selection {
@@ -81,7 +94,8 @@ body {
  * 在 11-25 上调一档后再抬半档：正文/列表 17–18px，说明 16–17px，徽标 ≥14px。
  * 手机 (<700px) 与鼠标桌面 (>1200px) 不变。sm: 变体在 ≥700px 触屏同样生效。 */
 @media (min-width: 700px) and (max-width: 1200px), (min-width: 700px) and (pointer: coarse) {
-  .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 14px; }
+  body { font-size: 18px; }
+  .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\] { font-size: 14px; line-height: 1.35; }
   .text-xs { font-size: 15px; }
   .text-sm { font-size: 17px; }
   .text-base { font-size: 18px; }
@@ -121,3 +135,58 @@ body {
 html.theme-day .rc-totop { box-shadow: 0 2px 4px rgba(20, 23, 28, .06), 0 14px 36px rgba(20, 23, 28, .10), inset 0 0 0 .5px rgba(0, 0, 0, .08); }
 @media (prefers-reduced-motion: reduce) { .rc-totop { transition: none; } }
 @media print { .rc-totop { display: none !important; } }
+
+/* Touch targets on phone and iPad. Download/quark controls keep their markup; only the hit box grows.
+   Do not retarget every .w-10 — film posters use that class. */
+@media (pointer: coarse), (max-width: 744px) {
+  button,
+  header a,
+  a.inline-flex,
+  .min-h-10 {
+    min-height: 44px;
+  }
+  header a {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  button.min-w-10,
+  a.min-w-10,
+  button.w-10,
+  a.w-10 {
+    min-width: 44px;
+  }
+  button.h-10.w-10,
+  a.h-10.w-10 {
+    width: 44px;
+    height: 44px;
+  }
+  input[type="search"],
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  [data-owner-quark] a,
+  footer a,
+  li > a,
+  .flex-wrap > a {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  button,
+  a.inline-flex {
+    min-width: 44px;
+  }
+}
+.prose table,
+article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}

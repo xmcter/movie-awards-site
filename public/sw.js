@@ -9,7 +9,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'v15-20261127-ipad-type';
+var CACHE_VERSION = 'v16-20261129-type';
 var SHELL_CACHE = 'news-shell-' + CACHE_VERSION;
 var STATIC_CACHE = 'news-static-' + CACHE_VERSION;
 

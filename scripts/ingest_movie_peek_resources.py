@@ -109,6 +109,7 @@ def clean_title(value):
     value = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片)\s*$", "", value)
     # 「片名 : 导演」是资源站粘贴，不是片名词。英文冒号副标题（含拉丁字母）保留。
     value = re.sub(r"\s+[:：]\s*(?!.*[A-Za-z])[^:：]{1,12}\s*[:：]?\s*$", "", value)
+    value = re.sub(r"\s*\+\s*$", "", value)  # split at " 4K" leaves "片名 +" residue
     return re.sub(r"\s+", " ", value).strip(" :：")
 
 

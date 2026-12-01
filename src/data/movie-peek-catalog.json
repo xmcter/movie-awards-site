@@ -1883,6 +1883,41 @@
       "streaming": [],
       "poster": "/posters/movie-douban-37342650.jpg",
       "synopsisEn": "Adapted from Fernando Aramburu's novel of the same name and inspired by real events. After a gas explosion at a school in the Basque Country in the 1980s, a mother struggles to rebuild her life while a grandfather remains in denial."
+    },
+    {
+      "id": "movie-douban-36806762",
+      "title": "鲸落",
+      "year": 2026,
+      "synopsis": "杰伊（奥斯汀·艾布拉姆斯 饰）的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条生路。当逃生的希望只剩最后一口气，他能否在心跳归零之前，重返海面？",
+      "directors": [
+        "布莱恩·达菲尔德"
+      ],
+      "cast": [
+        "奥斯汀·艾布拉姆斯",
+        "乔什·布洛林",
+        "伊丽莎白·苏",
+        "简·利维",
+        "埃米莉·拉德",
+        "约翰·奥提兹",
+        "马克·梅洛罗",
+        "尼古拉斯·古尔德",
+        "萨姆·斯科尔尼克",
+        "格雷森·保罗·索洛米内",
+        "萨姆·弗兰尼奇",
+        "劳雷尔·莱恩·鲍恩"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚",
+        "冒险"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-36806762.jpg",
+      "runtime": 106,
+      "synopsisEn": "Jay (Austin Abrams) has a father obsessed with the sea, yet their relationship has grown increasingly distant. After his father dies, Jay goes diving off the Central California coast to find his father's remains, only to be swallowed by a giant sperm whale. Inside the dark, cramped, slimy belly of the whale, his oxygen will last just one hour. Every passing second eats away at his chances of survival — no rescue, no way back. The dead silence of the deep at 50 stories down and the crushing pressure inside the beast close in around him like a suffocating net of death; Jay must race time and fight his fear to carve out a path to life. With his only hope of escape down to a final breath, can he make it back to the surface before his heart stops?"
     }
   ],
   "ceremonies": []

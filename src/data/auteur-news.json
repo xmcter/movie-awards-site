@@ -1124,5 +1124,20 @@
     "weiboUrl": "https://m.weibo.cn/detail/RtBZL0Awv",
     "weiboLabel": "微博·华坚冯力士v",
     "summaryEn": "El niño is now available to stream."
+  },
+  {
+    "id": "movie-peek-movie-douban-36806762-first-resource",
+    "filmId": "movie-douban-36806762",
+    "publishedAt": "2026-11-30T22:49:59+08:00",
+    "sourcePublishedAt": "2026-11-30T22:49:59+08:00",
+    "date": "2026-12-01",
+    "kind": "release",
+    "summary": "《鲸落》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RtPh8lHiq",
+    "weiboUrl": "https://m.weibo.cn/detail/RtPh8lHiq",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "Whalefall is now available to stream."
   }
 ]

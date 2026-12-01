@@ -235,6 +235,8 @@ MANUAL_REJECT_IDS = {
     "focker-in-law": "wrong MotN data",
     "fraggle-rock-a-holiday-gift": "series special, not a feature film",
     "gabriel-iglesias-legend-of-fluffy": "wrong MotN data: 2026-12-24 date belongs to Lone Star Fluffy; Legend of Fluffy premiered Jan 2025 and already streams",
+    "love-is-blind-the-reunion": "reality TV reunion special, not a film (2026-12-01)",
+    "the-gift-fantaisie-impromptu": "wrong MotN data: title 83132023 is the Korean series Gift (Dec 5); film's Netflix date unverified (2026-12-01)",
 }
 
 

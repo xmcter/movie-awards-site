@@ -1139,5 +1139,33 @@
     "weiboUrl": "https://m.weibo.cn/detail/RtPh8lHiq",
     "weiboLabel": "微博·华坚冯力士v",
     "summaryEn": "Whalefall is now available to stream."
+  },
+  {
+    "id": "movie-peek-movie-douban-37487816-first-resource",
+    "filmId": "movie-douban-37487816",
+    "publishedAt": "2026-12-01T21:06:57+08:00",
+    "sourcePublishedAt": "2026-12-01T21:06:57+08:00",
+    "date": "2026-12-01",
+    "kind": "release",
+    "summary": "《故土 Fatherland》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RtY1OhfXy",
+    "weiboUrl": "https://m.weibo.cn/detail/RtY1OhfXy",
+    "weiboLabel": "微博·OtisMilburn_"
+  },
+  {
+    "id": "movie-peek-movie-douban-39043170-first-resource",
+    "filmId": "movie-douban-39043170",
+    "publishedAt": "2026-12-01T11:25:34+08:00",
+    "sourcePublishedAt": "2026-12-01T11:25:34+08:00",
+    "date": "2026-12-01",
+    "kind": "release",
+    "summary": "《奈特·巴盖兹：恭喜内森 Nate Bargatze: Good for Nath》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RtUdPc8wt",
+    "weiboUrl": "https://m.weibo.cn/detail/RtUdPc8wt",
+    "weiboLabel": "微博·华坚冯力士v"
   }
 ]

@@ -96,6 +96,8 @@ MANUAL_REJECT_IDS = {
     "miraculous-world-london-at-the-edge-of-time": "series TV special, 44 min",
     "miraculous-world-tokyo-stellar-force": "series TV special, 51 min",
     "hot-ones-extra-heat": "talk-show special episode, 30 min (2026-11-27)",
+    "fifa-womens-world-cup-2027-final-draw": "live sports event (draw ceremony), not a film (2026-12-01)",
+    "tyson-fury-vs-anthony-joshua": "live sports event (boxing match), not a film (2026-12-01)",
 }
 ROUNDUP_RE = re.compile(
     r"(?i)\b(what'?s coming|first look|this week|guide to|slate|round[- ]?up|"

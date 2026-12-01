@@ -1886,7 +1886,7 @@
     },
     {
       "id": "movie-douban-36806762",
-      "title": "鲸落",
+      "title": "鲸口脱险",
       "year": 2026,
       "synopsis": "杰伊（奥斯汀·艾布拉姆斯 饰）的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条生路。当逃生的希望只剩最后一口气，他能否在心跳归零之前，重返海面？",
       "directors": [
@@ -1918,6 +1918,66 @@
       "poster": "/posters/movie-douban-36806762.jpg",
       "runtime": 106,
       "synopsisEn": "Jay (Austin Abrams) has a father obsessed with the sea, yet their relationship has grown increasingly distant. After his father dies, Jay goes diving off the Central California coast to find his father's remains, only to be swallowed by a giant sperm whale. Inside the dark, cramped, slimy belly of the whale, his oxygen will last just one hour. Every passing second eats away at his chances of survival — no rescue, no way back. The dead silence of the deep at 50 stories down and the crushing pressure inside the beast close in around him like a suffocating net of death; Jay must race time and fight his fear to carve out a path to life. With his only hope of escape down to a final breath, can he make it back to the surface before his heart stops?"
+    },
+    {
+      "id": "movie-douban-37487816",
+      "title": "故土 Fatherland",
+      "year": 2026,
+      "synopsis": "影片围绕诺贝尔文学奖得主托马斯·曼（汉斯·齐施勒 饰）和他的女儿艾丽卡（桑德拉·惠勒 饰）展开，艾丽卡是一位演员、作家兼拉力赛车手。故事发生在1949年夏天，正值冷战高峰期，父女俩驾驶着一辆黑色别克车，从美国控制的法兰克福出发，穿越满目疮痍的德国，前往苏联控制的魏玛。一路走来，他们直面法西斯主义与共产主义的碰撞、死亡与悔恨，以及传承的代价。",
+      "directors": [
+        "帕维乌·帕夫利科夫斯基"
+      ],
+      "cast": [
+        "桑德拉·惠勒",
+        "汉斯·齐施勒",
+        "奥古斯特·迪赫",
+        "大卫·史崔梭德",
+        "安娜·梅德利",
+        "大卫·曼金",
+        "约阿希姆·迈尔霍夫",
+        "恩诺·特雷布斯",
+        "西奥·特里布斯",
+        "瓦尔德马·科布斯",
+        "丹尼尔·瓦格纳",
+        "弗丽茨·哈勃兰特",
+        "米兰·佩舍尔",
+        "尤安娜·库里克",
+        "克里斯托夫·法尔科内"
+      ],
+      "genres": [
+        "剧情",
+        "传记"
+      ],
+      "country": [
+        "波兰",
+        "德国",
+        "意大利",
+        "法国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37487816.jpg",
+      "runtime": 82
+    },
+    {
+      "id": "movie-douban-39043170",
+      "title": "奈特·巴盖兹：恭喜内森 Nate Bargatze: Good for Nath",
+      "year": 2026,
+      "synopsis": "奈特・巴盖兹带来全新一轮冷面幽默单口，围绕现代科技、日常习惯等生活化话题展开段子，延续他标志性温和、平缓的喜剧风格。",
+      "directors": [
+        "瑞安·波利托"
+      ],
+      "cast": [
+        "奈特·巴盖兹"
+      ],
+      "genres": [
+        "喜剧",
+        "脱口秀"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-39043170.jpg"
     }
   ],
   "ceremonies": []

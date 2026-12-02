@@ -1956,7 +1956,8 @@
       ],
       "streaming": [],
       "poster": "/posters/movie-douban-37487816.jpg",
-      "runtime": 82
+      "runtime": 82,
+      "synopsisEn": "The film revolves around Nobel Prize in Literature laureate Thomas Mann (Hans Zischler) and his daughter Erika (Sandra Hüller), an actress, writer, and rally driver. Set in the summer of 1949, at the height of the Cold War, father and daughter drive a black Buick from American-controlled Frankfurt through devastated Germany to Soviet-controlled Weimar. Along the way, they confront the clash of fascism and communism, death and regret, and the cost of legacy."
     },
     {
       "id": "movie-douban-39043170",
@@ -1977,7 +1978,8 @@
         "美国"
       ],
       "streaming": [],
-      "poster": "/posters/movie-douban-39043170.jpg"
+      "poster": "/posters/movie-douban-39043170.jpg",
+      "synopsisEn": "Nate Bargatze delivers a new hour of deadpan stand-up, with bits about modern technology, everyday habits, and other relatable topics, continuing his signature gentle, laid-back comedy style."
     }
   ],
   "ceremonies": []

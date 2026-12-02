@@ -2118,6 +2118,41 @@
       ],
       "poster": "/posters/street-fighter.jpg",
       "synopsisEn": "Street Fighter. The streaming release date comes from When To Stream (US)."
+    },
+    {
+      "id": "spider-man-brand-new-day",
+      "title": "蜘蛛侠：崭新之日",
+      "titleEn": "Spider Man: Brand New Day",
+      "year": 2026,
+      "synopsis": "Spider Man: Brand New Day。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Destin Daniel Cretton"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#7f1d1d",
+        "#450a0a"
+      ],
+      "streaming": [
+        {
+          "platform": "netflix",
+          "date": "2026-12-29",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/spider-man-brand-new-day-sets-netflix-streaming-premiere-date/",
+          "source": "https://whentostream.com/spider-man-brand-new-day-sets-netflix-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-02T10:01:06+08:00"
+        }
+      ],
+      "poster": "/posters/spider-man-brand-new-day.jpg",
+      "synopsisEn": "Spider Man: Brand New Day. Streaming release date via When To Stream (US)."
     }
   ],
   "ceremonies": []

@@ -193,11 +193,11 @@
       "streaming": [
         {
           "platform": "other",
-          "date": "2026-11-03",
+          "date": "2026-12-04",
           "status": "announced",
           "region": "美国",
-          "note": "PVOD/VOD · 地区：美国（定档来源；须以平台官方为准）",
-          "source": "https://whentostream.com/sense-and-sensibility-sets-digital-streaming-release-date/",
+          "note": "Peacock · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/sense-and-sensibility-gets-peacock-streaming-premiere-date/ · PVOD 已于 2026-11-03 上线",
+          "source": "https://whentostream.com/sense-and-sensibility-gets-peacock-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
           "publishedAt": "2026-11-05T13:56:39+08:00"
         }
@@ -1345,10 +1345,10 @@
       "streaming": [
         {
           "platform": "other",
-          "date": "2026-12-08",
+          "date": "2026-12-15",
           "status": "announced",
           "region": "美国",
-          "note": "MGM+ · 地区：美国（定档来源；须以平台官方为准）",
+          "note": "MGM+ · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/your-mother-your-mother-your-mother-gets-mgm-streaming-premiere-date/ · 原定 2026-12-08，11/24 更新推迟一周",
           "source": "https://whentostream.com/your-mother-your-mother-your-mother-gets-mgm-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
           "publishedAt": "2026-11-14T10:03:00+08:00"
@@ -2153,6 +2153,76 @@
       ],
       "poster": "/posters/spider-man-brand-new-day.jpg",
       "synopsisEn": "Spider Man: Brand New Day. Streaming release date via When To Stream (US)."
+    },
+    {
+      "id": "mouse",
+      "title": "Mouse",
+      "titleEn": "Mouse",
+      "year": 2026,
+      "synopsis": "Mouse。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Kelly O'Sullivan",
+        "Alex Thompson"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#312e81",
+        "#1e1b4b"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/acclaimed-coming-of-age-drama-mouse-sets-digital-streaming-release-date/",
+          "source": "https://whentostream.com/acclaimed-coming-of-age-drama-mouse-sets-digital-streaming-release-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-02T22:14:04+08:00"
+        }
+      ],
+      "poster": "/posters/mouse.jpg"
+    },
+    {
+      "id": "clayface",
+      "title": "泥面人",
+      "titleEn": "Clayface",
+      "year": 2026,
+      "synopsis": "Clayface。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "James Watkins"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#7f1d1d",
+        "#450a0a"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-08",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/warner-bros-confirms-digital-streaming-release-date-for-clayface-sets-4k-blu-ray-dvd-launch/",
+          "source": "https://whentostream.com/warner-bros-confirms-digital-streaming-release-date-for-clayface-sets-4k-blu-ray-dvd-launch/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-02T22:14:04+08:00"
+        }
+      ],
+      "poster": "/posters/clayface.jpg",
+      "synopsisEn": "Clayface. The streaming release date comes from When To Stream (US)."
     }
   ],
   "ceremonies": []

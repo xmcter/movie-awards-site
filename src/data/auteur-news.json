@@ -1272,7 +1272,8 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/Ru8oN2TyC",
     "weiboUrl": "https://m.weibo.cn/detail/Ru8oN2TyC",
-    "weiboLabel": "微博·OtisMilburn_"
+    "weiboLabel": "微博·OtisMilburn_",
+    "summaryEn": "《塞壬之浴》 is now available."
   },
   {
     "id": "movie-peek-fatherland-first-resource",
@@ -1286,6 +1287,37 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/Ru6JtFVRi",
     "weiboUrl": "https://m.weibo.cn/detail/Ru6JtFVRi",
-    "weiboLabel": "微博·找片大师伊万"
+    "weiboLabel": "微博·找片大师伊万",
+    "summaryEn": "Fatherland is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-35641228-first-resource",
+    "filmId": "movie-douban-35641228",
+    "publishedAt": "2026-12-03T20:51:41+08:00",
+    "sourcePublishedAt": "2026-12-03T20:51:41+08:00",
+    "date": "2026-12-03",
+    "kind": "release",
+    "summary": "《野马九号 Wild Horse Nine》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RugMBn54w",
+    "weiboUrl": "https://m.weibo.cn/detail/RugMBn54w",
+    "weiboLabel": "微博·OtisMilburn_",
+    "summaryEn": "Wild Horse Nine is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-37824195-first-resource",
+    "filmId": "movie-douban-37824195",
+    "publishedAt": "2026-12-03T19:48:53+08:00",
+    "sourcePublishedAt": "2026-12-03T19:48:53+08:00",
+    "date": "2026-12-03",
+    "kind": "release",
+    "summary": "《疯了！我女友是女性主义者》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rugn7rIkb",
+    "weiboUrl": "https://m.weibo.cn/detail/Rugn7rIkb",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "《疯了！我女友是女性主义者》 is now available."
   }
 ]

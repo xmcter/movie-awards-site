@@ -2214,6 +2214,44 @@
       "poster": "/posters/movie-douban-37315516.jpg",
       "runtime": 114,
       "synopsisEn": "直井玲人 is unfairly treated and loses his job, then falls to the bottom of his life after being arrested. He completely yields to fate, loses the will to choose for himself, and gives up all hope for the future. Just as he lets himself sink, an unexpected encounter quietly arrives and gives him a chance to rewrite his entire life."
+    },
+    {
+      "id": "movie-douban-38436494",
+      "title": "塞壬之浴",
+      "year": 2026,
+      "synopsis": "罗斯和莉娜两姐妹关系一向疏远，往年总会被母亲逼着前往比利时奥斯坦德，完成传统的新年海浴仪式。今年她们照旧踏上旅程，可那个总在身后推着她们的母亲，早已不在人世。带着对母亲的思念、彼此的隔阂，姐妹俩走入冬日的海水里，在冰冷的浪涛里完成这场跨越生死的仪式，也慢慢化开了彼此心里的结。",
+      "directors": [
+        "洛拉·德戈夫"
+      ],
+      "cast": [
+        "马拉·塔昆",
+        "伊娃·霍尔特",
+        "友兰达·梦露",
+        "Katyana Armelate",
+        "Natan Caluwaerts",
+        "Joanna Decuyper",
+        "Philippe Dereux",
+        "Michele Draye",
+        "William Fila",
+        "Christine Grulois",
+        "Steed Haden",
+        "Coralie Henderyckx",
+        "Sepp Hendrix",
+        "Manon Kersblyck",
+        "Emmanuelle Ladune"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧",
+        "动画"
+      ],
+      "country": [
+        "法国",
+        "比利时"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-38436494.jpg",
+      "runtime": 15
     }
   ],
   "ceremonies": []

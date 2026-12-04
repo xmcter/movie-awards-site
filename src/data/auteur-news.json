@@ -1319,5 +1319,33 @@
     "weiboUrl": "https://m.weibo.cn/detail/Rugn7rIkb",
     "weiboLabel": "微博·华坚冯力士v",
     "summaryEn": "《疯了！我女友是女性主义者》 is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-37014388-first-resource",
+    "filmId": "movie-douban-37014388",
+    "publishedAt": "2026-12-04T19:25:50+08:00",
+    "sourcePublishedAt": "2026-12-04T19:25:50+08:00",
+    "date": "2026-12-04",
+    "kind": "release",
+    "summary": "《设计师》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RupEfFcO5",
+    "weiboUrl": "https://m.weibo.cn/detail/RupEfFcO5",
+    "weiboLabel": "微博·爱看剧的小马达"
+  },
+  {
+    "id": "movie-peek-movie-douban-37097143-first-resource",
+    "filmId": "movie-douban-37097143",
+    "publishedAt": "2026-12-04T16:11:35+08:00",
+    "sourcePublishedAt": "2026-12-04T16:11:35+08:00",
+    "date": "2026-12-04",
+    "kind": "release",
+    "summary": "《画廊主》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuonpmWeM",
+    "weiboUrl": "https://m.weibo.cn/detail/RuonpmWeM",
+    "weiboLabel": "微博·爱看剧的小马达"
   }
 ]

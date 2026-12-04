@@ -1139,13 +1139,13 @@
       "streaming": [
         {
           "platform": "other",
-          "date": "2026-11-24",
+          "date": "2026-12-15",
           "status": "announced",
           "region": "美国",
-          "note": "数字平台 · 地区：美国（定档来源；须以平台官方为准）",
-          "source": "https://whentostream.com/kiyoshi-kurosawas-the-samurai-and-the-prisoner-sets-digital-streaming-release-date/",
+          "note": "Criterion Channel · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/kiyoshi-kurosawas-the-samurai-and-the-prisoner-gets-criterion-channel-streaming-premiere-date/",
+          "source": "https://whentostream.com/kiyoshi-kurosawas-the-samurai-and-the-prisoner-gets-criterion-channel-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
-          "publishedAt": "2026-11-12T10:00:15+08:00"
+          "publishedAt": "2026-12-04T10:02:04+08:00"
         }
       ],
       "poster": "/posters/the-samurai-and-the-prisoner.jpg",
@@ -2223,6 +2223,76 @@
       ],
       "poster": "/posters/clayface.jpg",
       "synopsisEn": "Clayface. The streaming release date comes from When To Stream (US)."
+    },
+    {
+      "id": "spa-weekend",
+      "title": "Spa Weekend",
+      "titleEn": "Spa Weekend",
+      "year": 2026,
+      "synopsis": "Spa Weekend。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Jon Lucas",
+        "Scott Moore"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f766e",
+        "#134e4a"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-25",
+          "status": "announced",
+          "region": "美国",
+          "note": "Peacock · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/comedy-spa-weekend-gets-peacock-streaming-premiere-date/",
+          "source": "https://whentostream.com/comedy-spa-weekend-gets-peacock-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-04T10:02:04+08:00"
+        }
+      ],
+      "poster": "/posters/spa-weekend.jpg"
+    },
+    {
+      "id": "klara-and-the-sun",
+      "title": "克拉拉与太阳",
+      "titleEn": "Klara and the Sun",
+      "year": 2026,
+      "synopsis": "Klara and the Sun。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Taika Waititi"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#78350f",
+        "#451a03"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-08",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/sony-pictures-confirms-digital-streaming-release-date-for-taika-waititis-klara-and-the-sun-sets-blu-ray-launch/",
+          "source": "https://whentostream.com/sony-pictures-confirms-digital-streaming-release-date-for-taika-waititis-klara-and-the-sun-sets-blu-ray-launch/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-04T10:02:04+08:00"
+        }
+      ],
+      "poster": "/posters/klara-and-the-sun.jpg",
+      "synopsisEn": "Klara and the Sun. Streaming release date via When To Stream (US)."
     }
   ],
   "ceremonies": []

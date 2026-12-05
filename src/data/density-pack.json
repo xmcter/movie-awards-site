@@ -1573,7 +1573,18 @@
         "#7f1d1d",
         "#fca5a5"
       ],
-      "streaming": [],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-05T21:59:18+08:00",
+          "platform": "netflix",
+          "date": "2026-12-17",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/83101758",
+          "sourceLabel": "片夜定档"
+        }
+      ],
       "synopsisEn": "Directed and written by Giddens Ko, adapted from the titular chapter of his novel City Horror Disease. Starring Leon Dai, Kai Ko, Chu Hsuan-yang, Gingle Wang, and Liu Kuan-ting. Taiwan release on February 13, 2026. Nominated for Best Actor (Leon Dai) at the 63rd Golden Horse Awards. Not the same film as Stephen Chow's Kung Fu.",
       "poster": "/posters/kung-fu-gh.jpg"
     },

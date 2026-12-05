@@ -1349,5 +1349,20 @@
     "weiboUrl": "https://m.weibo.cn/detail/RuonpmWeM",
     "weiboLabel": "微博·爱看剧的小马达",
     "summaryEn": "《画廊主》 is now streaming."
+  },
+  {
+    "id": "movie-peek-clayface-first-resource",
+    "filmId": "clayface",
+    "publishedAt": "2026-12-05T18:00:45+08:00",
+    "sourcePublishedAt": "2026-12-05T18:00:45+08:00",
+    "date": "2026-12-05",
+    "kind": "release",
+    "summary": "《泥面人》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Ruywe0U47",
+    "weiboUrl": "https://m.weibo.cn/detail/Ruywe0U47",
+    "weiboLabel": "微博·爱看剧的小马达",
+    "summaryEn": "Clayface is now available."
   }
 ]

@@ -1332,7 +1332,8 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RupEfFcO5",
     "weiboUrl": "https://m.weibo.cn/detail/RupEfFcO5",
-    "weiboLabel": "微博·爱看剧的小马达"
+    "weiboLabel": "微博·爱看剧的小马达",
+    "summaryEn": "《设计师》 is now streaming."
   },
   {
     "id": "movie-peek-movie-douban-37097143-first-resource",
@@ -1346,6 +1347,7 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RuonpmWeM",
     "weiboUrl": "https://m.weibo.cn/detail/RuonpmWeM",
-    "weiboLabel": "微博·爱看剧的小马达"
+    "weiboLabel": "微博·爱看剧的小马达",
+    "summaryEn": "《画廊主》 is now streaming."
   }
 ]

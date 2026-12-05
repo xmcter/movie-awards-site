@@ -2345,7 +2345,8 @@
         "美国"
       ],
       "streaming": [],
-      "poster": "/posters/movie-douban-37014388.jpg"
+      "poster": "/posters/movie-douban-37014388.jpg",
+      "synopsisEn": "Desperate to find her identity, 格里·奎因 joins Kismetta, a multi-level marketing company founded by 约瑟芬 and 达拉. To succeed and belong, she will do whatever it takes — gradually becoming someone even she no longer recognizes."
     },
     {
       "id": "movie-douban-37097143",
@@ -2383,7 +2384,8 @@
       ],
       "streaming": [],
       "poster": "/posters/movie-douban-37097143.jpg",
-      "runtime": 94
+      "runtime": 94,
+      "synopsisEn": "At the ultra-luxurious Art Basel Miami Beach, an ambitious gallerist is fighting to break into the elite. Reeling from a breakup and sinking deeper into financial trouble, she passes off an accidentally discovered corpse as the centerpiece of her debut exhibition to prove herself. But as influencers and the police get involved, events spiral out of control. Will she end up famous, a felon, or both?"
     }
   ],
   "ceremonies": []

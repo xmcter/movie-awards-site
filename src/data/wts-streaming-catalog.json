@@ -2293,6 +2293,40 @@
       ],
       "poster": "/posters/klara-and-the-sun.jpg",
       "synopsisEn": "Klara and the Sun. Streaming release date via When To Stream (US)."
+    },
+    {
+      "id": "practical-magic-2",
+      "title": "Practical Magic 2",
+      "titleEn": "Practical Magic 2",
+      "year": 2026,
+      "synopsis": "Practical Magic 2。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Susanne Bier"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#4a2c14",
+        "#1c1008"
+      ],
+      "streaming": [
+        {
+          "platform": "max",
+          "date": "2026-12-11",
+          "status": "announced",
+          "region": "美国",
+          "note": "HBO Max · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/practical-magic-2-gets-hbo-max-streaming-premiere-date/",
+          "source": "https://whentostream.com/practical-magic-2-gets-hbo-max-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-05T10:03:00+08:00"
+        }
+      ],
+      "poster": "/posters/practical-magic-2.jpg"
     }
   ],
   "ceremonies": []

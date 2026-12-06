@@ -1219,7 +1219,7 @@
     },
     {
       "id": "movie-douban-36950814",
-      "title": "我的妻子哭了 Meine Frau weint",
+      "title": "我的妻子哭了",
       "year": 2026,
       "synopsis": "一名男子得知妻子长期拥有一位情人，而这位情人如今已在意外中离世。两人的婚姻濒临破碎。在城郊一栋僻静的空置平房里，他们试图通过对话向彼此敞开心扉。",
       "directors": [
@@ -2093,7 +2093,7 @@
     },
     {
       "id": "movie-douban-36419426",
-      "title": "蔷薇修剪术",
+      "title": "“炒冷饭” 补档 JP-359 蔷薇修剪术 JP-358 袒露",
       "year": 2026,
       "synopsis": "在加泰罗尼亚阳光下的一座豪华别墅里，美国兄妹杰克、艾德、安娜和罗伯特沉溺于与世隔绝的生活和继承的巨额财富，对失明父亲的要求置之不理，在彼此之间以及他们最新款的名牌服饰中寻求爱与认同。当作为家中支柱的大哥杰克宣布要搬去和女友玛莎同住时，血缘关系就此断裂，艾德被迫揭开母亲死亡的真相。代代相传的谎言开始瓦解，这个家庭的根基也逐渐崩塌。",
       "directors": [
@@ -2386,6 +2386,132 @@
       "poster": "/posters/movie-douban-37097143.jpg",
       "runtime": 94,
       "synopsisEn": "At the ultra-luxurious Art Basel Miami Beach, an ambitious gallerist is fighting to break into the elite. Reeling from a breakup and sinking deeper into financial trouble, she passes off an accidentally discovered corpse as the centerpiece of her debut exhibition to prove herself. But as influencers and the police get involved, events spiral out of control. Will she end up famous, a felon, or both?"
+    },
+    {
+      "id": "movie-douban-37399129",
+      "title": "锁箱 Lockbox",
+      "year": 2026,
+      "synopsis": "女子瓦娜的神秘表亲温思罗普突然仓皇登门，身后还跟着一个来自异界的危险实体，对方如同附骨之疽，死咬着目标一路追杀而来。为了护住身世成谜的表亲，瓦娜赌上一切，将人藏进老宅深处的锁盒密室躲避追踪。可异界存在的力量远超常人认知，老宅的防线接连被突破，诡异异象在屋内不断蔓延。随着追杀步步紧逼，尘封多年的家族秘密也随之浮出水面，瓦娜要守住的早已不只是一条人命。",
+      "directors": [
+        "丹尼尔·斯坦"
+      ],
+      "cast": [
+        "卡拉·古奇诺",
+        "凯瑟琳·伊莎贝尔",
+        "卢·泰勒·普奇",
+        "唐纳德·沙利斯",
+        "凯文·麦克纳尔蒂",
+        "Jason William Day",
+        "杰森·麦金农",
+        "罗曼·金赛拉",
+        "杰卡·博尚",
+        "达西·约翰逊",
+        "Aedan Edwards",
+        "Lee Tichon",
+        "Kenny Wood-Schatz"
+      ],
+      "genres": [
+        "恐怖"
+      ],
+      "country": [
+        "英国",
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37399129.jpg",
+      "runtime": 105
+    },
+    {
+      "id": "movie-douban-38349430",
+      "title": "门禁惊魂 The Gates",
+      "year": 2026,
+      "synopsis": "三位黑人大学生Derek、Kevin、Tyon在公路旅行中抄近路进入一处偏远封闭社区，意外目睹谋杀后被社区大门封锁、无法逃脱。居民们将罪行归咎于三人，展开疯狂追捕；昔日挚友因理念分歧与恐惧，友谊逐渐破裂。与此同时，社区内极具魅力却阴险狡诈的族长Jacob步步紧逼，将三人拖入生存绝境。",
+      "directors": [
+        "约翰·伯尔"
+      ],
+      "cast": [
+        "梅森·古丁",
+        "阿尔吉·史密斯",
+        "凯斯·鲍尔斯",
+        "詹姆斯·范德比克",
+        "布拉德·利兰",
+        "凯尔·考夫曼",
+        "艾尔·埃文斯",
+        "索菲娅·胡布利茨",
+        "Aliyah Celeste",
+        "兰迪·韦恩",
+        "谢尔比·西蒙斯",
+        "瑞秋·桑达特"
+      ],
+      "genres": [
+        "惊悚"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-38349430.jpg",
+      "runtime": 99
+    },
+    {
+      "id": "movie-douban-36085894",
+      "title": "太平间助手 The Mortuary Assistant",
+      "year": 2026,
+      "synopsis": "讲述殡葬科学专业毕业生丽贝卡·欧文斯的故事。她在河田殡仪馆找到了一份夜班工作，起初看似平常的工作很快变得阴森可怖，她不得不直面骇人的超自然力量。",
+      "directors": [
+        "耶利米·基普"
+      ],
+      "cast": [
+        "薇拉·贺兰德",
+        "保罗·斯帕克斯",
+        "马克·斯达格",
+        "约翰·亚当斯",
+        "基娜·弗格森",
+        "谢莉·吉布森"
+      ],
+      "genres": [
+        "恐怖"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-36085894.jpg",
+      "runtime": 91
+    },
+    {
+      "id": "movie-douban-37344293",
+      "title": "艾瑞斯的忧夏",
+      "year": 2026,
+      "synopsis": "11岁的艾瑞斯得知与她疏远的父亲阿里斯回到了镇上，参加他父亲的葬礼。艾瑞斯决心了解他，于是追踪他来到一个破败的造船厂，他一直把自己封闭在那里。起初，艾瑞斯只是执着地尝试与父亲重新建立联系，但随着时间的推移，两人之间逐渐萌生出一种脆弱的情感纽带。 克里斯托斯·帕萨利斯（饰演阿里斯）和玛丽亚·彼得罗娃（饰演艾瑞斯）的表演都堪称精湛，将这个关于流浪儿的故事深深地烙印在观众的心中。独特的场景、优美的配乐和自信的导演手法，共同成就了米尔西尼·阿里斯蒂杜这部令人惊艳的处女作。这位塞浦路斯电影人以她祖国的视角，呈现了一部因其坚韧和真诚而更显动人的作品。影片赋予了年轻的主人公艾瑞斯 非凡的复杂性，通过对细微之处的细腻刻画，探索了父子关系破裂的血脉是如何显现的。影片描绘了我们最亲密关系的回响究竟能延伸到何方，它带领我们深入探索并照亮了年轻艾瑞斯情感世界的每一个角落——这是一段令人无比满足的旅程。",
+      "directors": [
+        "米尔西尼·阿里斯迪杜"
+      ],
+      "cast": [
+        "克里斯特斯·帕萨利斯",
+        "玛丽亚·佩特罗娃",
+        "Jenny Sallo",
+        "Aulona Lupa",
+        "Andreas Koutsoftas",
+        "Ahilleas Grammatikopoulos",
+        "Giorgos Kyriacou",
+        "Loukas Zikos",
+        "Nicolas Grammatikopoulos"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚",
+        "犯罪"
+      ],
+      "country": [
+        "塞浦路斯",
+        "丹麦",
+        "希腊",
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37344293.jpg",
+      "runtime": 102
     }
   ],
   "ceremonies": []

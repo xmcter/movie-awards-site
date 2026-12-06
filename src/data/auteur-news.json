@@ -1364,5 +1364,61 @@
     "weiboUrl": "https://m.weibo.cn/detail/Ruywe0U47",
     "weiboLabel": "微博·爱看剧的小马达",
     "summaryEn": "Clayface is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-37399129-first-resource",
+    "filmId": "movie-douban-37399129",
+    "publishedAt": "2026-12-06T18:37:21+08:00",
+    "sourcePublishedAt": "2026-12-06T18:37:21+08:00",
+    "date": "2026-12-06",
+    "kind": "release",
+    "summary": "《锁箱 Lockbox》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuIbzmwKE",
+    "weiboUrl": "https://m.weibo.cn/detail/RuIbzmwKE",
+    "weiboLabel": "微博·华坚冯力士v"
+  },
+  {
+    "id": "movie-peek-movie-douban-38349430-first-resource",
+    "filmId": "movie-douban-38349430",
+    "publishedAt": "2026-12-06T17:31:07+08:00",
+    "sourcePublishedAt": "2026-12-06T17:31:07+08:00",
+    "date": "2026-12-06",
+    "kind": "release",
+    "summary": "《门禁惊魂 The Gates》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuHKGlpUz",
+    "weiboUrl": "https://m.weibo.cn/detail/RuHKGlpUz",
+    "weiboLabel": "微博·华坚冯力士v"
+  },
+  {
+    "id": "movie-peek-movie-douban-36085894-first-resource",
+    "filmId": "movie-douban-36085894",
+    "publishedAt": "2026-12-06T16:20:17+08:00",
+    "sourcePublishedAt": "2026-12-06T16:20:17+08:00",
+    "date": "2026-12-06",
+    "kind": "release",
+    "summary": "《太平间助手 The Mortuary Assistant》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuHhVBYL7",
+    "weiboUrl": "https://m.weibo.cn/detail/RuHhVBYL7",
+    "weiboLabel": "微博·华坚冯力士v"
+  },
+  {
+    "id": "movie-peek-movie-douban-37344293-first-resource",
+    "filmId": "movie-douban-37344293",
+    "publishedAt": "2026-12-06T11:46:42+08:00",
+    "sourcePublishedAt": "2026-12-06T11:46:42+08:00",
+    "date": "2026-12-06",
+    "kind": "release",
+    "summary": "《艾瑞斯的忧夏》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuFuT6Vsw",
+    "weiboUrl": "https://m.weibo.cn/detail/RuFuT6Vsw",
+    "weiboLabel": "微博·OtisMilburn_"
   }
 ]

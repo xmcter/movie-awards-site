@@ -1377,7 +1377,8 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RuIbzmwKE",
     "weiboUrl": "https://m.weibo.cn/detail/RuIbzmwKE",
-    "weiboLabel": "微博·华坚冯力士v"
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "Lockbox is now available"
   },
   {
     "id": "movie-peek-movie-douban-38349430-first-resource",
@@ -1391,7 +1392,8 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RuHKGlpUz",
     "weiboUrl": "https://m.weibo.cn/detail/RuHKGlpUz",
-    "weiboLabel": "微博·华坚冯力士v"
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "The Gates is now available"
   },
   {
     "id": "movie-peek-movie-douban-36085894-first-resource",
@@ -1405,7 +1407,8 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RuHhVBYL7",
     "weiboUrl": "https://m.weibo.cn/detail/RuHhVBYL7",
-    "weiboLabel": "微博·华坚冯力士v"
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "The Mortuary Assistant is now available"
   },
   {
     "id": "movie-peek-movie-douban-37344293-first-resource",
@@ -1419,6 +1422,52 @@
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RuFuT6Vsw",
     "weiboUrl": "https://m.weibo.cn/detail/RuFuT6Vsw",
-    "weiboLabel": "微博·OtisMilburn_"
+    "weiboLabel": "微博·OtisMilburn_",
+    "summaryEn": "Hold onto Me is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-36963012-first-resource",
+    "filmId": "movie-douban-36963012",
+    "publishedAt": "2026-12-07T13:38:56+08:00",
+    "sourcePublishedAt": "2026-12-07T13:38:56+08:00",
+    "date": "2026-12-07",
+    "kind": "release",
+    "summary": "《萨拉查最后的日子》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuPEWcd38",
+    "weiboUrl": "https://m.weibo.cn/detail/RuPEWcd38",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "Our Father – The Last Days of a Dictator is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-36919908-first-resource",
+    "filmId": "movie-douban-36919908",
+    "publishedAt": "2026-12-07T13:03:17+08:00",
+    "sourcePublishedAt": "2026-12-07T13:03:17+08:00",
+    "date": "2026-12-07",
+    "kind": "release",
+    "summary": "《死神无主》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuPqt27Ww",
+    "weiboUrl": "https://m.weibo.cn/detail/RuPqt27Ww",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "Death Has No Master is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-35633069-first-resource",
+    "filmId": "movie-douban-35633069",
+    "publishedAt": "2026-12-07T12:58:24+08:00",
+    "sourcePublishedAt": "2026-12-07T12:58:24+08:00",
+    "date": "2026-12-07",
+    "kind": "release",
+    "summary": "《奇妙早晨》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuPouuNqL",
+    "weiboUrl": "https://m.weibo.cn/detail/RuPouuNqL",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "Marvelous Mornings is now available"
   }
 ]

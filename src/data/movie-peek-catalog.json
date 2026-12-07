@@ -2419,7 +2419,8 @@
       ],
       "streaming": [],
       "poster": "/posters/movie-douban-37399129.jpg",
-      "runtime": 105
+      "runtime": 105,
+      "synopsisEn": "When a mysterious cousin turns up in a panic, hunted by a dangerous entity from another world that clings to its prey and never lets go, a woman risks everything to protect them, hiding them in a locked room deep inside the old family house. But the otherworldly force is beyond human understanding: the house's defenses are breached one after another as eerie apparitions spread through the rooms. As the hunt closes in, long-buried family secrets come to light — and what she must protect is no longer just one life."
     },
     {
       "id": "movie-douban-38349430",
@@ -2451,7 +2452,8 @@
       ],
       "streaming": [],
       "poster": "/posters/movie-douban-38349430.jpg",
-      "runtime": 99
+      "runtime": 99,
+      "synopsisEn": "Three Black college students — Derek, Kevin and Tyon — take a shortcut through a remote, gated community on a road trip and witness a murder, only to find the gates locked behind them with no way out. Blamed for the crime, they are hunted down by the residents, while old friendships fracture under clashing beliefs and fear. Meanwhile Jacob, the community's charismatic but treacherous patriarch, closes in, dragging the three into a fight for survival."
     },
     {
       "id": "movie-douban-36085894",
@@ -2477,7 +2479,8 @@
       ],
       "streaming": [],
       "poster": "/posters/movie-douban-36085894.jpg",
-      "runtime": 91
+      "runtime": 91,
+      "synopsisEn": "Mortuary science graduate Rebecca Owens takes a night-shift job at the River Fields Funeral Home. What at first seems like an ordinary job soon turns sinister, forcing her to confront a terrifying supernatural force."
     },
     {
       "id": "movie-douban-37344293",
@@ -2511,7 +2514,97 @@
       ],
       "streaming": [],
       "poster": "/posters/movie-douban-37344293.jpg",
-      "runtime": 102
+      "runtime": 102,
+      "synopsisEn": "Eleven-year-old Iris learns that her estranged father, Aris, has returned to town for his own father's funeral. Determined to get to know him, Iris tracks him down to a dilapidated shipyard, where he has shut himself away. What begins as a stubborn attempt to reconnect slowly grows into a fragile bond. Christos Passalis (as Aris) and Maria Petrova (as Iris) deliver superb performances, etching this story of a young drifter deep into the viewer's heart. Its distinctive setting, beautiful score and confident direction make for a stunning debut feature from Myrsini Aristidou. The Cypriot filmmaker brings an insider's view of her homeland to a film made all the more moving by its grit and honesty. The film gives its young protagonist Iris remarkable complexity, exploring in finely observed detail how a fractured paternal lineage makes itself felt. It traces how far the echoes of our closest relationships can reach, illuminating every corner of young Iris's emotional world — a deeply gratifying journey."
+    },
+    {
+      "id": "movie-douban-36963012",
+      "title": "萨拉查最后的日子",
+      "year": 2025,
+      "synopsis": "",
+      "directors": [
+        "何塞·菲利普·科斯塔"
+      ],
+      "cast": [
+        "Carolina Amaral",
+        "Cleia Almeida",
+        "David Saraiva"
+      ],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "葡萄牙"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-36963012.jpg",
+      "runtime": 108
+    },
+    {
+      "id": "movie-douban-36919908",
+      "title": "死神无主",
+      "year": 2026,
+      "synopsis": "在国外生活二十年后，一位委内瑞拉女子回到家乡，发现家族的种植园已被昔日工人占据。在一个法律形同虚设的环境中追寻正义，她释放出自己残暴的一面。",
+      "directors": [
+        "豪尔赫·迭伦·阿尔曼德"
+      ],
+      "cast": [
+        "艾莎·阿基多",
+        "杰里科·蒙蒂利亚",
+        "Jorge Thielen Hedderich",
+        "Dogreika Tovar",
+        "Ana Helena Anglade Armand",
+        "José Dolores López",
+        "Rafael Gil",
+        "Abilio Torres",
+        "Morris Merentes",
+        "Arturo Rodriguez",
+        "Nesdeymar Escobar",
+        "Gricelda Herrera",
+        "Roberto Carlos Ladera",
+        "Juan Francisco Borges",
+        "Teresa Bracho"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚"
+      ],
+      "country": [
+        "委内瑞拉",
+        "加拿大",
+        "卢森堡"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-36919908.jpg",
+      "runtime": 104,
+      "synopsisEn": "After twenty years abroad, a Venezuelan woman returns home to find her family's plantation occupied by its former workers. Seeking justice in a place where the law barely exists, she unleashes her own brutal side."
+    },
+    {
+      "id": "movie-douban-35633069",
+      "title": "奇妙早晨",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [
+        "阿夫里尔·贝松"
+      ],
+      "cast": [
+        "英迪亚·海尔",
+        "拉娅·玛尔蒂涅伊",
+        "埃里克·坎通纳",
+        "马蒂亚斯·米讷",
+        "Laure Rivaud-Pearce",
+        "让·文森特利"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧"
+      ],
+      "country": [
+        "法国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-35633069.jpg",
+      "runtime": 87
     }
   ],
   "ceremonies": []

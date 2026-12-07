@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// [2026-12-07 停用] 网关 API 封号风险，翻译改由 agent 执行，勿再运行此脚本。
+// 下方原说明保留，仅供查阅当年的字段范围与翻译口径。
 // translate-new.mjs — English translation filler for the movie news site.
 //
 // Scans film-copy.json / films.json / streaming catalogs / auteur-news.json for

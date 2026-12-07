@@ -1469,5 +1469,35 @@
     "weiboUrl": "https://m.weibo.cn/detail/RuPouuNqL",
     "weiboLabel": "微博·不爱吃饭的大马猴",
     "summaryEn": "Marvelous Mornings is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-10562215-first-resource",
+    "filmId": "movie-douban-10562215",
+    "publishedAt": "2026-12-07T21:28:06+08:00",
+    "sourcePublishedAt": "2026-12-07T21:28:06+08:00",
+    "date": "2026-12-07",
+    "kind": "release",
+    "summary": "《荒野丛林》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuSJnfaVd",
+    "weiboUrl": "https://m.weibo.cn/detail/RuSJnfaVd",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "Wildwood is now available"
+  },
+  {
+    "id": "movie-peek-klara-and-the-sun-first-resource",
+    "filmId": "klara-and-the-sun",
+    "publishedAt": "2026-12-07T21:14:44+08:00",
+    "sourcePublishedAt": "2026-12-07T21:14:44+08:00",
+    "date": "2026-12-07",
+    "kind": "release",
+    "summary": "《克拉拉与太阳》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuSDX7SB2",
+    "weiboUrl": "https://m.weibo.cn/detail/RuSDX7SB2",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "Klara and the Sun is now available"
   }
 ]

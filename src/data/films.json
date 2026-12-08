@@ -27,10 +27,14 @@
     ],
     "streaming": [
       {
+        "publishedAt": "2026-12-08T21:59:08+08:00",
         "platform": "netflix",
-        "status": "tba",
-        "region": "美国 / 拉美",
-        "note": "片方公布 Netflix 拥有美国与拉美权益；上线日待定"
+        "date": "2027-01-08",
+        "status": "announced",
+        "region": "美国",
+        "note": "Netflix 美国区定档，以平台官方为准",
+        "source": "https://www.netflix.com/title/83035739",
+        "sourceLabel": "片夜定档"
       }
     ],
     "poster": "/posters/ink.jpg",

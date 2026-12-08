@@ -1499,5 +1499,50 @@
     "weiboUrl": "https://m.weibo.cn/detail/RuSDX7SB2",
     "weiboLabel": "微博·不爱吃饭的大马猴",
     "summaryEn": "Klara and the Sun is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37322519-first-resource",
+    "filmId": "movie-douban-37322519",
+    "publishedAt": "2026-12-08T19:39:21+08:00",
+    "sourcePublishedAt": "2026-12-08T19:39:21+08:00",
+    "date": "2026-12-08",
+    "kind": "release",
+    "summary": "《干一票大的》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rv1rJgoCo",
+    "weiboUrl": "https://m.weibo.cn/detail/Rv1rJgoCo",
+    "weiboLabel": "微博·爱看剧的小马达",
+    "summaryEn": "How to Rob a Bank is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-34607563-first-resource",
+    "filmId": "movie-douban-34607563",
+    "publishedAt": "2026-12-08T12:02:48+08:00",
+    "sourcePublishedAt": "2026-12-08T12:02:48+08:00",
+    "date": "2026-12-08",
+    "kind": "release",
+    "summary": "《第二个信号 信号2》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuYspyNDq",
+    "weiboUrl": "https://m.weibo.cn/detail/RuYspyNDq",
+    "weiboLabel": "微博·便民影音馆",
+    "summaryEn": "Signal 2 is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37346409-first-resource",
+    "filmId": "movie-douban-37346409",
+    "publishedAt": "2026-12-08T10:53:25+08:00",
+    "sourcePublishedAt": "2026-12-08T10:53:25+08:00",
+    "date": "2026-12-08",
+    "kind": "release",
+    "summary": "《她回来的那天 그녀가 돌아온 날》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RuY0fpySk",
+    "weiboUrl": "https://m.weibo.cn/detail/RuY0fpySk",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "The Day She Returns is now available"
   }
 ]

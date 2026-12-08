@@ -2327,6 +2327,75 @@
         }
       ],
       "poster": "/posters/practical-magic-2.jpg"
+    },
+    {
+      "id": "masters-of-the-universe",
+      "title": "Masters of the Universe",
+      "titleEn": "Masters of the Universe",
+      "year": 2026,
+      "synopsis": "Masters of the Universe。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Travis Knight"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#7f1d1d",
+        "#450a0a"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-08",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/masters-of-the-universe-sets-digital-retail-streaming-premiere-date/",
+          "source": "https://whentostream.com/masters-of-the-universe-sets-digital-retail-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-08T10:03:26+08:00"
+        }
+      ],
+      "poster": "/posters/masters-of-the-universe.jpg"
+    },
+    {
+      "id": "drummer-boy",
+      "title": "Drummer Boy",
+      "titleEn": "Drummer Boy",
+      "year": 2026,
+      "synopsis": "Drummer Boy。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Ben Smallbone",
+        "Joel David Smallbone"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#14532d",
+        "#166534"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-08",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/historical-drama-drummer-boy-sets-digital-streaming-release-date/",
+          "source": "https://whentostream.com/historical-drama-drummer-boy-sets-digital-streaming-release-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-08T10:03:26+08:00"
+        }
+      ],
+      "poster": "/posters/drummer-boy.jpg"
     }
   ],
   "ceremonies": []

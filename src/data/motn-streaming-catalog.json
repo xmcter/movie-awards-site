@@ -2106,6 +2106,185 @@
       ],
       "poster": "/posters/the-secret-lives-of-sister-wives.jpg",
       "synopsisEn": "Calli is a young woman living in a strict, polygamous religious community. When Nicholas Freeman sets his sights on making Calli his next wife, she is drawn deeper into his world but begins to uncover the darkness beneath his charm."
+    },
+    {
+      "id": "bouma",
+      "title": "Bouma",
+      "titleEn": "Bouma",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [
+        "Rejin S Babu"
+      ],
+      "cast": [
+        "Dileesh Pothan",
+        "Vineeth Radhakrishnan",
+        "Sagar Surya",
+        "Revathy Sharma",
+        "Aditi Balan",
+        "Madhupal",
+        "Lenaa"
+      ],
+      "genres": [
+        "Crime",
+        "Horror",
+        "Mystery"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-09T10:04:57+08:00",
+          "platform": "netflix",
+          "date": "2026-12-09",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/83532698",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/bouma.jpg"
+    },
+    {
+      "id": "sing-thriller",
+      "title": "Sing: Thriller",
+      "titleEn": "Sing: Thriller",
+      "year": 2024,
+      "synopsis": "Buster Moon dreams up a star-studded spectacle set to Michael Jackson's \"Thriller\" in this animated short featuring characters from the hit \"Sing\" films.",
+      "directors": [
+        "Garth Jennings"
+      ],
+      "cast": [
+        "Matthew McConaughey",
+        "Tori Kelly",
+        "Nick Kroll",
+        "Scarlett Johansson",
+        "Taron Egerton",
+        "Garth Jennings",
+        "Eric Hayes"
+      ],
+      "genres": [
+        "Animation",
+        "Comedy"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-09T10:04:59+08:00",
+          "platform": "netflix",
+          "date": "2026-12-09",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/82900998",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/sing-thriller.jpg",
+      "synopsisEn": "Buster Moon dreams up a star-studded spectacle set to Michael Jackson's \"Thriller\" in this animated short featuring characters from the hit \"Sing\" films."
+    },
+    {
+      "id": "john-doe",
+      "title": "John Doe",
+      "titleEn": "John Doe",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [
+        "Madhumita"
+      ],
+      "cast": [
+        "Arjun Das",
+        "Sanchana Natarajan",
+        "Srishti",
+        "Zaara Vineet",
+        "Anupama Kumar",
+        "Archana Chandhoke",
+        "Badava Gopi"
+      ],
+      "genres": [
+        "Crime",
+        "Horror",
+        "Mystery"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-09T10:05:00+08:00",
+          "platform": "netflix",
+          "date": "2026-12-10",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/83156323",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/john-doe.jpg"
+    },
+    {
+      "id": "prahaar-the-untold-story-of-ujjwal-nikam",
+      "title": "Prahaar: The Untold Story of Ujjwal Nikam",
+      "titleEn": "Prahaar: The Untold Story of Ujjwal Nikam",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [
+        "Avinash Arun"
+      ],
+      "cast": [
+        "Rajkummar Rao",
+        "Wamiqa Gabbi",
+        "Jaideep Ahlawat",
+        "Sikandar Kher",
+        "Ashish Vidhyarthi",
+        "Lalit Prabhakar",
+        "Ritwik Sahore"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-09T10:05:01+08:00",
+          "platform": "netflix",
+          "date": "2026-12-10",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/83075035",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/prahaar-the-untold-story-of-ujjwal-nikam.jpg"
     }
   ],
   "ceremonies": []

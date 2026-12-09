@@ -97,7 +97,9 @@ MANUAL_REJECT_IDS = {
     "miraculous-world-tokyo-stellar-force": "series TV special, 51 min",
     "hot-ones-extra-heat": "talk-show special episode, 30 min (2026-11-27)",
     "fifa-womens-world-cup-2027-final-draw": "live sports event (draw ceremony), not a film (2026-12-01)",
+    "fifa-womens-world-cup-brazil-2027-final-draw": "live sports event (draw ceremony), not a film — same event, WON retitled with Brazil, slug changed so old reject missed it (2026-12-09)",
     "tyson-fury-vs-anthony-joshua": "live sports event (boxing match), not a film (2026-12-01)",
+    "prahaar-the-nikam-story": "duplicate of MotN entry prahaar-the-untold-story-of-ujjwal-nikam (same Netflix title 83075035, same date 2026-12-10); keep the MotN entry with full metadata (2026-12-09)",
 }
 ROUNDUP_RE = re.compile(
     r"(?i)\b(what'?s coming|first look|this week|guide to|slate|round[- ]?up|"

@@ -1724,7 +1724,8 @@
         "votes": 166,
         "tmdbId": 1284046,
         "updatedAt": "2026-11-27T02:07:42.925Z"
-      }
+      },
+      "poster": "/posters/onslaught.jpg"
     },
     {
       "id": "christmas-at-the-kringles",
@@ -2396,6 +2397,74 @@
         }
       ],
       "poster": "/posters/drummer-boy.jpg"
+    },
+    {
+      "id": "coyote-vs-acme",
+      "title": "Coyote vs. Acme",
+      "titleEn": "Coyote vs. Acme",
+      "year": 2026,
+      "synopsis": "Coyote vs. Acme。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Dave Green"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#78350f",
+        "#451a03"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-18",
+          "status": "announced",
+          "region": "美国",
+          "note": "Paramount+ · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/coyote-vs-acme-gets-paramount-streaming-premiere-date/",
+          "source": "https://whentostream.com/coyote-vs-acme-gets-paramount-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-09T10:00:48+08:00"
+        }
+      ],
+      "poster": "/posters/coyote-vs-acme.jpg"
+    },
+    {
+      "id": "the-devils",
+      "title": "The Devils",
+      "titleEn": "The Devils",
+      "year": 2026,
+      "synopsis": "The Devils。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Ken Russell"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#991b1b",
+        "#450a0a"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/ken-russells-the-devils-sets-digital-streaming-release-date/",
+          "source": "https://whentostream.com/ken-russells-the-devils-sets-digital-streaming-release-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-09T10:00:48+08:00"
+        }
+      ],
+      "poster": "/posters/the-devils.jpg"
     }
   ],
   "ceremonies": []

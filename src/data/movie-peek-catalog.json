@@ -2733,6 +2733,35 @@
       "poster": "/posters/movie-douban-37346409.jpg",
       "runtime": 84,
       "synopsisEn": "After stepping away from acting when she married, she returns to the screen following her divorce with a role in an independent film. With the film about to open, she gives a round of interviews to promote it — her first time facing the public as an actress in years, now in middle age. Three interviews, half an hour apart; she does her best to answer every question. Later that day, her acting coach asks her to re-enact the interviews, but at every crucial moment her memory inexplicably blanks. Exhausted, all she wants is to go home — her daughter is waiting."
+    },
+    {
+      "id": "movie-douban-37931989",
+      "title": "时观器",
+      "year": 2026,
+      "synopsis": "在研究记忆哲学与神经科学的过程中，碧翠丝·库尔特（安妮·劳尔·塞利耶饰）偶然发现了一个故事：一位本笃会修士在20世纪50年代声称，通过一台能视觉捕捉并能在电视机上转播历史上任何时刻的机器，他目睹了耶稣受难。此事曾引发轩然大波，尤其是与梵蒂冈之间。这位学者从此痴迷于这一令人费解的现象，运用她严谨的研究技巧深入探究，甚至超越了可能的范畴，而这可能会让她牺牲自己的学术声誉。",
+      "synopsisEn": "While researching the philosophy of memory and neuroscience, Béatrice Courte (Anne Laure Sellier) stumbles on a story: a Benedictine monk claimed in the 1950s that, with a machine able to visually capture any moment in history and broadcast it on a television set, he had witnessed the Crucifixion. The claim caused a sensation, above all with the Vatican. The scholar becomes obsessed with the baffling phenomenon, pursuing it with her rigorous research skills — and beyond what is possible — at the risk of her academic reputation.",
+      "directors": [
+        "Jack Auen",
+        "Kevin Walker"
+      ],
+      "cast": [
+        "José Pacheco de Almeida",
+        "Alex Kolodkin",
+        "Nicole Dimbrowski Risser",
+        "Anne Laure Sellier",
+        "Nicholas Tebben"
+      ],
+      "genres": [
+        "剧情",
+        "科幻",
+        "悬疑"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37931989.jpg",
+      "runtime": 99
     }
   ],
   "ceremonies": []

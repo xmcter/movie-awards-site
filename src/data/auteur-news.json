@@ -1544,5 +1544,20 @@
     "weiboUrl": "https://m.weibo.cn/detail/RuY0fpySk",
     "weiboLabel": "微博·不爱吃饭的大马猴",
     "summaryEn": "The Day She Returns is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37931989-first-resource",
+    "filmId": "movie-douban-37931989",
+    "publishedAt": "2026-12-09T20:06:49+08:00",
+    "sourcePublishedAt": "2026-12-09T20:06:49+08:00",
+    "date": "2026-12-09",
+    "kind": "release",
+    "summary": "《时观器》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rvb3n6PY4",
+    "weiboUrl": "https://m.weibo.cn/detail/Rvb3n6PY4",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "summaryEn": "Chronovisor is now available"
   }
 ]

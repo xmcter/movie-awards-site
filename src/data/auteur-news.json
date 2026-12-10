@@ -1559,5 +1559,20 @@
     "weiboUrl": "https://m.weibo.cn/detail/Rvb3n6PY4",
     "weiboLabel": "微博·不爱吃饭的大马猴",
     "summaryEn": "Chronovisor is now available"
+  },
+  {
+    "id": "movie-peek-digger-first-resource",
+    "filmId": "digger",
+    "publishedAt": "2026-12-10T03:05:45+08:00",
+    "sourcePublishedAt": "2026-12-10T03:05:45+08:00",
+    "date": "2026-12-10",
+    "kind": "release",
+    "summary": "《挖掘者》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvdNq8r8Q",
+    "weiboUrl": "https://m.weibo.cn/detail/RvdNq8r8Q",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "Digger is now available"
   }
 ]

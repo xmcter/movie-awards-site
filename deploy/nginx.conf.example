@@ -31,7 +31,28 @@ server {
 
     # 英文 404。和站点 HTML 一起部署后才生效：线上在 out/en/404.html 就位之前
     # 不要把 error_page 指到这里，否则 /en 下的 404 会落到 nginx 默认页。
+
+    # /film 等只是静态导出目录、没有同名页面。目录自动补斜杠会写成 http，
+    # 再被尾斜杠 rewrite 去掉，形成循环。精确匹配一次跳到 https 列表或直接 404。
+    location = /film     { return 301 https://$host/films; }
+    location = /film/    { return 301 https://$host/films; }
+    location = /en/film  { return 301 https://$host/en/films; }
+    location = /en/film/ { return 301 https://$host/en/films; }
+    location = /insight     { return 404; }
+    location = /insight/    { return 404; }
+    location = /en/insight  { return 404; }
+    location = /en/insight/ { return 404; }
+    location = /event       { return 404; }
+    location = /event/      { return 404; }
+    location = /en/event    { return 404; }
+    location = /en/event/   { return 404; }
+    location = /_next       { return 404; }
+    location = /_next/      { return 404; }
+    location = /award-icons { return 404; }
+    location = /award-icons/{ return 404; }
+
     location /en/ {
+        absolute_redirect off;
         error_page 404 /en/404.html;
         rewrite ^/en/(.+)/$ https://$host/en/$1 permanent;
         try_files $uri $uri.html $uri/ =404;
@@ -39,6 +60,7 @@ server {
     }
 
     location / {
+        absolute_redirect off;
         # Next.js static export emits path.html (no trailingSlash):
         # /film/id/ -> /film/id, unknown paths -> site 404 page (not nginx default).
         # 尾斜杠直接 301 到 https（不要先落到 http:// 再跳一次）。

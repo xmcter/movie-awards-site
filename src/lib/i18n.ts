@@ -14,12 +14,16 @@ export function isEnPath(pathname: string | null | undefined): boolean {
 
 /** Map a Chinese path to its English counterpart (and back). */
 export function toEnPath(pathname: string): string {
+  // Next.js not-found 内部路径是 /_not-found；英文 404 静态页在 /en/404
+  if (pathname === "/_not-found" || pathname.endsWith("/_not-found")) return "/en/404";
   if (pathname === "/") return "/en";
   if (pathname.startsWith("/en")) return pathname;
   return `/en${pathname}`;
 }
 
 export function toZhPath(pathname: string): string {
+  if (pathname === "/en/_not-found" || pathname.endsWith("/_not-found")) return "/404";
+  if (pathname === "/en/404") return "/404";
   if (pathname === "/en") return "/";
   if (pathname.startsWith("/en/")) return pathname.slice(3);
   return pathname;

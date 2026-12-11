@@ -99,6 +99,8 @@ MANUAL_REJECT_IDS = {
     "fifa-womens-world-cup-2027-final-draw": "live sports event (draw ceremony), not a film (2026-12-01)",
     "fifa-womens-world-cup-brazil-2027-final-draw": "live sports event (draw ceremony), not a film — same event, WON retitled with Brazil, slug changed so old reject missed it (2026-12-09)",
     "tyson-fury-vs-anthony-joshua": "live sports event (boxing match), not a film (2026-12-01)",
+    "nfl-netflix-gameday-christmas-bills-vs-broncos": "live sports event (NFL game), not a film (2026-12-11)",
+    "nfl-netflix-gameday-christmas-packers-vs-bears": "live sports event (NFL game), not a film (2026-12-11)",
     "hard-truths": "user reversed release approval and ordered removal from news site (2026-12-10); do not re-add",
     "prahaar-the-nikam-story": "duplicate of MotN entry prahaar-the-untold-story-of-ujjwal-nikam (same Netflix title 83075035, same date 2026-12-10); keep the MotN entry with full metadata (2026-12-09)",
 }

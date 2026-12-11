@@ -3,6 +3,8 @@ import Timeline from "@/components/Timeline";
 import PullToRefresh from "@/components/PullToRefresh";
 import { getTimelineEvents } from "@/lib/data";
 import { bilingualAlternatesEn, SITE_DESCRIPTION_EN } from "@/lib/i18n";
+import { takeInitialTimelineEvents } from "@/lib/timelineWindow";
+import { writeTimelineRestFile } from "@/lib/writeTimelineRest";
 
 export const metadata: Metadata = {
   title: "Screen News — New film streaming dates & release updates",
@@ -42,6 +44,8 @@ export const metadata: Metadata = {
 
 export default function HomePageEn() {
   const events = getTimelineEvents("en");
+  const { initial, rest } = takeInitialTimelineEvents(events);
+  const restUrl = writeTimelineRestFile("en", rest);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -59,7 +63,7 @@ export default function HomePageEn() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="space-y-8">
-        <Timeline events={events} locale="en" />
+        <Timeline events={initial} restUrl={restUrl} locale="en" />
       </div>
     </PullToRefresh>
   );

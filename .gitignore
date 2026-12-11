@@ -45,3 +45,6 @@ wts-candidates.json
 
 # generated at prebuild from src/data/auteur-news.json (public, no secrets)
 public/auteur-news.json
+
+# generated at home SSG from timeline events (public, no secrets)
+public/data/timeline-rest-*.json

@@ -1,6 +1,7 @@
 "use client";
 
 import { publicationTime } from "@/lib/timelineOrder";
+import { dayCountForBatches } from "@/lib/timelineWindow";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import ReleaseLabel from "@/components/ReleaseLabel";
@@ -184,23 +185,79 @@ function displayBadge(label?: string) {
   return label === "新品" ? "新片" : label;
 }
 
-/** 每批凑满大约这么多张主卡就停。天是分组单位，不把同一天拆开。 */
-const TIMELINE_BATCH_CARDS = 15;
 
-function dayCountForBatches(groups: { items: unknown[] }[], batches: number): number {
-  let index = 0;
-  for (let batch = 0; batch < batches && index < groups.length; batch++) {
-    let cards = 0;
-    while (index < groups.length) {
-      cards += groups[index]!.items.length;
-      index += 1;
-      if (cards >= TIMELINE_BATCH_CARDS) break;
+export default function Timeline({
+  events: initialEvents,
+  restUrl,
+  locale = "zh",
+}: {
+  events: TimelineEvent[];
+  /** 非首屏事件的静态 JSON；点击「更早」或筛选/搜索时再拉取。 */
+  restUrl?: string;
+  locale?: Locale;
+}) {
+  const [events, setEvents] = useState<TimelineEvent[]>(initialEvents);
+  const [restStatus, setRestStatus] = useState<"idle" | "loading" | "loaded" | "error">(
+    restUrl ? "idle" : "loaded",
+  );
+  const restPromiseRef = useRef<Promise<TimelineEvent[]> | null>(null);
+
+  useEffect(() => {
+    setEvents(initialEvents);
+    setRestStatus(restUrl ? "idle" : "loaded");
+    restPromiseRef.current = null;
+  }, [initialEvents, restUrl]);
+
+  const ensureRestLoaded = useCallback(async (): Promise<TimelineEvent[]> => {
+    if (!restUrl || restStatus === "loaded") return events;
+    if (restPromiseRef.current) return restPromiseRef.current;
+    setRestStatus("loading");
+    const p = fetch(restUrl)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`rest ${res.status}`);
+        const extra = (await res.json()) as TimelineEvent[];
+        const merged = [...initialEvents, ...extra];
+        setEvents(merged);
+        setRestStatus("loaded");
+        return merged;
+      })
+      .catch((err) => {
+        console.error("timeline rest load failed", err);
+        setRestStatus("error");
+        restPromiseRef.current = null;
+        return events;
+      });
+    restPromiseRef.current = p;
+    return p;
+  }, [restUrl, restStatus, events, initialEvents]);
+
+  // 首屏 HTML 不含其余事件；空闲时预取，筛选/搜索不必干等。
+  useEffect(() => {
+    if (!restUrl || restStatus !== "idle") return;
+    let cancelled = false;
+    const run = () => {
+      if (!cancelled) void ensureRestLoaded();
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    if (typeof w.requestIdleCallback === "function") {
+      idleId = w.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      timeoutId = window.setTimeout(run, 800);
     }
-  }
-  return index;
-}
+    return () => {
+      cancelled = true;
+      if (idleId !== undefined && typeof w.cancelIdleCallback === "function") {
+        w.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [restUrl, restStatus, ensureRestLoaded]);
 
-export default function Timeline({ events, locale = "zh" }: { events: TimelineEvent[]; locale?: Locale }) {
   const en = locale === "en";
   const dedupe = en ? dedupeSubtitleAgainstTitleEn : dedupeSubtitleAgainstTitle;
   // 把原有 filter / query 接回界面。匹配仍用下面的过滤函数，不另写一套。
@@ -540,7 +597,8 @@ export default function Timeline({ events, locale = "zh" }: { events: TimelineEv
   );
   const shownDayCount = dayCountForBatches(dayGroups, batches);
   const shownDayGroups = dayGroups.slice(0, shownDayCount);
-  const hasEarlier = shownDayCount < dayGroups.length;
+  const hasEarlier =
+    shownDayCount < dayGroups.length || restStatus === "idle" || restStatus === "loading" || restStatus === "error";
 
   // 按天分组的标题：相对（今天/昨天）+ 绝对日期，中英文各一套。
   const today = shanghaiToday();
@@ -967,10 +1025,29 @@ export default function Timeline({ events, locale = "zh" }: { events: TimelineEv
             <div className="flex justify-center">
               <button
                 type="button"
-                onClick={() => setBatches((n) => n + 1)}
-                className="rounded-full border border-cinema-border/80 bg-cinema-card px-4 py-2 text-sm text-cinema-text transition hover:border-cinema-gold/40 hover:text-cinema-gold"
+                disabled={restStatus === "loading"}
+                onClick={() => {
+                  void (async () => {
+                    const before = events.length;
+                    const merged = await ensureRestLoaded();
+                    setBatches((n) =>
+                      restUrl && n === 1 && merged.length > before ? 2 : n + 1,
+                    );
+                  })();
+                }}
+                className="rounded-full border border-cinema-border/80 bg-cinema-card px-4 py-2 text-sm text-cinema-text transition hover:border-cinema-gold/40 hover:text-cinema-gold disabled:opacity-50"
               >
-                {en ? "Earlier updates" : "更早的动态"}
+                {restStatus === "loading"
+                  ? en
+                    ? "Loading…"
+                    : "加载中…"
+                  : restStatus === "error"
+                    ? en
+                      ? "Retry earlier updates"
+                      : "重试加载更早动态"
+                    : en
+                      ? "Earlier updates"
+                      : "更早的动态"}
               </button>
             </div>
           ) : null}

@@ -3,6 +3,8 @@ import Timeline from "@/components/Timeline";
 import PullToRefresh from "@/components/PullToRefresh";
 import { getTimelineEvents } from "@/lib/data";
 import { bilingualAlternates } from "@/lib/i18n";
+import { takeInitialTimelineEvents } from "@/lib/timelineWindow";
+import { writeTimelineRestFile } from "@/lib/writeTimelineRest";
 
 export const metadata: Metadata = {
   alternates: bilingualAlternates("/"),
@@ -10,6 +12,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const events = getTimelineEvents();
+  const { initial, rest } = takeInitialTimelineEvents(events);
+  const restUrl = writeTimelineRestFile("zh", rest);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -27,7 +31,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="space-y-8">
-        <Timeline events={events} />
+        <Timeline events={initial} restUrl={restUrl} />
       </div>
     </PullToRefresh>
   );

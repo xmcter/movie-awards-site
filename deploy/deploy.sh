@@ -14,6 +14,10 @@ BAK="${REMOTE_DIR}.bak-${STAMP}"
 cd "$ROOT"
 npm run build
 
+# 首页延后加载的时间线其余事件，必须随静态资源发布。
+test -f "$ROOT/out/data/timeline-rest-zh.json"
+test -f "$ROOT/out/data/timeline-rest-en.json"
+
 # Static export writes the /en home page as out/en.html (not out/en/index.html),
 # so /en/ (trailing slash) 403s on nginx. Copy it so both /en and /en/ serve.
 if [[ -f "$ROOT/out/en.html" ]]; then

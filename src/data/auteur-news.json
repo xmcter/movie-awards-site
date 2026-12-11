@@ -1574,5 +1574,50 @@
     "weiboUrl": "https://m.weibo.cn/detail/RvdNq8r8Q",
     "weiboLabel": "微博·华坚冯力士v",
     "summaryEn": "Digger is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37854570-first-resource",
+    "filmId": "movie-douban-37854570",
+    "publishedAt": "2026-12-11T19:43:00+08:00",
+    "sourcePublishedAt": "2026-12-11T19:43:00+08:00",
+    "date": "2026-12-11",
+    "kind": "release",
+    "summary": "《以他人之名》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvtKHgCep",
+    "weiboUrl": "https://m.weibo.cn/detail/RvtKHgCep",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "En nombre de otro is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37344569-first-resource",
+    "filmId": "movie-douban-37344569",
+    "publishedAt": "2026-12-11T17:28:21+08:00",
+    "sourcePublishedAt": "2026-12-11T17:28:21+08:00",
+    "date": "2026-12-11",
+    "kind": "release",
+    "summary": "《贤女》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvsS2yjCM",
+    "weiboUrl": "https://m.weibo.cn/detail/RvsS2yjCM",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "Virtuosas is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37437634-first-resource",
+    "filmId": "movie-douban-37437634",
+    "publishedAt": "2026-12-11T17:07:29+08:00",
+    "sourcePublishedAt": "2026-12-11T17:07:29+08:00",
+    "date": "2026-12-11",
+    "kind": "release",
+    "summary": "《超级倒霉日》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvsJzxoX1",
+    "weiboUrl": "https://m.weibo.cn/detail/RvsJzxoX1",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "Bad Day is now available"
   }
 ]

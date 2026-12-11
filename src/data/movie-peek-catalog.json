@@ -2762,6 +2762,109 @@
       "streaming": [],
       "poster": "/posters/movie-douban-37931989.jpg",
       "runtime": 99
+    },
+    {
+      "id": "movie-douban-37854570",
+      "title": "以他人之名",
+      "year": 2026,
+      "synopsis": "故事将在场将全国推入混乱与不安的全面大停电中展开，以此极限情境构建起一部扣人心弦的惊悚悬疑片。在这突如其来的黑暗中——没有通讯，没有电力，亦无任何确定性——角色们被迫与时间赛跑，深陷于由秘密、不可逆的决定与意想不到的反转所构筑的网罗之中。",
+      "directors": [
+        "奥里奥尔·保罗"
+      ],
+      "cast": [
+        "爱德华·费尔南德斯",
+        "马里奥·卡萨斯",
+        "布兰卡·苏亚雷斯",
+        "尼古拉斯·弗兰斯拉",
+        "亚历山德拉·希门内斯",
+        "布兰卡·帕雷斯",
+        "哈维尔·贝尔特兰",
+        "阿娜·瓦格纳",
+        "克里斯蒂娜·普拉萨斯",
+        "Antonio Buíl",
+        "Marta Bayarri",
+        "Ariadna Gaya",
+        "宝拉·布兰科",
+        "约瑟夫·玛丽亚·亚历杭德烈",
+        "Enric Barba"
+      ],
+      "genres": [
+        "剧情",
+        "悬疑",
+        "惊悚"
+      ],
+      "country": [
+        "西班牙"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37854570.jpg",
+      "runtime": 126,
+      "synopsisEn": "Set during a nationwide blackout that plunges the country into chaos and unease, this gripping thriller follows characters forced to race against time in sudden darkness — no communications, no power, no certainty — as they become entangled in a web of secrets, irreversible decisions and unexpected twists."
+    },
+    {
+      "id": "movie-douban-37344569",
+      "title": "贤女",
+      "year": 2025,
+      "synopsis": "维吉尼亚·海因泽尔是专做保守女性的成长教练，一场名为“贞洁之旅”的VIP静养营抽签开营，一群基督徒女性入选，在营地规范下打磨理想的妻子与母亲形象。格米娜等人一步步投入这套训练，氛围却悄悄变味，不适、猜忌和失控接连冒头。营地本该是个人蜕变的机会，却把每个人推向越来越难预测的极端处境，表演、祷告和规矩背后，藏着没人敢先戳破的危险。",
+      "directors": [
+        "Cíntia Domit Bittar"
+      ],
+      "cast": [
+        "布鲁纳·林斯迈耶",
+        "玛丽亚·加兰特",
+        "Juliana Lourenção",
+        "Sarah Motta",
+        "Brisa Marques",
+        "Fernando Bispo",
+        "Nene Borges",
+        "加布里埃尔·嘉道依"
+      ],
+      "genres": [
+        "剧情",
+        "恐怖"
+      ],
+      "country": [
+        "巴西"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37344569.jpg",
+      "runtime": 86,
+      "synopsisEn": "A growth coach for conservative women runs a VIP retreat called the 'Chastity Journey', open by lottery to a group of Christian women who train under camp rules to become ideal wives and mothers. As the women throw themselves into the program, the mood quietly shifts: discomfort, suspicion and loss of control surface one after another, pushing each of them toward increasingly unpredictable extremes behind the performances, prayers and rules."
+    },
+    {
+      "id": "movie-douban-37437634",
+      "title": "超级倒霉日",
+      "year": 2026,
+      "synopsis": "单亲妈妈乔伊（卡梅隆·迪亚兹 饰）遇上人生中最糟糕的一天，还得拼命坚守她对女儿的小小承诺。",
+      "directors": [
+        "杰克·西曼斯基"
+      ],
+      "cast": [
+        "卡梅隆·迪亚兹",
+        "艾德·奥尼尔",
+        "杰西卡·贝尔金",
+        "马克·杜普拉斯",
+        "雪莉·可拉",
+        "P·J·伯恩",
+        "艾迪·帕特森",
+        "约翰·希金斯",
+        "K·卡兰",
+        "本·施瓦茨",
+        "莉萨·拉皮拉",
+        "丹妮尔·布鲁克斯",
+        "罗伯·考德瑞",
+        "凯文·查普曼",
+        "莱齐·费利兹"
+      ],
+      "genres": [
+        "喜剧"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37437634.jpg",
+      "synopsisEn": "A single mother (Cameron Diaz) faces the worst day of her life while desperately trying to keep a small promise to her daughter."
     }
   ],
   "ceremonies": []

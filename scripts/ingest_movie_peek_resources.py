@@ -84,6 +84,82 @@ CONFIG_KEYS = frozenset({ENV_SSH_HOST, ENV_SSH_IDENTITY, ENV_API_BASE})
 FETCH_RETRIES = 2
 DEFAULT_GROUP_LIMIT = 5000
 _TIME_PREFIX_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?")
+_LEADING_EMOJI_RE = re.compile(
+    r"^[\s🔥✨🎬🎥🎞📽🍿📺🌟⭐🏆🥇🥈🥉📌📍🆕▶►🎉💥⚡💎👑❤️"
+    r"\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+"
+)
+_COUNTRIES_PATTERN = (
+    r"中国(?:大陆|香港|台湾)?|香港|台湾|美国|英国|法国|德国|日本|韩国|意大利|西班牙|俄罗斯|苏联|"
+    r"瑞典|挪威|丹麦|芬兰|冰岛|黑山|波兰|捷克|匈牙利|奥地利|瑞士|比利时|荷兰|葡萄牙|希腊|"
+    r"土耳其|伊朗|印度|巴西|阿根廷|墨西哥|加拿大|澳大利亚|新西兰|爱尔兰|罗马尼亚|保加利亚|"
+    r"塞尔维亚|克罗地亚|乌克兰|以色列|埃及|摩洛哥|泰国|越南|菲律宾|马来西亚|新加坡|印尼|"
+    r"智利|哥伦比亚|秘鲁|古巴|格鲁吉亚|亚美尼亚|立陶宛|拉脱维亚|爱沙尼亚|斯洛伐克|"
+    r"斯洛文尼亚|北马其顿|波黑|阿尔巴尼亚|突尼斯|阿尔及利亚|塞内加尔|尼日利亚|南非|"
+    r"巴基斯坦|孟加拉|斯里兰卡|尼泊尔|不丹|蒙古|哈萨克斯坦|乌兹别克斯坦|吉尔吉斯斯坦|"
+    r"黎巴嫩|巴勒斯坦|叙利亚|约旦|伊拉克|沙特|阿联酋|卡塔尔"
+)
+_AWARD_PREFIX_RE = re.compile(
+    r"^(?:第[0-9一二三四五六七八九十百千]+届.*?(?:奖|电影节|影节|影展|竞赛|单元|提名|入围|获奖)"
+    r"|(?:奥斯卡|戛纳|柏林|威尼斯|金球|金马|金像|金鸡|百花|华表|凯撒|戈雅|圣塞|洛迦诺|"
+    r"卡罗维发利|东京|釜山|上海|多伦多|圣丹斯|美国国家影评人|影评人协会|独立精神|哥谭|"
+    r"欧洲电影|英国电影学院).*?(?:奖|电影节|影节|影展|竞赛|单元|提名|入围|获奖|最佳)"
+    r"|最佳(?:影片|电影|剧情片|国际影片|外语片|动画|纪录|实验|短片|导演|男主角|女主角|"
+    r"男配角|女配角|编剧|摄影|新导演|处女作).*)"
+)
+_BADGE_BRACKET_RE = re.compile(
+    rf"^(?:\d{{4}}(?:[^\s]{{0,6}}(?:新片|电影|佳作|推荐|高分))?|豆瓣\s*[\d.]+分?|IMDb\s*[\d.]+|"
+    r"高清|超清|蓝光|自压|自译|首发|补档|新片|推荐|高分推荐|高分|经典|纪录片|短片|动画|获奖|入围|提名|"
+    r"(?:高分|年度|必看|冷门|小众|经典|获奖)?(?:新片|佳作|推荐)|"
+    rf"(?:{_COUNTRIES_PATTERN})(?:[\s/·,，、:：].*)?|"
+    r"(?:导演|主演|编剧|制片|国家|地区|语言|类型|片长|年份|豆瓣|IMDb)\s*[:：].*)$",
+    re.I,
+)
+_CLOSED_META_PAREN_RE = re.compile(
+    rf"\s*[（(]\s*(?:(?:{_COUNTRIES_PATTERN})(?:[\s/·,，、:：]+[^）)]*)?|"
+    r"(?:导演|主演|编剧|制片)\s*[:：][^）)]+|"
+    r"第[0-9一二三四五六七八九十百千]+届[^）)]*|"
+    r"(?:中[\u4e00-\u9fff]{1,2}双字|[\u4e00-\u9fff]{1,5}语字幕|中字|双字|英字|生肉|熟肉|无字|官中|简繁|"
+    r"4[kK]|HDR|1080[pP]?|(?:全面|精校)?注释版|(?:正式|精校)?修订版|未删减版|无删减版|完整版|修复版))\s*[）)]\s*$"
+)
+_CN_TAG_BODY = (
+    r"(?:内嵌|内封|外挂|特效|官方|精校|自压|简繁|双语)*"
+    r"(?:[\u4e00-\u9fff]{1,5}语|中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印文简繁]?|双语|简繁|官方|外挂|内封|内嵌|特效|纯|无)?字幕"
+    r"|(?:内嵌|内封|外挂|官方|精校|自压|硬|软)?"
+    r"(?:中[\u4e00-\u9fff]{1,2}双字|双语双字|简繁双字|双字|中字|英字|无字|生肉|熟肉|官中|简中|繁中|简繁|中英|简英|繁英)"
+    r"|内嵌|内封|外挂|手慢无|秒存|速存|自压|自译|特效字幕"
+    r"|中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印粤]|国[英粤]|粤语|国语"
+    r"|(?:[\u4e00-\u9fff]{0,5}(?:注释|修订|校对|精校|精译|精翻|翻译|压制|修复|剪辑|删减|洗|自压|蓝光|原盘|高码|高码率|字幕)|"
+    r"正式|完整|加长|公映|终极|珍藏|典藏|流媒体|数字|导剪|重制|试映|流出|新译)版"
+)
+_LATIN_TAG_BODY = (
+    r"(?i:hdr(?:10\+?)?|uhd|dolby\s*vision|[48]k|2160p|1080(?:\+|p)?|720p|"
+    r"web[-_ ]?dl|webrip|bdrip|blu[-_ ]?ray|remux|dvdrip|hdtv|hevc|x265|x264|h\.?265|h\.?264|10bit)"
+)
+_TAG_BOUNDARY = r"(?:\s+|[，,、/]\s*|(?<=[》）】\]]))"
+_TAG_SPLIT_RE = re.compile(
+    rf"(?:{_TAG_BOUNDARY}(?:{_CN_TAG_BODY})(?=\s|$|[，,、/（(【\[：:\+]|第\d+)"
+    rf"|{_TAG_BOUNDARY}(?:{_LATIN_TAG_BODY})(?=\s|$|[，,、/（(【\[：:\+]|[^\x00-\x7F])"
+    rf"|(?<=[\u4e00-\u9fff》）】\]])"
+    r"(?:中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印]双字|全面注释版|正式修订版|1080[pP]|2160[pP])"
+    r"(?=\s|$|[，,、/（(【\[：:\+]|第\d+|[^\x00-\x7F]))"
+)
+_LEADING_TAG_RE = re.compile(rf"^(?:{_CN_TAG_BODY}|{_LATIN_TAG_BODY})\s+(?=\S)")
+_STANDALONE_TAG_RE = re.compile(rf"^(?:{_CN_TAG_BODY}|{_LATIN_TAG_BODY})$")
+_GENRE_TAIL_WORDS = (
+    r"(?:剧情片|纪录片|动画片|惊悚片|悬疑片|犯罪片|喜剧片|动作片|恐怖片|"
+    r"爱情片|科幻片|奇幻片|战争片|文艺片|实验片|公路片|传记片|灾难片|武侠片|歌舞片|历史片|"
+    r"家庭片|青春片|微电影|实验电影|独立电影|艺术电影|佳作|神作|力作)"
+)
+_GENRE_TAIL_RE = re.compile(rf"\s+[\u4e00-\u9fff]+{_GENRE_TAIL_WORDS}$")
+_COMMA_BLURB_TAIL_RE = re.compile(
+    rf"^(?:灵感(?:源自|来自|来源于)?|推荐|力荐|强烈推荐|必看|豆瓣|说明|改编|执导|"
+    r"讲述|故事(?:讲述|发生|围绕|聚焦)|本片|影片|一部|年度(?:十佳|最佳|必看|黑马|神作|佳作)|"
+    r"根据.{0,20}改编|由.{0,20}(?:执导|主演|导演)|(?:导演|主演|编剧)\s*[:：]?|"
+    r"评分|高分|IMDb(?:\s*[:：]?\s*[\d.]|\b)|烂番茄|提示|简介|附\s*[:：]|注\s*[:：]|"
+    r"(?:获|荣膺|斩获|入围|提名|角逐|献映|首映|展映).*(?:奖|电影节|影展|戛纳|柏林|威尼斯|奥斯卡|金球|金马|金像|主竞赛|单元)|"
+    rf"[\u4e00-\u9fff]*{_GENRE_TAIL_WORDS}(?=$|[，,])|"
+    r"(?:(?i:4k|1080|uhd|hdr)|中字|双字|中法|中德|中日|中英|生肉|熟肉)(?=\s|$|[，,、/]|[^\x00-\x7F]))"
+)
 
 
 class FetchFailed(Exception):
@@ -113,20 +189,111 @@ def weibo_url(value):
     return None
 
 
-def clean_title(value):
-    value = str(value or "").strip(" 《》")
-    value = re.sub(r"^[🔥✨🎬\s]+", "", value)
-    value = re.split(r"\s+(?:英字|内嵌|内封|外挂|手慢无|HDR|4K|1080\+|1080[pP])", value, maxsplit=1)[0]
+def _strip_unclosed_trailing_parens(value: str) -> str:
+    """Drop truncated/unclosed trailing parentheticals (e.g. ' (Morgenk', '（法国 埃里克')."""
+    for pattern in (r"\s*（[^）]*$", r"\s*\([^)]*$", r"\s*［[^］]*$", r"\s*\[[^\]]*$"):
+        while True:
+            stripped = re.sub(pattern, "", value)
+            if stripped == value:
+                break
+            value = stripped
+    return value
+
+
+def _strip_closed_meta_parens(value: str) -> str:
+    """Drop closed trailing parentheticals containing country/director/subtitle/edition paste."""
+    while True:
+        stripped = _CLOSED_META_PAREN_RE.sub("", value)
+        if stripped == value:
+            break
+        value = stripped
+    return value
+
+
+def _clean_title_tail(value: str) -> str:
+    """Clean tags, unclosed/metadata parens, blurbs, and colon director tails."""
+    value = _LEADING_EMOJI_RE.sub("", value).strip(" 《》「」『』")
+    while True:
+        stripped = _LEADING_TAG_RE.sub("", value)
+        if stripped == value:
+            break
+        value = stripped.strip()
+    value = _strip_unclosed_trailing_parens(value)
+    value = _strip_closed_meta_parens(value)
+    parts = _TAG_SPLIT_RE.split(value, maxsplit=1)
+    had_tag = len(parts) > 1
+    value = parts[0]
     value = re.sub(r"\s*tt\d{5,}\d*", "", value, flags=re.I)
-    value = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片)\s*$", "", value)
+    value = re.sub(
+        r"\s*[｜|]\s*(?:豆瓣|\d{4}\b|[\u4e00-\u9fff]{1,5}语字幕|中字|双字|4[kK]|1080|HDR|UHD).*$",
+        "",
+        value,
+    )
+    if had_tag:
+        value = re.sub(r"\s+(?:第\d+[集期]?|EP?\d+)\s*$", "", value, flags=re.I)
+    value = re.sub(r"\s+第[0-9一二三四五六七八九十百千]+届.*$", "", value)
+    value = re.sub(r"\s+(?:豆瓣|IMDb)\s*[:：]?\s*[\d.]+分?.*$", "", value, flags=re.I)
+    for match in re.finditer(r"[，,]", value):
+        head = value[:match.start()].strip()
+        tail = value[match.end():].strip()
+        if head and (_COMMA_BLURB_TAIL_RE.match(tail) or had_tag):
+            value = head
+            break
+    value = _GENRE_TAIL_RE.sub("", value)
+    value = _strip_closed_meta_parens(value)
+    trailing_stripped = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片)\s*$", "", value)
+    if trailing_stripped != value:
+        value = re.sub(r"\s+(?:第\d+[集期]?|EP?\d+)\s*$", "", trailing_stripped, flags=re.I)
     # 「片名 : 导演」是资源站粘贴，不是片名词。英文冒号副标题（含拉丁字母）保留；重复出现时剥干净。
     while True:
-        stripped = re.sub(r"\s+[:：]\s*(?!.*[A-Za-z])[^:：]{1,12}\s*[:：]?\s*$", "", value)
+        stripped = re.sub(r"\s+[:：]\s*(?!.*[A-Za-z])[^:：]{1,16}\s*[:：]?\s*$", "", value)
         if stripped == value:
             break
         value = stripped
     value = re.sub(r"\s*\+\s*$", "", value)  # split at " 4K" leaves "片名 +" residue
-    return re.sub(r"\s+", " ", value).strip(" :：《》")
+    return re.sub(r"\s+", " ", value).strip(" :：、,，《》「」『』")
+
+
+def _is_meta_bracket(inner: str) -> bool:
+    """True when bracket contents are awards, tags, years, or country/crew metadata."""
+    cleaned = _LEADING_EMOJI_RE.sub("", inner).strip(" 《》「」『』")
+    if not cleaned:
+        return True
+    if _AWARD_PREFIX_RE.match(cleaned) or _BADGE_BRACKET_RE.match(cleaned) or _STANDALONE_TAG_RE.match(cleaned):
+        return True
+    return not _clean_title_tail(cleaned)
+
+
+def clean_title(value):
+    value = _LEADING_EMOJI_RE.sub("", str(value or "")).strip(" 《》「」『』")
+    if not value:
+        return ""
+    if "【" in value:
+        # Strip metadata/badge 【...】 first when non-empty title text exists outside.
+        without_meta = re.sub(
+            r"【([^【】]*)】",
+            lambda m: " " if _is_meta_bracket(m.group(1)) else m.group(0),
+            value,
+        )
+        without_meta = re.sub(r"\s+", " ", without_meta).strip()
+        if without_meta:
+            value = without_meta
+        closed = re.search(r"【([^【】]+)】", value)
+        if closed:
+            value = closed.group(1)
+        elif "【" in value:
+            before, tail = value.split("【", 1)
+            cleaned_tail = _clean_title_tail(tail)
+            if not before.strip():
+                return cleaned_tail
+            if not cleaned_tail or (not _AWARD_PREFIX_RE.match(before.strip()) and _is_meta_bracket(tail)):
+                return _clean_title_tail(before)
+            return cleaned_tail
+    else:
+        award_guillemet = re.match(r"^([^《》]+?)《([^《》]+)(?:》.*)?$", value)
+        if award_guillemet and _AWARD_PREFIX_RE.match(award_guillemet.group(1).strip()):
+            value = award_guillemet.group(2)
+    return _clean_title_tail(value)
 
 
 def clean_synopsis(value):
@@ -160,7 +327,8 @@ def safe_text(value):
 
 def stable_lib_film_id(title: str) -> str:
     """Deterministic lowercase ASCII film slug for unverified library entries."""
-    clean = re.sub(r"\s+", " ", str(title or "").strip(" 《》"))
+    raw = re.sub(r"\s+", " ", str(title or "").strip(" 《》"))
+    clean = clean_title(raw) or raw
     ascii_part = re.sub(r"[^a-z0-9]+", "-", clean.lower()).strip("-")[:32].strip("-")
     digest = hashlib.sha1(clean.encode("utf-8")).hexdigest()[:8]
     return f"movie-lib-{ascii_part}-{digest}" if ascii_part else f"movie-lib-{digest}"
@@ -424,9 +592,6 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
             skip("known detail-page Douban mismatch; held for editorial review")
             continue
         title = clean_title(safe_text(meta.get("title"))) or clean_title(safe_text(raw_title))
-        if not title:
-            fallback = safe_text(raw_title).strip(" 《》")
-            title = fallback if fallback else ""
         if not title:
             skip("empty title after cleanup")
             continue

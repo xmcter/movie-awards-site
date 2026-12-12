@@ -169,6 +169,48 @@ class ImporterTests(unittest.TestCase):
         self.assertEqual(clean_title("《测试片》 : 张三 : 李四 4K +"), "测试片")
         self.assertEqual(clean_title("Mission: Impossible: Dead Reckoning 中字"), "Mission: Impossible: Dead Reckoning")
 
+    def test_clean_title_weibo_share_post_garbage(self):
+        self.assertEqual(clean_title("在浪中 中法双字 第50"), "在浪中")
+        self.assertEqual(clean_title("第60届美国国家影评人协会奖最佳实验电影【晨间集会 (Morgenk"), "晨间集会")
+        self.assertEqual(clean_title("错觉而已 中法 全面注释版（法国 埃里克"), "错觉而已")
+        self.assertEqual(clean_title("防弹灵魂 瑞典语字幕 北欧现实主义剧情片， 灵感源自瑞典"), "防弹灵魂")
+        self.assertEqual(clean_title("持守此山 （黑山 佩塔尔·格洛马济奇"), "持守此山")
+
+    def test_clean_title_award_brackets_parens_editions_and_preserves_legit_titles(self):
+        cases = [
+            ("第78届戛纳国际电影节最佳女演员【某种声音】 中德双字", "某种声音"),
+            ("【第60届美国国家影评人协会奖】错觉而已 正式修订版（法国 埃里克·侯麦）", "错觉而已"),
+            ("🔥 第98届奥斯卡最佳国际影片【秘密特工 (O Agente Secr", "秘密特工"),
+            ("持守此山 （黑山 佩塔尔·格洛马济奇） 中日字幕 第12", "持守此山"),
+            ("防弹灵魂 北欧现实主义剧情片， 灵感源自瑞典", "防弹灵魂"),
+            ("在浪中，豆瓣8.4高分推荐", "在浪中"),
+            ("我毕业了，但。。。", "我毕业了，但。。。"),
+            ("苏姆苏姆，星辰之夜", "苏姆苏姆，星辰之夜"),
+            ("在浪中 第2部 中法双字", "在浪中 第2部"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(clean_title(raw), expected)
+
+    def test_plan_ingest_uses_cleaned_title_for_display_and_stable_lib_id(self):
+        raw = "第60届美国国家影评人协会奖最佳实验电影【晨间集会 (Morgenk"
+        row = {"title": raw, "posted_at": DAY + " 20:00:00"}
+        detail = copy.deepcopy(DETAIL)
+        detail["title_match"] = {"primary_title": "第60届美国国家影评人协会奖最佳实验电影"}
+        detail["meta"] = {"title": "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+        detail["links"][0]["title"] = "晨间集会 中字"
+        detail["links"][0]["created_at"] = DAY + " 20:00:00"
+
+        catalog, news, report = self.plan([row], {raw: detail})
+        self.assertEqual((report["films_added"], report["news_added"]), (1, 1))
+        film = catalog["films"][0]
+        self.assertEqual(film["title"], "晨间集会")
+        self.assertEqual(film["id"], stable_lib_film_id("晨间集会"))
+        self.assertEqual(stable_lib_film_id(raw), stable_lib_film_id("晨间集会"))
+        self.assertEqual(news[0]["summary"], "《晨间集会》已上线")
+        self.assertNotIn("year", film)
+        self.assertNotIn("douban", json.dumps(film))
+
     def test_idempotent_across_runs_and_source_aliases(self):
         catalog, news, _ = self.plan()
         self.persist(catalog, news)

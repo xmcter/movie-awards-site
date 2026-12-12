@@ -1135,12 +1135,116 @@ _SHARE_JUNK_SYN_RE = re.compile(
 )
 
 
+def _has_film_info(text: str) -> bool:
+    """True when text still carries director/award/festival/plot cues worth keeping."""
+    return bool(
+        re.search(
+            r"执导|自编自导|导演|主演|编剧|获奖|提名|入围|奥斯卡|电影节|金熊|金狮|金棕榈|金豹|"
+            r"圣丹斯|戛纳|柏林|威尼斯|欧洲电影奖|洛迦诺|审团|评审团|最佳|讲述|故事|改编|纪录长片|"
+            r"纪录片|短片|动画|剧情片|喜剧|惊悚|关于|生活|发现|面对|导演作品",
+            text,
+        )
+    )
+
+
+def _normalize_douban_fields(text: str) -> str:
+    """Collapse ◎导 演 / ◎类 别 spaced labels into 导演/类型 for parsing."""
+    s = text
+    s = re.sub(r"◎\s*译\s*名", "译名", s)
+    s = re.sub(r"◎\s*片\s*名", "片名", s)
+    s = re.sub(r"◎\s*年\s*代", "年代", s)
+    s = re.sub(r"◎\s*产\s*地", "产地", s)
+    s = re.sub(r"◎\s*类\s*别", "类型", s)
+    s = re.sub(r"◎\s*语\s*言", "语言", s)
+    s = re.sub(r"◎\s*上\s*映\s*日\s*期", "上映日期", s)
+    s = re.sub(r"◎\s*片\s*长", "片长", s)
+    s = re.sub(r"◎\s*导\s*演", "导演", s)
+    s = re.sub(r"◎\s*编\s*剧", "编剧", s)
+    s = re.sub(r"◎\s*主\s*演", "主演", s)
+    s = re.sub(r"◎\s*IMDb[^\s]*", "IMDb", s, flags=re.I)
+    return s
+
+
+def _clean_person_name(name: str) -> str:
+    name = re.sub(r"\btt\d{5,}\b", "", name)
+    name = re.sub(r"(?:WEB[-_ ]?DL|1080p|2160p|无字|夸克|百度).*$", "", name, flags=re.I)
+    name = re.split(r"\s{2,}|\s(?=编剧|主演|类型|又名|原名|制片|上映|片长|IMDb)", name.strip())[0]
+    # Prefer Chinese / first token before latin full name when both present
+    m = re.match(r"^([\u4e00-\u9fff·•\.]{2,20})", name.strip())
+    if m:
+        return m.group(1).strip(" /")
+    name = re.sub(r"\s+[A-Z][a-z].*$", "", name).strip(" /")
+    return name.strip(" /")[:30]
+
+
+def _compact_meta_block(text: str) -> str:
+    """Keep title/director/awards from a Douban-style field dump; drop tech tails."""
+    s = _normalize_douban_fields(text)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\btt\d{5,}\b", " ", s)
+    s = re.sub(r"(?:WEB[-_ ]?DL|1080p|2160p|无字|夸克|百度|迅雷)\S*", " ", s, flags=re.I)
+    s = re.sub(r"^【?\s*🔗\s*[:：]?\s*", "", s).strip()
+    s = re.sub(r"^洗版\b[^\u4e00-\u9fff◎译片导]{0,40}", "", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    parts = []
+    m_title = re.search(r"(《[^》]+》)", s)
+    if not m_title:
+        m_title = re.search(r"(?:译名|片名)\s*[:：]?\s*([^\s/◎]{1,40})", s)
+    if not m_title:
+        m_title = re.match(r"^([\u4e00-\u9fffA-Za-z0-9·：:：]{1,40})", s)
+    if m_title:
+        t = m_title.group(1).strip().split("/")[0].strip()
+        if not t.startswith("《") and re.search(r"[\u4e00-\u9fff]", t):
+            t = f"《{t}》"
+        if t and len(t) <= 42:
+            parts.append(t)
+    m_dir = re.search(
+        r"导演\s*[:：]?\s*([^类型制片国家语言上映片长IMDb又名原名编剧主演年代产地]{2,60})",
+        s,
+    )
+    if m_dir:
+        name = _clean_person_name(m_dir.group(1))
+        if name and len(name) >= 2:
+            parts.append("导演：" + name)
+    # Free-form "奥斯卡提名纪录片导演X最新短片" — keep once, skip duplicate 导演：
+    m_free = re.search(r"((?:奥斯卡|戛纳|柏林|威尼斯)[^。，]{0,20}导演[^。，]{2,36})", s)
+    if m_free:
+        free = m_free.group(1).strip()
+        # If we already have 导演：same person, prefer the richer free phrase alone
+        if parts and parts[-1].startswith("导演：") and parts[-1][3:] in free:
+            parts[-1] = free
+        elif free not in "".join(parts):
+            parts.append(free)
+    m_awards = re.findall(
+        r"(?:★\s*)?(?:第?\d+届[^★。，]{2,48}?(?:最佳\S+|提名|大奖|金豹奖|金熊奖|金狮奖|金棕榈|审团大奖))",
+        s,
+    )
+    for a in m_awards[:4]:
+        a = re.sub(r"\s+", " ", a).strip(" ★")
+        if a and a not in "".join(parts):
+            parts.append(a)
+    m_genre = re.search(r"(?:类型|类别)\s*[:：]?\s*(.+?)(?=\s*(?:导演|编剧|主演|产地|语言|上映|片长|IMDb|制片)|$)", s)
+    if m_genre and not any(x in "".join(parts) for x in ("纪录", "剧情", "短片", "动画", "喜剧", "惊悚")):
+        g = m_genre.group(1).strip().split("制片")[0]
+        g = re.split(r"\s*(?:导演|编剧|主演)\b", g)[0].strip(" /")
+        g = re.sub(r"\s+", "", g)
+        if g and len(g) <= 24:
+            parts.append(g)
+    out = " ".join(dict.fromkeys(p for p in parts if p)).strip()
+    # Drop trailing truncated field crumbs
+    out = re.sub(r"\s*(?:制片国家|制片国家/地|IMDb)\s*$", "", out).strip()
+    return out if _has_film_info(out) or (len(out) >= 8 and "导演" in out) else ""
+
+
+
 def clean_synopsis(value):
-    """Strip Weibo share-post packaging/credits from synopses while preserving real plot."""
-    raw = safe_text(value).replace("\uFFFC", "").replace("\u200b", "").strip()
+    """Strip Weibo share-post packaging/credits; keep director, awards, and real plot."""
+    raw = safe_text(value).replace("￼", "").replace("​", "").strip()
+    paren_dir_keep = ""
     if not raw:
         return ""
-    if _SHARE_JUNK_SYN_RE.search(raw):
+    # Whole-string share junk with no recoverable film info.
+    if _SHARE_JUNK_SYN_RE.search(raw) and not _has_film_info(raw):
         return ""
     if re.fullmatch(r"[^。！？.!?]{1,40}\s+\S{2,20}主演(?:台剧|日剧|韩剧|美剧|港剧|英剧|电影)", raw):
         return ""
@@ -1173,19 +1277,39 @@ def clean_synopsis(value):
     s = re.sub(r"^【\s*🔗\s*[:：]?\s*", "", s)
     s = re.sub(
         r"^(?:【[^】]*】\s*)+",
-        lambda m: "" if ("导言" in m.group(0) or "\\" in m.group(0) or "每日" in m.group(0)) else m.group(0),
+        lambda m: "" if ("导言" in m.group(0) or chr(92) in m.group(0) or "每日" in m.group(0)) else m.group(0),
         s,
     ).strip()
     if s != before:
         had_share_wrapper = True
 
-    if re.match(r"^「自译[^」]*」", s):
+    # 「自译推荐」…JP-390，翻译&校对&压制：…  — drop wrapper, keep film sentences after.
+    if re.match(r"^「自译", s) or "自译推荐" in s[:24]:
         had_share_wrapper = True
-        m_jp = re.search(r"(?:丨|\|)\s*JP-\d+\s*[，,。.\s]*", s)
-        if m_jp:
-            s = s[m_jp.end():].strip()
+        m_credit = re.search(
+            r"(?:丨|\|)\s*JP-\d+\s*[，,。.\s]*(?:(?:翻译|校对|后期|压制)[^，,]*)*[，,。.\s]*",
+            s,
+        )
+        if m_credit:
+            s = s[m_credit.end():].strip()
         else:
             s = re.sub(r"^「自译[^」]*」\s*", "", s).strip()
+            s = re.sub(r"^自译推荐\s*", "", s).strip()
+            s = re.sub(
+                r"^.{0,80}?翻译\s*[&＆/、]?\s*校对\s*[&＆/、]?\s*后期\s*[&＆/、]?\s*压制\s*[:：]\s*\S+\s*[，,。.\s]*",
+                "", s,
+            ).strip()
+        # Prefer the sentence that starts at the first 《real title》 after credits.
+        m_book = re.search(r"《[^》]+》[^【]{0,80}(?:导演|自编自导|执导|入围|提名)", s)
+        if m_book:
+            s = s[m_book.start():].strip()
+        else:
+            s = re.sub(
+                r"^(?:最新高口碑|高口碑)?[^【]{0,40}【[^】]+】\s*(?:\((?:19|20)\d{2}\)|（(?:19|20)\d{2}）)?\s*",
+                "", s,
+            ).strip()
+            s = re.sub(r"^第\d+届[^，,]{0,50}(?:最佳\S+|大奖)?\s*", "", s).strip()
+        s = re.sub(r"[，,。.\s]*原创中字.*$", "", s).strip()
 
     while True:
         nxt = re.sub(
@@ -1195,6 +1319,15 @@ def clean_synopsis(value):
         if nxt == s:
             break
         s = nxt
+        had_share_wrapper = True
+
+    # Mid-string translator credits.
+    before = s
+    s = re.sub(
+        r"[，,。.\s]*(?:本片)?(?:(?:翻译|校对|校队|后期|压制|时间轴)(?:\s*[/&、]\s*)?)+\s*[:：]\s*[^，。]{1,30}",
+        "", s,
+    ).strip()
+    if s != before:
         had_share_wrapper = True
 
     if had_share_wrapper:
@@ -1208,85 +1341,100 @@ def clean_synopsis(value):
         or re.search(r"(?:^|\s)◎\s*(?:译\s*名|片\s*名)", s)
         or re.search(r"(?:^|\s)片名\s+\S+.*?(?:原名|又名|导演)", s)
         or (re.search(r"导演\s*[:：]", s) and re.search(r"(?:编剧|主演|类型|制片国家|上映日期)\s*[:：]", s))
+        or (re.search(r"(?:^|\s)片名\s+\S+", s) and re.search(r"(?:^|\s)导演\s+", s))
     )
     if is_meta_block:
         had_share_wrapper = True
         m_imdb = re.search(r"IMDb\s*[:：]?\s*tt\d+\s*", s, re.I)
-        if m_imdb and len(s[m_imdb.end():].strip()) >= 8:
+        if m_imdb and len(s[m_imdb.end():].strip()) >= 8 and _has_film_info(s[m_imdb.end():]):
             s = s[m_imdb.end():].strip()
-        elif "该字幕由" in s and re.search(r"主要演员\s*[:：]", s):
-            m_cast = re.search(r"主要演员\s*[:：].*?(?=\s[\u4e00-\u9fff]{2,}[，,])", s)
-            if not m_cast:
-                return ""
-            s = s[m_cast.end():].strip()
         else:
-            return ""
+            compacted = _compact_meta_block(s)
+            return compacted
 
-    if re.match(r"^.{1,80}?\s超清\s+(?:自压|中英)", s):
+    # Salvage "(国家 导演名)" credits before edition stripping eats them.
+    m_paren_dir = re.search(
+        r"[（(]((?:美国|英国|法国|德国|日本|韩国|意大利|西班牙|瑞典|丹麦|荷兰|比利时|瑞士|爱尔兰|澳大利亚|加拿大|中国|伊朗|土耳其|黑山|波兰|匈牙利|葡萄牙|巴西|阿根廷|希腊|捷克|奥地利|苏联|俄罗斯|墨西哥|南斯拉夫|塞尔维亚|罗马尼亚|保加利亚|克罗地亚|斯洛伐克|泰国|印度|越南|菲律宾|中国香港|中国台湾|香港|台湾)[^）)]{2,40})[）)]",
+        s,
+    )
+    if m_paren_dir:
+        inner = m_paren_dir.group(1).strip()
+        # "法国 埃里克·托莱达诺 / 奥利维埃·纳卡什" or "黑山 佩塔尔…"
+        names = re.sub(
+            r"^(?:美国|英国|法国|德国|日本|韩国|意大利|西班牙|瑞典|丹麦|荷兰|比利时|瑞士|爱尔兰|澳大利亚|加拿大|中国|伊朗|土耳其|黑山|波兰|匈牙利|葡萄牙|巴西|阿根廷|希腊|捷克|奥地利|苏联|俄罗斯|墨西哥|南斯拉夫|塞尔维亚|罗马尼亚|保加利亚|克罗地亚|斯洛伐克|泰国|印度|越南|菲律宾|中国香港|中国台湾|香港|台湾)\s*",
+            "",
+            inner,
+        ).strip()
+        if (
+            names
+            and re.search(r"[\u4e00-\u9fffA-Za-z·]", names)
+            and len(names) <= 40
+            and names not in {"导演", "主演", "编剧", "制片", "未知"}
+            and not re.fullmatch(r"(?:导演|主演|编剧)+", names)
+        ):
+            paren_dir_keep = "导演：" + names.split("（")[0].strip()
+
+    if re.match(r"^.{1,80}?\s超清\s+(?:自压|中英)", s) and not _has_film_info(s):
         return ""
+
     before = s
+    # Strip edition / subtitle-language packaging, but do NOT strip award lines.
     s = re.sub(
-        r"^.{1,90}?\s+(?:蓝光)?(?:自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字)|内封官中)\b"
-        r"(?:\s+(?:[\u4e00-\u9fffA-Za-z0-9·、]+?(?:主演|出品|最新[\u4e00-\u9fff]*|展映[\u4e00-\u9fff]*|剧情片|喜剧|惊悚|战争片|恐怖片|爱情喜剧|纪录片?))){0,6}"
-        r"(?:\s+(?:提名|获得)?第?\d+届[^。！？]{2,60}?(?:长片水晶奖|水晶奖|金摄影机奖|金熊奖|金狮奖|金棕榈|最佳\S+|大奖|奖|单元(?!\S*奖)))*\s*",
+        r"^(?:19|20)\d{2}\s+[^年，。！？\s][^年，。！？]{0,28}?\s*"
+        r"(?:(?:中[英法日德韩俄西葡意阿]?(?:双[语字]|字幕)|[一-鿿]{1,4}语(?:中英?双字|中字|双字|字幕)|"
+        r"全面注释版|正式修订版|修订版|修复版|中英双语|中法双语|中德双语|中字|双字)\s*)+"
+        r"(?:（[^）]{1,40}）|\([^)]{1,40}\))?\s*",
         "", s,
     ).strip()
+    # Year + title + (country directors) before awards — keep awards.
     s = re.sub(
-        r"^.{1,150}?\s+(?:蓝光)?自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字)\s*",
+        r"^(?:19|20)\d{2}\s+[^★年，。！？\s][^★年，。！？]{0,28}?\s*(?:（[^）]{1,40}）|\([^)]{1,40}\))?\s*(?=★)",
+        "", s,
+    ).strip()
+    # Trailing subtitle-language tags only.
+    s = re.sub(
+        r"(?:^|[，,\s])(?:阿拉伯|希伯来|英语|法语|德语|日语|韩语|俄语|西班牙语|葡萄牙语|意大利语|中英|中法|中德)?(?:/[^/\s]{1,12})*(?:中英双字|中文字幕|中英字幕|中字|双字|字幕)\s*$",
+        "", s,
+    ).strip()
+    s = re.sub(r"^(?:原创中(?:英双)?字|中英双字|中法双字|中德双字|中文字幕|内封中字|内嵌中字|外挂中字)[。，,\s]*", "", s).strip()
+    if s != before:
+        had_share_wrapper = True
+
+    # Remove self-press / tech prefixes when a plot / film-info sentence follows.
+    # Require a real tech token — do not allow an all-optional group to match empty.
+    before = s
+    s = re.sub(
+        r"^.{1,100}?\s+(?:蓝光\s*)?(?:"
+        r"自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字|4K\+?1080P?内嵌官双|4K\+?1080P?内嵌官中)?"
+        r"|自压(?:4K\+?1080P?|4K|1080[Pp])(?:内嵌|内封)?(?:官双|官中|中英双字|中英字幕|中字)?"
+        r"|(?:4K\+?1080P?|4K|1080[Pp])(?:内嵌|内封)(?:官双|官中|中英双字|中英字幕|中字)"
+        r"|内封官中"
+        r")\s*(?:最新)?\s*",
         "", s,
     ).strip()
     if s != before:
         had_share_wrapper = True
+    # Prefer 改编自…plot when edition noise still prefixes the line.
+    m_adapt = re.search(r"(改编自[^。]{4,80}[。.]?\s*(?:[\u4e00-\u9fff].{8,})?)", s)
+    if m_adapt and _has_film_info(m_adapt.group(1)) and len(m_adapt.group(1)) >= 12:
+        head = s[: m_adapt.start()]
+        if re.search(r"(?:自压|内嵌|内封|4K|1080|中字|双字)", head) or len(head) <= 60:
+            s = m_adapt.group(1).strip()
+            had_share_wrapper = True
 
-    while True:
-        prev = s
-        s = re.sub(
-            r"^(?:19|20)\d{2}\s+\S{1,30}(?:\s+\S{1,20}){0,2}?\s+"
-            r"(?:(?:中[英法日德韩俄西葡意阿]?(?:双[语字]|字幕)|[\u4e00-\u9fff]{1,4}语(?:中英?双字|中字|双字|字幕)|法语听译|官方中字|内封中字|内嵌中字|中字|全面注释版|正式修订版|修订版|修复版)\s*)+"
-            r"(?:\s*[-—–]\s*[\u4e00-\u9fff]{2,12}(?:电影|童影|片|剧情|喜剧|惊悚|恐怖|爱情|动画))?\s*"
-            r"(?:（[^）]{1,40}）|\([^)]{1,40}\))?\s*",
-            "", s,
-        ).strip()
-        s = re.sub(
-            r"^[^\s。！？《]{1,25}\s+(?:19|20)\d{2}\s+(?:[^年，。！？\s][^年，。！？]{0,40}\s+)?"
-            r"(?:官方中字|中英双字|中英字幕|中文字幕|内封中字|内嵌中字|中字)(?=\s|$)\s*",
-            "", s,
-        ).strip()
-        s = re.sub(
-            r"^(?:19|20)\d{2}\s+[^年，。！？\s][^年，。！？]{0,28}?\s*(?:(?:（[^）]{1,40}）|\([^)]{1,40}\))\s*|(?=★))",
-            "", s,
-        ).strip()
-        s = re.sub(
-            r"^[^\s（(《。，！？]{1,30}(?:\s+[^\s（(《。，！？]{1,25}){0,4}\s*"
-            r"(?:\((?:19|20)\d{2}\)|（(?:19|20)\d{2}）)\s+"
-            r"(?:(?:\([^)]{1,50}\)|（[^）]{1,50}）)\s*)*",
-            "", s,
-        ).strip()
-        s = re.sub(
-            r"^[^\s（(《。，！？]{1,20}(?:\s+[^\s（(《。，！？]{1,15}){0,1}\s+"
-            r"[（(](?:美国|英国|法国|德国|日本|韩国|意大利|西班牙|苏联|俄罗斯|波兰|匈牙利|葡萄牙|比利时|瑞典|丹麦|荷兰|巴西|阿根廷|希腊|捷克|奥地利|瑞士|爱尔兰|澳大利亚|墨西哥|中国|伊朗|土耳其)[^）)]*[）)]\s*",
-            "", s,
-        ).strip()
-        s = re.sub(r"^(?:原创中(?:英双)?字|中英双字|中法双字|中德双字|中文字幕|内封中字|内嵌中字|外挂中字)[。，,\s]*", "", s).strip()
-        s = _CN_FEST_BULLET_RE.sub("", s).strip()
-        if s == prev:
-            break
-        had_share_wrapper = True
-
+    
     before = s
     s = re.sub(r"^本次翻译[，,]?\s*我组[^。！？.!?]*[。！？.!?]\s*", "", s).strip()
     s = re.sub(r"^感谢微博网友@\S+\s*的投稿[，,]?\s*带来他自译的这部《[^》]+》。\s*", "", s).strip()
     s = re.sub(r"^个人自译过的《[^》]+》\s*的?", "", s).strip()
-    s = re.sub(r"^《[^》]+》\s*(?:（(?:19|20)\d{2}）|\((?:19|20)\d{2}\))?\s*(?:中文字幕|中英字幕|中英双字|中字)(?=\s|$)", "", s).strip()
+    # Strip ONLY trailing subtitle tags after a kept 《title》 film-info line — do not wipe the line.
     s = re.sub(
-        r"^《[^》]+》\s*(?:[\u4e00-\u9fffA-Za-z·/]+(?:主演|导演作品|执导)\s*|[^。！？]*?(?:提名|获奖|展映)作品\s*)+"
-        r"[\u4e00-\u9fff/]+(?:双字|字幕|中字)\s*$",
-        "", s,
+        r"(《[^》]+》\s*(?:[一-鿿A-Za-z·/]+(?:主演|导演作品|执导)\s*|[^。！？]*?(?:提名|获奖|展映)作品\s*)+)"
+        r"[一-鿿/]+(?:双字|字幕|中字)\s*$",
+        r"\1", s,
     ).strip()
+    s = re.sub(r"^《[^》]+》\s*(?:（(?:19|20)\d{2}）|\((?:19|20)\d{2}\))?\s*(?:中文字幕|中英字幕|中英双字|中字)\s*$", "", s).strip()
     s = re.sub(r"^《[^》]+》\s*(?:内嵌|内封|外挂)[^。！？]{0,40}$", "", s).strip()
-    s = re.sub(r"^[^。！？\n]{2,40}电影节最新[\u4e00-\u9fff]{0,10}$", "", s).strip()
-    s = re.sub(r"^(?:\d+K)?[\u4e00-\u9fff]{0,4}(?:中字|双字|字幕)$", "", s).strip()
-    s = re.sub(r"^[^。！？\n]{1,60}(?:日语|国语|粤语|中[英法日德]?)(?:中字|双字|字幕)\s*(?:内含|附|带).*$", "", s).strip()
     if s != before:
         had_share_wrapper = True
 
@@ -1305,35 +1453,41 @@ def clean_synopsis(value):
     s = re.sub(r"[，,\s]*已出\s*$", "", s).strip()
     s = re.sub(r"[，,\s]*（其他有剧透）\s*$", "", s).strip()
     s = re.sub(r"\s*[（(][^)）]{0,4}$", "", s).strip()
-    s = re.sub(r"(?:^|\s+)(?:[\u4e00-\u9fff]{1,6}新片)?《[^》]+$", "", s).strip()
+    # Truncated dangling book-title at end (e.g. 法国新片《错觉而已)
+    s = re.sub(r"(?:^|\s+)(?:[一-鿿]{1,6}新片)?《[^》]+$", "", s).strip()
     s = re.sub(r"\s*。\s*《[^》]+》\s*$", "。", s).strip()
-    s = re.sub(r"^[^。！？]{1,30}\s+(?:19|20)\d{2}\s+(?:新版)?(?:(?:美|英|法|德|意|西|俄|港|台|日|韩|国)?版)?(?:蓝光|4K|REMUX|原盘|杜比|加长版).*$", "", s, flags=re.I).strip()
-    s = re.sub(r"^.{1,60}(?:4KHDR|4K修复|杜比视界|4K国语中字|4K内封中字|4K中英字幕|高码率60帧|DTS环绕声|\d+(?:\.\d+)?GB\b).*$", "", s, flags=re.I).strip()
-    s = re.sub(r"^.{1,60}?(?:WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|]).*$", "", s, flags=re.I).strip()
+    # Pure tech lines with no film info.
+    if re.search(r"(?:WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|])", s, re.I) and not _has_film_info(s):
+        return ""
+    if re.search(r"(?:4KHDR|杜比视界|DTS环绕声|\d+(?:\.\d+)?GB\b)", s, re.I) and not _has_film_info(s):
+        return ""
     if s != before:
         had_share_wrapper = True
 
+    s = re.sub(r"[，,、]\s*$", "", s).strip()
+    s = re.sub(r"\s+", " ", s).strip(" ，,")
+
+    if re.fullmatch(r"(?:翻译|校对|后期|压制)[:：].*", s):
+        return ""
+    # Title + (year) + (country director) only — prefer salvaged director credit.
+    if paren_dir_keep and re.fullmatch(
+        r"[^（(]{1,40}(?:\s*[（(](?:19|20)?\d{2}[）)])?\s*[（(][^）)]{2,40}[）)]\s*",
+        s,
+    ):
+        return paren_dir_keep
+    if (not s or len(s) <= 4) and paren_dir_keep:
+        return paren_dir_keep
     if not s:
         return ""
     if re.fullmatch(r"《[^》]+》\s*(?:（[^）]*）)?", s):
         return ""
-    if had_share_wrapper:
-        if re.fullmatch(r"“[^”]{1,20}”", s) or len(s) <= 4:
-            return ""
-        if s.startswith("★") and not re.search(r"[。！？]", s):
-            return ""
-        s = re.sub(r"[，,\s]*[导编主演也]$", "", s).strip()
-        if (
-            re.search(r"(?:执导|自编自导(?:自演)?|主演|导演)", s)
-            and not re.search(
-                r"讲述|故事|改编|聚焦|围绕|记录|描绘|构成|关于|生活|发现|面对|陷入|决定|重逢|逃|杀|爱|追寻|探索|展现|揭示|一名|一位|一对|一个|两个|三个|女孩|男孩|女人|男人|少女|少年|夫妇|兄弟|姐妹|父亲|母亲|拍过剧情片|《[^》]+》是|是[一-鿿]|首次|故意|采用|动画长片|画面|人物",
-                s,
-            )
-            and len(s) <= 85
-        ):
-            return ""
-        return re.sub(r"[，,、]\s*$", "", s).strip()
-    return raw
+    if re.fullmatch(r"“[^”]{1,20}”", s) or len(s) <= 4:
+        return ""
+    # Keep award-only lines when they name festivals / prizes.
+    if s.startswith("★") and not re.search(r"[。！？]", s) and not _has_film_info(s):
+        return ""
+    return s
+
 
 
 def normalized(value):

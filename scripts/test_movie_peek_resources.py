@@ -13,6 +13,7 @@ from ingest_movie_peek_resources import (
     clean_title,
     load_details,
     localize_poster_plan,
+    non_film_post_reason,
     plan_ingest,
     stable_lib_film_id,
     weibo_url,
@@ -191,6 +192,80 @@ class ImporterTests(unittest.TestCase):
         for raw, expected in cases:
             with self.subTest(raw=raw):
                 self.assertEqual(clean_title(raw), expected)
+
+    def test_clean_title_second_pass_weibo_share_titles(self):
+        cases = [
+            ("第十四修正案 14th 入围第99届 最佳纪录长片 聚焦美国", "第十四修正案"),
+            ("地姆 张吉安执导 金MA封后片", "地姆"),
+            ("金先生去电影院 听译版 “看", "金先生去电影院"),
+            ("凯门鳄 O Jacaré : 巴希尔·达·库尼亚 tt1837", "凯门鳄"),
+            ("此处 Aquí : 蒂亚戈·盖吉思 WE", "此处"),
+            ("蝉 伊莎贝尔一", "蝉"),
+            ("莱奥·卡拉克斯 最后一部 化的电影 宝拉X Pola X 修复 24.8G", "宝拉X"),
+            ("泰森·富里：重量级拳王 Tyson Fury + 官", "泰森·富里：重量级拳王"),
+            ("富饶之地的饥饿岁月 Hungerjahre - in einem", "富饶之地的饥饿岁月"),
+            ("【每日一部】《地姆》", "地姆"),
+            ("再见 UFO", "再见 UFO"),
+            ("流浪地球 2", "流浪地球 2"),
+            ("Romeo + Juliet", "Romeo + Juliet"),
+            ("V字仇杀队", "V字仇杀队"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(clean_title(raw), expected)
+
+    def test_clean_title_returns_empty_for_non_film_share_posts(self):
+        cases = [
+            "这是嗯嗯翻译计划 74 部影片合集，大家自取。找片可以加图三，🛰号是 enenf",
+            "V3版更新",
+            "悼念迈克尔·凯恩老爷子 链接",
+            "每日一部",
+            "【每日一部",
+            "【每日推荐】",
+            "每日佳片推荐",
+        ]
+        for raw in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(clean_title(raw), "")
+                self.assertTrue(non_film_post_reason(raw))
+
+    def test_plan_ingest_skips_non_film_posts_while_admitting_unverified_films(self):
+        non_films = [
+            "这是嗯嗯翻译计划 74 部影片合集，大家自取。找片可以加图三，🛰号是 enenf",
+            "V3版更新",
+            "悼念迈克尔·凯恩老爷子 链接",
+            "每日一部",
+            "【每日一部",
+        ]
+        real_unverified = [
+            ("地姆 张吉安执导 金MA封后片", "地姆"),
+            ("莱奥·卡拉克斯 最后一部 化的电影 宝拉X Pola X 修复 24.8G", "宝拉X"),
+        ]
+        rows = []
+        details = {}
+        for idx, raw in enumerate(non_films):
+            rows.append({"title": raw, "posted_at": DAY + " 20:00:00"})
+            detail = copy.deepcopy(DETAIL)
+            # Even if an upstream matcher guessed something or left meta blank, non-film posts must be skipped.
+            detail["meta"] = {"title": "误匹配" if idx == 2 else "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+            detail["links"][0]["created_at"] = DAY + " 20:00:00"
+            details[raw] = detail
+        for raw, cleaned in real_unverified:
+            rows.append({"title": raw, "posted_at": DAY + " 21:00:00"})
+            detail = copy.deepcopy(DETAIL)
+            detail["meta"] = {"title": "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+            detail["links"][0]["title"] = cleaned + " 中字"
+            detail["links"][0]["created_at"] = DAY + " 21:00:00"
+            details[raw] = detail
+
+        catalog, news, report = self.plan(rows, details)
+        self.assertEqual([item["title"] for item in report["skipped"]], non_films)
+        for item in report["skipped"]:
+            self.assertIn("non-film share post", item["reason"])
+        self.assertEqual([f["title"] for f in catalog["films"]], ["地姆", "宝拉X"])
+        self.assertEqual([n["summary"] for n in news], ["《地姆》已上线", "《宝拉X》已上线"])
+        self.assertEqual(report["films_added"], 2)
+        self.assertEqual(report["news_added"], 2)
 
     def test_plan_ingest_uses_cleaned_title_for_display_and_stable_lib_id(self):
         raw = "第60届美国国家影评人协会奖最佳实验电影【晨间集会 (Morgenk"

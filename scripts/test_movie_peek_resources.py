@@ -296,6 +296,54 @@ class ImporterTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(clean_title(raw), expected)
 
+    def test_clean_title_fifth_pass_remaining_dirty_titles(self):
+        cases = [
+            ("伊豆舞女 伊豆の踊子【封装国配音轨.外挂", "伊豆舞女"),
+            ("伊豆舞女 伊豆の踊子【封装国配音轨.外挂】", "伊豆舞女"),
+            ("伊豆舞女 伊豆の踊子【封装国配音轨.外", "伊豆舞女"),
+            ("伊豆舞女【4K HDR】", "伊豆舞女"),
+            ("伊豆舞女【1080P 中字】", "伊豆舞女"),
+            ("封装国配音轨.外挂", ""),
+            ("忽男忽女 生肉无字 : 艾德·伍德 : 艾德·伍德", "忽男忽女"),
+            ("忽男忽女 生肉无字", "忽男忽女"),
+            ("罗斯 中德双字正式修订版 说明：在原听译版的", "罗斯"),
+            ("罗斯 说明：在原听译版的", "罗斯"),
+            ("M.I.S.S.I.O.N. 歌剧般的潜入搜查官 M.I.S.S.I.O.N", "歌剧般的潜入搜查官"),
+            ("M.I.S.S.I.O.N. M.I.S.S.I.O.N", "M.I.S.S.I.O.N."),
+            ("Le Fabuleux destin d'Amélie Poulain 天使爱美", "Le Fabuleux destin d'Amélie Poulain"),
+            ("巧克力情人 Como agua para chocolate 墨西", "巧克力情人"),
+            ("警督巴比塔・辛格 बबीता सिंह रिपोर्टिंग 印度", "警督巴比塔・辛格"),
+            ("意大利式结婚 Matrimonio all'italiana 第3", "意大利式结婚"),
+            ("在浪中 第2部 中法双字", "在浪中 第2部"),
+            ("Blade Runner 2049 银翼杀手2049", "Blade Runner 2049 银翼杀手2049"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(clean_title(raw), expected)
+
+    def test_plan_ingest_fifth_pass_tech_bracket_and_raw_english_gate(self):
+        # Raw/no-subs title cleans cleanly, while the existing ENGLISH_ONLY gate still skips import without Chinese-sub links.
+        raw_unsub = "忽男忽女 生肉无字 : 艾德·伍德 : 艾德·伍德"
+        detail_unsub = copy.deepcopy(DETAIL)
+        detail_unsub["meta"] = {"title": "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+        detail_unsub["links"][0]["title"] = "忽男忽女 生肉无字"
+
+        raw_tech = "伊豆舞女 伊豆の踊子【封装国配音轨.外挂"
+        detail_tech = copy.deepcopy(DETAIL)
+        detail_tech["meta"] = {"title": "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+        detail_tech["links"][0]["title"] = "伊豆舞女 国配中字"
+
+        catalog, news, report = self.plan(
+            [
+                {"title": raw_unsub, "posted_at": DAY + " 18:00:00"},
+                {"title": raw_tech, "posted_at": DAY + " 19:00:00"},
+            ],
+            {raw_unsub: detail_unsub, raw_tech: detail_tech},
+        )
+        self.assertEqual([item["title"] for item in report["skipped"]], [raw_unsub])
+        self.assertEqual([f["title"] for f in catalog["films"]], ["伊豆舞女"])
+        self.assertEqual([n["summary"] for n in news], ["《伊豆舞女》已上线"])
+
     def test_plan_ingest_skips_fourth_pass_non_film_posts(self):
         non_films = [
             "2026年度悬吧猪栏作品合集资源跨客分享",

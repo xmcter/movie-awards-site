@@ -177,29 +177,37 @@ _CLOSED_META_PAREN_RE = re.compile(
     r"4[kK]|HDR|1080[pP]?|(?:全面|精校)?注释版|(?:正式|精校)?修订版|未删减版|无删减版|完整版|修复版))\s*[）)]\s*$"
 )
 _CN_TAG_BODY = (
-    r"(?:内嵌|内封|外挂|特效|官方|精校|自压|简繁|双语)*"
+    r"(?:内嵌|内封|外挂|特效|官方|精校|自压|简繁|双语){0,3}"
     r"(?:[\u4e00-\u9fff]{1,5}语|中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印文简繁]?|双语|简繁|官方|外挂|内封|内嵌|特效|纯|无)?字幕"
     r"|(?:内嵌|内封|外挂|官方|精校|自压|硬|软)?"
     r"(?:中[\u4e00-\u9fff]{1,2}双字|双语双字|简繁双字|双字|中字|英字|无字|生肉|熟肉|官中|简中|繁中|简繁|中英|简英|繁英)"
-    r"|内嵌|内封|外挂|手慢无|秒存|速存|自压|自译|听译|机翻|精译|精翻|译制|特效字幕"
-    r"|中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印粤]|国[英粤]|粤语|国语"
-    r"|(?:4[kK]|2[kK]|高清|蓝光|胶片|数字|AI)?修复(?=\s+(?:\d+(?:\.\d+)?\s*[GMT]B?|4[kK]|1080|2160|HDR|UHD|WEB|BD|中|双|官|简|繁|英|生|熟)|$)"
-    r"|(?:[\u4e00-\u9fff]{0,5}(?:注释|修订|校对|精校|精译|精翻|翻译|听译|机翻|直译|重译|试译|译制|自译|压制|修复|剪辑|删减|洗|自压|蓝光|原盘|高码|高码率|字幕|抢先|重映|复映|剧场)|"
+    r"|(?:[\u4e00-\u9fff]{0,5}(?:注释|修订|校对|精校|精译|精翻|翻译|听译|机翻|直译|重译|试译|译制|自译|压制|修复|剪辑|删减|洗|自压|蓝光|原盘|高码|高码率|字幕|抢先|重映|复映|剧场|配)|"
     r"正式|完整|加长|公映|终极|珍藏|典藏|流媒体|数字|导剪|重制|试映|流出|新译)版"
+    r"|(?:4[kK]|2[kK]|高清|蓝光|胶片|数字|AI)?修复(?=\s+(?:\d+(?:\.\d+)?\s*[GMT]B?|4[kK]|1080|2160|HDR|UHD|WEB|BD|中|双|官|简|繁|英|生|熟)|$)"
+    r"|中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印粤]|国[英粤]|粤语|国语"
+    r"|内嵌|内封|外挂|手慢无|秒存|速存|自压|自译|听译|机翻|精译|精翻|译制|特效字幕"
 )
 _LATIN_TAG_BODY = (
     r"(?i:hdr(?:10\+?)?|uhd|dolby\s*vision|[48]k|2160p|1080(?:\+|p)?|720p|"
     r"web[-_ ]?dl|webrip|bdrip|blu[-_ ]?ray|remux|dvdrip|hdtv|hevc|x265|x264|h\.?265|h\.?264|10bit|"
     r"\d+\.\d+\s*[gmt]b?|\d{2,}\s*[gmt]b?|\d+\s*[gmt]b)"
 )
-_TAG_BOUNDARY = r"(?:\s+|[，,、/]\s*|(?<=[》）】\]]))"
-_TAG_SPLIT_RE = re.compile(
-    rf"(?:{_TAG_BOUNDARY}(?:{_CN_TAG_BODY})(?=\s|$|[，,、/（(【\[：:\+]|第\d+)"
-    rf"|{_TAG_BOUNDARY}(?:{_LATIN_TAG_BODY})(?=\s|$|[，,、/（(【\[：:\+]|[^\x00-\x7F])"
-    rf"|(?<=[\u4e00-\u9fff》）】\]])"
-    r"(?:中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印]双字|全面注释版|正式修订版|1080[pP]|2160[pP])"
-    r"(?=\s|$|[，,、/（(【\[：:\+]|第\d+|[^\x00-\x7F]))"
+_TAG_BOUNDARY_RE = re.compile(r"(?:\s+|[，,、/]\s*|(?<=[》）】\]]))")
+_CN_TAG_STEP_RE = re.compile(rf"(?:{_CN_TAG_BODY})")
+_LATIN_TAG_STEP_RE = re.compile(rf"(?:{_LATIN_TAG_BODY})")
+_GLUED_TAG_START_RE = re.compile(
+    r"(?<=[\u4e00-\u9fff》）】\]])(?:中[英法德日韩意西俄葡瑞丹挪波荷泰越阿希土印]双字|全面注释版|正式修订版|1080[pP]|2160[pP])"
 )
+_CN_TAG_END_RE = re.compile(r"(?=\s|$|[，,、/（(【\[：:\+]|第\d+)")
+_LATIN_TAG_END_RE = re.compile(r"(?=\s|$|[，,、/（(【\[：:\+]|[^\x00-\x7F])")
+_EXTRA_TECH_ATOMS = (
+    r"封装|混流|洗版|公映配音|(?:国|台|粤|日|英|双|多)配|配音|"
+    r"(?:国粤|国英|国配|双语|多)?音轨|蓝光原盘|蓝光|原盘|高码率?|双语|"
+    r"杜比全景声|杜比视界|全景声|环绕声|无损|臻彩|(?:4[kK]|2[kK]|高清|蓝光|胶片|数字|AI)?修复|"
+    r"(?i:dts(?:-?hd)?|flac|ac3|aac|truehd|atmos|ddp|diy|2k|hifi声?|5\.1|7\.1|2\.0)"
+)
+_TECH_BRACKET_ATOM_RE = re.compile(rf"(?:{_CN_TAG_BODY}|{_LATIN_TAG_BODY}|{_EXTRA_TECH_ATOMS})")
+_TECH_SEP_RE = re.compile(r"[\s./,+&、，·\-_|+()（）\[\]]+")
 _LEADING_TAG_RE = re.compile(rf"^(?:{_CN_TAG_BODY}|{_LATIN_TAG_BODY})\s+(?=\S)")
 _LEADING_HEADER_RE = re.compile(
     r"^(?:(?:每日|每天|每周|今日)(?:一部|一影|精选|推荐|佳片|好片|电影)\s*(?:[｜|:：/]\s*|\s+)"
@@ -253,7 +261,8 @@ _TAIL_CREW_RE = re.compile(
 )
 _TAIL_BLURB_RE = re.compile(
     r"\s+(?:聚焦|讲述|围绕|改编自?|灵感(?:源自|来自)|故事(?:讲述|发生|围绕|聚焦)|"
-    r"(?:本片|影片|该片)(?:讲述|聚焦|围绕|改编自?|由|获|荣获|斩获|入围|提名|根据)).*$"
+    r"(?:本片|影片|该片)(?:讲述|聚焦|围绕|改编自?|由|获|荣获|斩获|入围|提名|根据)|"
+    r"(?:听译|修订|译制|版本|字幕)?(?:说明|备注|译注|附注|附|注)\s*[:：]).*$"
 )
 _FATCAT_TAIL_BODY = r"肥猫(?:推荐(?:指数|度)?|评分|打分|影评|精选|片单|推(?:荐|$)|[:：\s].*|$)"
 _RECOMMEND_TAIL_BODY = r"(?:肥猫\s*|[\u4e00-\u9fff]{0,4})?推荐(?:指数|度)(?:[:：\s].*)?"
@@ -323,7 +332,9 @@ _COMPOUND_TECH_TAIL_RE = re.compile(
     r"(?:(?:[美港台日韩德法英俄澳意西加欧国]|北美|日区|港台|欧美)版)?(?:蓝光原盘|原盘|蓝光(?=[\sA-Za-z0-9]|$|[，,、/]|原盘|REMUX|国|粤|英|中|双|内|外|版))"
     r"|(?i:remux|uhd|hdr10\+?)\b"
     r"|(?:内封|内嵌|外挂)(?:简繁|简英|中英|双字|国粤|双语|字幕|音轨)"
-    r"|(?:国粤|国英|双语|多)?音轨"
+    r"|(?:封装|混流)(?:国配|台配|粤配|音轨|内封|内嵌|外挂|简繁|中字|双字|字幕|原盘|蓝光|[./+\s]|$)"
+    r"|(?:国配|台配|粤配|日配|英配)(?:音轨|外挂|内封|内嵌|字幕|双字|中字|[\s./,+]|$)"
+    r"|(?:国粤|国英|国配|双语|多)?音轨"
     r"|臻彩(?:\s|$)|(?:环绕声|全景声|杜比视界|杜比全景声|FLAC|无损)"
     r"|(?:TC|TS|CAM|HDTC)版"
     r").*$",
@@ -492,15 +503,157 @@ _FOREIGN_LETTER_RE = re.compile(
 )
 
 
-def _looks_like_cjk_cast_tail(tail: str) -> bool:
+def _build_country_prefix_set() -> frozenset[str]:
+    base = _COUNTRIES_PATTERN.replace("(?:大陆|香港|台湾)?", "")
+    countries = [item.strip() for item in base.split("|") if item.strip()]
+    countries.extend(("中国大陆", "中国香港", "中国台湾"))
+    prefixes: set[str] = set()
+    for country in countries:
+        for length in range(2, len(country) + 1):
+            prefixes.add(country[:length])
+    return frozenset(prefixes)
+
+
+_COUNTRY_OR_PREFIX_SET = _build_country_prefix_set()
+
+
+def _looks_like_cjk_metadata_tail(tail: str) -> bool:
     if tail in {"导", "编", "作"}:
         return True
     if "·" in tail or "•" in tail:
+        return True
+    if tail in _COUNTRY_OR_PREFIX_SET or re.fullmatch(
+        rf"(?:{_COUNTRIES_PATTERN})(?:地区|电影|片|影史?)?", tail
+    ):
         return True
     toks = tail.split()
     if len(toks) >= 2 and all(len(t) <= 8 and re.fullmatch(r"[\u4e00-\u9fff·•0-9]+", t) for t in toks):
         return True
     return False
+
+
+def _consume_tech_bracket_prefix(text: str) -> tuple[int, int]:
+    """Scan greedy tech/subtitle atoms and separators from index 0; return (atom_count, end_pos)."""
+    pos = 0
+    atoms = 0
+    length = len(text)
+    while pos < length:
+        atom_m = _TECH_BRACKET_ATOM_RE.match(text, pos)
+        if atom_m:
+            atoms += 1
+            pos = atom_m.end()
+            continue
+        sep_m = _TECH_SEP_RE.match(text, pos)
+        if sep_m and atoms > 0:
+            pos = sep_m.end()
+            continue
+        break
+    return atoms, pos
+
+
+def _is_tech_tag_only(text: str) -> bool:
+    if not text:
+        return False
+    atoms, end_pos = _consume_tech_bracket_prefix(text)
+    return atoms >= 1 and end_pos == len(text)
+
+
+def _looks_like_truncated_tech_bracket(text: str) -> bool:
+    atoms, end_pos = _consume_tech_bracket_prefix(text)
+    return (
+        atoms >= 1
+        and 0 < len(text) - end_pos <= 2
+        and end_pos > 0
+        and text[end_pos - 1] in "./,+&、，· \t"
+    )
+
+
+def _consume_tag_chain(value: str, pos: int) -> bool:
+    """True when one or more glued tech/subtitle tags end cleanly at a tag boundary."""
+    last_kind = None
+    cur = pos
+    while cur < len(value):
+        cn_m = _CN_TAG_STEP_RE.match(value, cur)
+        if cn_m:
+            last_kind = "cn"
+            cur = cn_m.end()
+            continue
+        lat_m = _LATIN_TAG_STEP_RE.match(value, cur)
+        if lat_m:
+            last_kind = "latin"
+            cur = lat_m.end()
+            continue
+        break
+    if last_kind is None:
+        return False
+    end_re = _CN_TAG_END_RE if last_kind == "cn" else _LATIN_TAG_END_RE
+    return bool(end_re.match(value, cur))
+
+
+def _split_at_tag_tail(value: str) -> tuple[str, bool]:
+    """Split at the earliest tech/subtitle tag (including chained glued tags like 生肉无字 or 中德双字正式修订版)."""
+    cut: int | None = None
+    for match in _TAG_BOUNDARY_RE.finditer(value):
+        if _consume_tag_chain(value, match.end()):
+            cut = match.start()
+            break
+    for match in _GLUED_TAG_START_RE.finditer(value):
+        if cut is not None and match.start() >= cut:
+            break
+        if _consume_tag_chain(value, match.start()):
+            cut = match.start()
+            break
+    if cut is None:
+        return value, False
+    return value[:cut], True
+
+
+def _strip_repeated_foreign_frame(value: str) -> str:
+    """Drop duplicated or truncated foreign title framing a Chinese title."""
+    match = re.match(
+        r"^([^\u4e00-\u9fff]+?)\s+([\u4e00-\u9fff].*?)\s+([^\u4e00-\u9fff]+)$",
+        value,
+    )
+    if match:
+        prefix, middle, suffix = (
+            match.group(1).strip(),
+            match.group(2).strip(),
+            match.group(3).strip(),
+        )
+        p_norm, s_norm = normalized(prefix), normalized(suffix)
+        if (
+            len(p_norm) >= 3
+            and len(s_norm) >= 3
+            and not s_norm.isdigit()
+            and (p_norm.startswith(s_norm) or s_norm.startswith(p_norm))
+            and len(re.findall(r"[\u4e00-\u9fff]", middle)) >= 2
+        ):
+            if re.search(r"[一二两三四五六七八九十百\d]+[个位名][男女]$", middle) and len(re.findall(r"[A-Za-z]", prefix)) >= 4:
+                return prefix
+            return middle
+    dup_acronym = re.match(
+        r"^([A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)+\.?)\s+([A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)+\.?)$",
+        value,
+    )
+    if dup_acronym:
+        left, right = dup_acronym.group(1), dup_acronym.group(2)
+        l_norm, r_norm = normalized(left), normalized(right)
+        if len(r_norm) >= 3 and (l_norm.startswith(r_norm) or r_norm.startswith(l_norm)):
+            return left if len(left) >= len(right) else right
+    return value
+
+
+def _strip_truncated_cn_after_foreign(value: str) -> str:
+    """When an intact multi-word foreign title precedes a short CJK tail at the 40-char cap, keep the foreign title."""
+    if not (38 <= len(value) <= 41):
+        return value
+    match = re.match(r"^([^\u4e00-\u9fff]+?)\s+([\u4e00-\u9fff]{1,6})$", value)
+    if not match:
+        return value
+    foreign_head = match.group(1).strip()
+    if len(foreign_head) >= 20 and len(foreign_head.split()) >= 2 and _FOREIGN_LETTER_RE.search(foreign_head):
+        return foreign_head
+    return value
 
 
 def _strip_year_cast_dump(value: str) -> str:
@@ -556,7 +709,7 @@ def _strip_trailing_foreign_title(value: str) -> str:
             and not cn_head.endswith((":", "："))
             and not re.fullmatch(r"[A-Z0-9.+/-]{1,5}", foreign_mid)
             and (_FOREIGN_LETTER_RE.search(foreign_mid) or " " in foreign_mid)
-            and _looks_like_cjk_cast_tail(cjk_tail)
+            and _looks_like_cjk_metadata_tail(cjk_tail)
         ):
             value = f"{cn_head} {foreign_mid}"
 
@@ -640,9 +793,8 @@ def _clean_title_tail(value: str) -> str:
     tech_parts = _COMPOUND_TECH_TAIL_RE.split(value, maxsplit=1)
     had_tech_tail = len(tech_parts) > 1
     value = tech_parts[0]
-    parts = _TAG_SPLIT_RE.split(value, maxsplit=1)
-    had_tag = had_tech_tail or len(parts) > 1
-    value = parts[0]
+    value, had_split_tag = _split_at_tag_tail(value)
+    had_tag = had_tech_tail or had_split_tag
     if had_tag:
         year_match = re.match(r"^(.+?)\s+((?:19|20)\d{2})$", value.strip())
         if year_match and 1888 <= int(year_match.group(2)) <= 2030 and re.search(r"[\u4e00-\u9fff]", year_match.group(1)):
@@ -669,7 +821,12 @@ def _clean_title_tail(value: str) -> str:
     value = _GENRE_TAIL_RE.sub("", value)
     value = _strip_trailing_country_genre_paste(value)
     value = _strip_closed_meta_parens(value)
-    trailing_stripped = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片|(?:资源|网盘|分享|补档)?链接)\s*$", "", value)
+    trailing_stripped = re.sub(
+        r"\s+(?:(?:生肉|熟肉)?(?:中[\u4e00-\u9fff]{1,2}双字|双语双字|简繁双字|双字|中字|英字|无字|生肉|熟肉)"
+        r"|影片|(?:资源|网盘|分享|补档)?链接)\s*$",
+        "",
+        value,
+    )
     if trailing_stripped != value:
         value = re.sub(r"\s+(?:第\d+[集期]?|EP?\d+)\s*$", "", trailing_stripped, flags=re.I)
     # 「片名 : 导演」是资源站粘贴，不是片名词。英文冒号副标题（含拉丁字母）保留；重复出现时剥干净。
@@ -691,11 +848,14 @@ def _clean_title_tail(value: str) -> str:
         value,
     )  # split at " 4K" or truncated "+ 官" leaves residue
     value = value.rstrip("，,、:： ")
+    value = re.sub(r"\s+第\d+\s*$", "", value)
     value = _strip_year_cast_dump(value)
+    value = _strip_repeated_foreign_frame(value)
+    value = _strip_truncated_cn_after_foreign(value)
     value = _strip_trailing_foreign_title(value)
     value = _strip_trailing_cjk_residue(value)
     cleaned = re.sub(r"\s+", " ", value).strip(" :：、,，《》「」『』")
-    if non_film_post_reason(cleaned):
+    if non_film_post_reason(cleaned) or (_is_tech_tag_only(cleaned) and cleaned != "修复"):
         return ""
     return cleaned
 
@@ -710,6 +870,7 @@ def _is_meta_bracket(inner: str) -> bool:
         or _BADGE_BRACKET_RE.match(cleaned)
         or _STANDALONE_TAG_RE.match(cleaned)
         or _CHANNEL_HEADER_BODY_RE.match(cleaned)
+        or _is_tech_tag_only(cleaned)
     ):
         return True
     return not _clean_title_tail(cleaned)
@@ -739,7 +900,10 @@ def clean_title(value):
             cleaned_tail = _clean_title_tail(tail)
             if not before.strip():
                 return cleaned_tail
-            if not cleaned_tail or (not _AWARD_PREFIX_RE.match(before.strip()) and _is_meta_bracket(tail)):
+            if not cleaned_tail or (
+                not _AWARD_PREFIX_RE.match(before.strip())
+                and (_is_meta_bracket(tail) or _looks_like_truncated_tech_bracket(tail))
+            ):
                 return _clean_title_tail(before)
             return cleaned_tail
     else:

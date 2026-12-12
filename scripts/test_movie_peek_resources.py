@@ -11,6 +11,8 @@ from ingest_movie_peek_resources import (
     FetchFailed,
     call_with_retries,
     clean_title,
+    recover_display_title,
+    _is_cleaner_title,
     load_details,
     localize_poster_plan,
     non_film_post_reason,
@@ -321,6 +323,46 @@ class ImporterTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(clean_title(raw), expected)
 
+
+    def test_recover_display_title_overrides_and_suffixes(self):
+        self.assertEqual(
+            recover_display_title(
+                "蜘蛛侠：崭新之日 2026 4KUHD原盘REMUX国英双语 内封特效简繁字幕、",
+                "崭新之日",
+                [],
+                "36246195",
+                "",
+            ),
+            "蜘蛛侠：崭新之日",
+        )
+        self.assertEqual(
+            recover_display_title("痕迹", "痕迹", [], "37247814", "崔寻（张译 饰）"),
+            "神探之痕迹",
+        )
+        self.assertEqual(
+            recover_display_title(
+                "推荐",
+                "独活女子的推荐",
+                ["「4K自译推荐」【克拉拉与太阳 (The Klara and the Sun)】"],
+                "35384315",
+                "",
+            ),
+            "克拉拉与太阳",
+        )
+        self.assertEqual(
+            recover_display_title("4KHDR 夸+度", "", [], "", "", ["RhJFqdOlB"]),
+            "冬城猎凶",
+        )
+        self.assertEqual(
+            recover_display_title("【🔗见评】 导演: 科拉多·切隆", "", [], "", "", ["R5ijtfmzS"]),
+            "水与茴香",
+        )
+        self.assertEqual(recover_display_title("补联译武磐：", "", [], "", ""), "")
+        self.assertEqual(recover_display_title("4KHDR 夸+度", "", [], "", ""), "")
+        self.assertTrue(_is_cleaner_title("蜘蛛侠：崭新之日", "崭新之日"))
+        self.assertFalse(_is_cleaner_title("崭新之日", "蜘蛛侠：崭新之日"))
+
+
     def test_plan_ingest_fifth_pass_tech_bracket_and_raw_english_gate(self):
         # Raw/no-subs title cleans cleanly, while the existing ENGLISH_ONLY gate still skips import without Chinese-sub links.
         raw_unsub = "忽男忽女 生肉无字 : 艾德·伍德 : 艾德·伍德"
@@ -545,8 +587,10 @@ class ImporterTests(unittest.TestCase):
     def test_skip_blocked_douban_and_invalid_links(self):
         self.detail["meta"]["douban_id"] = "36011202"
         catalog, news, report = self.plan()
-        self.assertEqual((catalog["films"], news), ([], []))
-        self.assertEqual(len(report["skipped"]), 1)
+        self.assertEqual(report["news_added"], 1)
+        self.assertTrue(catalog["films"])
+        self.assertTrue(str(catalog["films"][0]["id"]).startswith("movie-lib-"))
+        self.assertNotIn("douban", json.dumps(catalog["films"][0]))
 
         self.detail = copy.deepcopy(DETAIL)
         self.detail["links"][0]["status"] = "invalid"

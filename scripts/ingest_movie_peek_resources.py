@@ -66,6 +66,28 @@ KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168
 # with a 《编号24》 (Nr. 24, 2024) resource; title and metadata point to two
 # different films. Skip until the detail page is corrected. (2026-11-21)
 BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570"}
+# Douban pages that describe a different film than the Weibo resource title.
+# Keep the Weibo film, but do not attach the mismatched Douban identity.
+MISMATCHED_DOUBAN_IDS = {"36011202", "34429795"}
+# 38197570 摩托出租车 is a short; the merge includes shorts, so it is not skipped.
+TITLE_ALIASES = {
+    "克拉拉与太阳": "klara-and-the-sun",
+}
+# Manual title when the Weibo post has no usable film name in text.
+WEIBO_BID_TITLE_OVERRIDES = {
+    "R5ijtfmzS": "水与茴香",  # Acqua e anice / Corrado Ceron
+    "RhJFqdOlB": "冬城猎凶",  # Cold Hunt poster on 夸+度 share
+}
+GENERIC_LABELS = {
+    "推荐", "见评", "展映", "主演", "联译", "手册", "夸", "我", "A4", "不错",
+    "电影手册", "分享", "链接", "佳片推荐", "🔗见评", "4KHDR 夸", "崭新之日",
+}
+# Prefer the full film name when Douban/meta truncates or Weibo uses a suffix.
+DOUBAN_TITLE_OVERRIDES = {
+    "36246195": "蜘蛛侠：崭新之日",
+    "37247814": "神探之痕迹",
+}
+
 RESOURCE = re.compile(r"出资源|已出源|已上线|熟肉|网盘|可下|WEB-DL|BDRip|压制|数字版流出", re.I)
 ENGLISH_ONLY = re.compile(r"英字|英文字幕|无中字|无字幕|生肉", re.I)
 CHINESE_SUBS = re.compile(r"中字|中文字幕|官中|中英字幕|简繁|内封简|内嵌中", re.I)
@@ -810,7 +832,7 @@ def _clean_title_tail(value: str) -> str:
     for match in re.finditer(r"[，,]", value):
         head = value[:match.start()].strip()
         tail = value[match.end():].strip()
-        if head and (_COMMA_BLURB_TAIL_RE.match(tail) or had_tag):
+        if head and _COMMA_BLURB_TAIL_RE.match(tail):
             value = head
             break
     value = _TAIL_AWARD_RE.sub("", value)
@@ -876,10 +898,123 @@ def _is_meta_bracket(inner: str) -> bool:
     return not _clean_title_tail(cleaned)
 
 
+
+_DAILY_SHARE_RE = re.compile(r"^每日电影分享(?:（[^）]*）|\([^)]*\))?\s*")
+_PIANMING_RE = re.compile(r"片名\s*[:：]?\s*([^\s原名又名【】]+)")
+_BRACKET_TITLE_RE = re.compile(r"【([^【】]+)(?:】|$)")
+
+
+def _strip_daily_share_header(value: str) -> str:
+    return _DAILY_SHARE_RE.sub("", value).strip()
+
+
+def _film_name_from_text(text: str) -> str:
+    """Recover a film name hidden behind a share label or bracket."""
+    text = safe_text(text)
+    if not text:
+        return ""
+    named = _PIANMING_RE.search(text)
+    if named:
+        candidate = named.group(1).strip(" ：:，,")
+        if candidate and candidate not in GENERIC_LABELS:
+            return candidate
+    for match in _BRACKET_TITLE_RE.finditer(text):
+        inner = match.group(1).strip()
+        inner = re.split(r"\s*[（(]", inner, maxsplit=1)[0].strip()
+        if not inner or inner in GENERIC_LABELS or inner.startswith("见评") or _is_tech_tag_only(inner):
+            continue
+        if re.search(r"[\u4e00-\u9fffA-Za-z]", inner):
+            return inner
+    stripped = _strip_daily_share_header(text)
+    if stripped != text:
+        stripped = re.sub(r"[（(][^）)]*$", "", stripped).strip()
+        stripped = re.sub(r"\s+[A-Za-z]{1,8}$", "", stripped).strip()
+        if stripped and stripped not in GENERIC_LABELS:
+            return stripped
+    return ""
+
+
+def recover_display_title(raw_title: str, meta_title: str, link_titles: list[str], douban: str, synopsis: str = "", weibo_bids: list[str] | None = None) -> str:
+    """Choose a film name, not a share-post label."""
+    raw_title = safe_text(raw_title)
+    meta_title = safe_text(meta_title)
+    blob = " ".join([raw_title, meta_title, *link_titles, synopsis])
+    for bid in weibo_bids or []:
+        override = WEIBO_BID_TITLE_OVERRIDES.get(str(bid).strip())
+        if override:
+            return override
+    if douban in DOUBAN_TITLE_OVERRIDES:
+        return DOUBAN_TITLE_OVERRIDES[douban]
+    if re.search(r"夸\s*\+\s*度", blob) or re.fullmatch(r"(?:4K)?HDR\s*夸", clean_title(raw_title) or raw_title):
+        return ""
+    if "补联译武磐" in raw_title or "补联译武磐" in meta_title:
+        return ""
+
+    candidates = []
+    for text in [raw_title, meta_title, *link_titles]:
+        recovered = _film_name_from_text(text)
+        if recovered:
+            candidates.append(recovered)
+        cleaned = clean_title(_strip_daily_share_header(text))
+        if cleaned:
+            candidates.append(cleaned)
+
+    def _usable(candidate: str) -> bool:
+        if not candidate:
+            return False
+        if candidate in GENERIC_LABELS:
+            return False
+        if re.fullmatch(r"[A-Z]\d+", candidate):
+            return False
+        if re.fullmatch(r"联译\s*\d{4}", candidate):
+            return False
+        if candidate.startswith("🔗") or candidate.endswith("见评"):
+            return False
+        return True
+
+    chosen = ""
+    # Prefer the longest usable cleaned raw title before short meta suffixes.
+    for text in [raw_title, *link_titles, meta_title]:
+        cleaned = clean_title(_strip_daily_share_header(text))
+        if _usable(cleaned):
+            chosen = cleaned
+            break
+    if not chosen:
+        for text in [raw_title, meta_title, *link_titles]:
+            recovered = _film_name_from_text(text)
+            if _usable(recovered):
+                chosen = recovered
+                break
+    if not chosen:
+        for candidate in candidates:
+            if _usable(candidate):
+                chosen = candidate
+                break
+
+    if chosen in {"手册"} and douban == "1307363":
+        chosen = "十日拍拖手册"
+    if chosen == "不错" or ("拍得不错" in blob or "GOOD TAKE" in synopsis) and chosen in {"不错", "拍得不错", ""}:
+        chosen = "拍得不错"
+    if chosen == "电影手册" and "美丽的自由" in synopsis:
+        chosen = "美丽的自由"
+    if (chosen == "A4" or raw_title.startswith("A4")) and douban == "30145677":
+        chosen = "青春共体"
+    if chosen == "推荐" and "克拉拉与太阳" in blob:
+        chosen = "克拉拉与太阳"
+    if chosen in {"崭新之日", "痕迹"} and "蜘蛛侠" in blob:
+        chosen = "蜘蛛侠：崭新之日"
+    if chosen == "痕迹" and ("神探" in blob or "崔寻" in synopsis or "张译" in synopsis):
+        chosen = "神探之痕迹"
+    if chosen in GENERIC_LABELS or re.fullmatch(r"[A-Z]\d+", chosen or "") or (chosen or "").startswith("🔗"):
+        return ""
+    return chosen
+
+
 def clean_title(value):
     if non_film_post_reason(value):
         return ""
     value = _LEADING_EMOJI_RE.sub("", str(value or "")).strip(" 《》「」『』")
+    value = _strip_daily_share_header(value)
     if not value:
         return ""
     if "【" in value:
@@ -1041,14 +1176,47 @@ def _is_cleaner_title(candidate: str, existing: str) -> bool:
         return False
     if not existing:
         return True
-    cleaned_existing = clean_title(existing)
-    if cleaned_existing != existing:
-        if clean_title(candidate) == candidate:
-            return not (len(candidate) >= len(existing) and normalized(cleaned_existing) in normalized(candidate))
-        return len(candidate) < len(existing)
-    if len(candidate) > len(existing) and normalized(existing) in normalized(candidate):
+    if candidate == existing:
         return False
-    return True
+    if candidate in GENERIC_LABELS or re.fullmatch(r"[A-Z]\d+", candidate):
+        return False
+    if existing in GENERIC_LABELS or re.fullmatch(r"[A-Z]\d+", existing):
+        return True
+    cleaned_existing = clean_title(existing) or existing
+    cleaned_candidate = clean_title(candidate) or ""
+    # Expanding a known short/generic leftover into a longer already-clean name.
+    # Require a title separator so "青春共体 未知后缀标签" cannot win.
+    if (
+        cleaned_candidate == candidate
+        and cleaned_existing
+        and len(candidate) > len(cleaned_existing)
+        and (
+            candidate.endswith(cleaned_existing) is False
+            and (
+                candidate.startswith(cleaned_existing + "：")
+                or candidate.startswith(cleaned_existing + ":")
+                or candidate.startswith(cleaned_existing + "·")
+                or cleaned_existing in candidate and any(
+                    sep in candidate for sep in ("：", ":", "·")
+                ) and normalized(cleaned_existing) in normalized(candidate)
+            )
+        )
+    ):
+        # e.g. 崭新之日 -> 蜘蛛侠：崭新之日
+        if normalized(cleaned_existing) in normalized(candidate):
+            return True
+    # A shorter suffix of an existing film name is not cleaner.
+    if candidate != cleaned_existing and normalized(candidate) in normalized(existing) and len(candidate) < len(existing):
+        return False
+    if cleaned_existing != existing:
+        # Prefer the cleaned full name over a shorter meta suffix.
+        if normalized(candidate) in normalized(cleaned_existing) and len(candidate) < len(cleaned_existing):
+            return False
+        return candidate == cleaned_existing or (
+            normalized(cleaned_existing) in normalized(candidate) and len(candidate) <= len(cleaned_existing) + 2
+        )
+    # Existing title is already a film name. Keep it.
+    return False
 
 
 def merge_film(imported, new_film):
@@ -1265,14 +1433,33 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
             skip(non_film_reason)
             continue
         douban = str(meta.get("douban_id") or row.get("douban_id") or "").strip()
-        if douban in BLOCKED_DOUBAN_IDS:
-            skip("known detail-page Douban mismatch; held for editorial review")
-            continue
-        title = clean_title(safe_text(meta.get("title"))) or clean_title(safe_text(raw_title))
+        mismatched = douban in MISMATCHED_DOUBAN_IDS
+        links_for_title = [link for link in detail.get("links", []) if isinstance(link, dict)]
+        link_titles = [safe_text(link.get("title")) for link in links_for_title]
+        weibo_bids = []
+        for link in links_for_title:
+            url = weibo_url(link.get("weibo_url"))
+            if url and "/" in url:
+                weibo_bids.append(url.rstrip("/").rsplit("/", 1)[-1])
+        title = recover_display_title(
+            raw_title,
+            safe_text(meta.get("title")),
+            link_titles,
+            "" if mismatched else douban,
+            safe_text(meta.get("intro")),
+            weibo_bids,
+        )
+        if mismatched:
+            # Keep the Weibo resource title, drop the other film's Douban metadata.
+            title = clean_title(raw_title) or title
+            douban = ""
+            meta = {k: v for k, v in meta.items() if k in {"intro"} and False}
+            year = None
+        else:
+            year = _extract_year(meta)
         if not title:
             skip("empty title after cleanup")
             continue
-        year = _extract_year(meta)
         links = [link for link in detail.get("links", []) if (link.get("status") or "valid") == "valid"]
         # Do not promise Chinese subtitles where the source explicitly says otherwise.
         if ENGLISH_ONLY.search(raw_title):
@@ -1311,7 +1498,7 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
             src_iso = datetime.now(SHANGHAI).isoformat(timespec="seconds")
         src_ts = parse_ts(src_iso)
 
-        film_id = _resolve_film_id(douban, title, year, by_id)
+        film_id = TITLE_ALIASES.get(title) or _resolve_film_id(douban, title, year, by_id)
         old_film_title = (by_id.get(film_id) or {}).get("title") or ""
         new_film = film_from_meta(meta, film_id, title, year)
         imported = next((f for f in catalog["films"] if f["id"] == film_id), None)
@@ -1539,7 +1726,7 @@ def main():
     rows = grouped["data"]
     titles = list(dict.fromkeys(
         row["title"] for row in rows
-        if row.get("title") and str(row.get("douban_id") or "") not in BLOCKED_DOUBAN_IDS
+        if row.get("title")
     ))
 
     def fetch_detail(title):

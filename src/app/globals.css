@@ -169,7 +169,8 @@ html.theme-day .rc-totop { box-shadow: 0 2px 4px rgba(20, 23, 28, .06), 0 14px 3
     min-height: 44px;
     font-size: 16px;
   }
-  [data-owner-quark] a,
+  [data-owner-resource] a,
+  [data-owner-resource] button,
   footer a,
   li > a,
   .flex-wrap > a {

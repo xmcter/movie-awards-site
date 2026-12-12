@@ -52,6 +52,7 @@ import { dedupeSubtitleAgainstTitle, scrubNegativeCopy } from "@/lib/headlines";
 import { dedupeSubtitleAgainstTitleEn } from "@/lib/headlines-en";
 import { useShowSources } from "@/components/ShowSources";
 import { cleanGuideDirector, type Locale } from "@/lib/i18n";
+import { formatWeiboResourceMeta } from "@/lib/labels";
 
 
 
@@ -534,6 +535,8 @@ export default function Timeline({
         e.summary,
         e.detail,
         e.badge,
+        e.weiboLabel,
+        ...(e.resourceSources ?? []),
         ...(e.directors ?? []),
         ...(e.awards ?? []),
       ]
@@ -675,6 +678,17 @@ export default function Timeline({
                       <div className="flex flex-wrap items-center gap-2 text-xs text-cinema-muted">
                         <TypeBadge type={event.type} label={displayBadge(event.badge)} headline={event.headline} locale={locale} />
                         <SourceTag label={event.sourceLabel} href={event.sourceUrl} publishedLabel={event.sourcePublishedLabel} locale={locale} />
+                        {(() => {
+                          const weiboMeta = formatWeiboResourceMeta(event, locale);
+                          return weiboMeta ? (
+                            <span
+                              data-weibo-resource-meta
+                              className="rounded-full border border-cinema-border/60 bg-cinema-elevated/60 px-2 py-0.5 text-[11px] text-cinema-muted tabular-nums"
+                            >
+                              {weiboMeta.text}
+                            </span>
+                          ) : null;
+                        })()}
                         {isCardNew(event) ? (
                           <span className="rounded-full bg-cinema-gold px-1.5 py-px text-[10px] font-semibold leading-4 text-cinema-bg">
                             {en ? "New" : "新"}
@@ -862,6 +876,17 @@ export default function Timeline({
                                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-cinema-muted">
                                       <TypeBadge type={p.type} label={displayBadge(p.badge)} headline={p.headline} locale={locale} />
                                       <SourceTag label={p.sourceLabel} href={p.sourceUrl} publishedLabel={p.sourcePublishedLabel} locale={locale} />
+                                      {(() => {
+                                        const priorMeta = formatWeiboResourceMeta(p, locale);
+                                        return priorMeta ? (
+                                          <span
+                                            data-weibo-resource-meta
+                                            className="rounded-full border border-cinema-border/60 bg-cinema-elevated/60 px-2 py-0.5 text-[10px] text-cinema-muted tabular-nums"
+                                          >
+                                            {priorMeta.text}
+                                          </span>
+                                        ) : null;
+                                      })()}
                                       <WeiboLink href={p.weiboUrl} label={p.weiboLabel} locale={locale} />
                                     </div>
                                     <Link

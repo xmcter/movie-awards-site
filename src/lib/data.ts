@@ -673,13 +673,16 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
     const film =
       getFilm(FILM_ALIASES[news.filmId] || news.filmId) || getFilm(news.filmId);
     if (!film) continue;
-    if (!isTimelineEligibleFilm(film)) continue;
+    const verifiedResource = news.id.startsWith("movie-peek-");
+    // 微博采集片源（movie-peek-*）覆盖全库条目（含老片、纪录片、短片与未核验条目），
+    // 不再受纪录片/剧集排除限制；常规资讯仍保持原过滤规则。
+    if (!verifiedResource && !isTimelineEligibleFilm(film)) continue;
     const kind = filmKindOf(film);
     // 评审/荣誉/纯奖讯不进时间线
     if (kind === "jury" || kind === "honor") continue;
     const blob = `${news.summary || ""} ${news.detail || ""}`;
-    // 文本明确写纪录片/剧集的也不进时间线
-    if (/纪录片|档案纪录片|纪录短片|\bdocumentary\b|剧集|电视剧|连续剧|迷你剧|限定剧|\bTV\s*series\b|\bminiseries\b/i.test(blob)) {
+    // 文本明确写纪录片/剧集的也不进常规资讯时间线
+    if (!verifiedResource && /纪录片|档案纪录片|纪录短片|\bdocumentary\b|剧集|电视剧|连续剧|迷你剧|限定剧|\bTV\s*series\b|\bminiseries\b/i.test(blob)) {
       continue;
     }
     if (/获奖|入围|提名|金棕榈|金狮|金熊|奥斯卡|金球|金马|Trailblazer|奖项/i.test(blob)
@@ -692,7 +695,6 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
     else if (/上线|流出|熟肉|数字版|首发/i.test(blob)) badge = "已上线";
     else if (/critic|口碑|tomatometer|metacritic/i.test(blob)) continue; // 口碑不进时间线
 
-    const verifiedResource = news.id.startsWith("movie-peek-");
     const headline = en
       ? verifiedResource
         ? `${filmTitleEn(film)} is out now as of ${formatDateEnLong(news.date)}`
@@ -766,6 +768,12 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
           ),
       weiboUrl: news.weiboUrl,
       weiboLabel: news.weiboLabel,
+      resourceSources:
+        Array.isArray(news.resourceSources) && news.resourceSources.length > 0
+          ? news.resourceSources
+          : news.weiboLabel
+            ? [news.weiboLabel]
+            : undefined,
     });
   }
 

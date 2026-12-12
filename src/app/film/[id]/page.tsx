@@ -7,7 +7,7 @@ import { SeenMark } from "@/components/CrossSeen";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
 import WeiboLink from "@/components/WeiboLink";
-import OwnerQuarkLinks from "@/components/OwnerQuarkLinks";
+import OwnerResourceLinks from "@/components/OwnerResourceLinks";
 import { notFound } from "next/navigation";
 import { TypeBadge } from "@/components/Badge";
 import FilmPoster from "./FilmPoster";
@@ -29,6 +29,7 @@ import {
   PLATFORM_LABELS,
   RELEASE_STATUS_LABELS,
   formatDate,
+  formatWeiboResourceMeta,
   genreLabels,
   isPastReleaseDate,
 } from "@/lib/labels";
@@ -87,7 +88,7 @@ export async function generateMetadata({
       ? truncateDescription(
           splitFilmCopy(targetFilm).plot ||
             splitFilmCopy(targetFilm).background ||
-            `${targetFilm.title}（${targetFilm.year}）流媒体定档与影片档。`,
+            `${targetFilm.title}${targetFilm.year ? `（${targetFilm.year}）` : ""}流媒体定档与影片档。`,
           150,
         )
       : "该影片条目已合并至主页面。";
@@ -108,7 +109,7 @@ export async function generateMetadata({
   const { plot, background } = splitFilmCopy(film);
   const rawDescription =
     [plot, background].filter(Boolean).join(" ") ||
-    `${film.title}（${film.year}）流媒体定档与影片档。`;
+    `${film.title}${film.year ? `（${film.year}）` : ""}流媒体定档与影片档。`;
   const description = truncateDescription(rawDescription, 150);
   return {
     title,
@@ -187,7 +188,10 @@ export default async function FilmPage({
   if (!film) notFound();
 
   const events = getFilmEvents(film.id);
-  const weiboEvent = events.find((event) => event.weiboUrl);
+  const weiboEvent = events.find((event) =>
+    Boolean(event.weiboUrl || event.id.startsWith("auteur-movie-peek-") || event.resourceSources?.length),
+  );
+  const weiboMeta = weiboEvent ? formatWeiboResourceMeta(weiboEvent, "zh") : undefined;
   const colors = film.posterColors || ["#1a1a2e", "#334155"];
   const thumb = film.poster ? thumbForPoster(film.poster) : undefined;
   const { plot, background } = splitFilmCopy(film);
@@ -217,8 +221,8 @@ export default async function FilmPage({
     "@type": "Movie",
     name: film.title,
     alternateName: film.titleEn,
-    dateCreated: String(film.year),
-    description: plot || background || `${film.title}（${film.year}）`,
+    ...(film.year ? { dateCreated: String(film.year) } : {}),
+    description: plot || background || `${film.title}${film.year ? `（${film.year}）` : ""}`,
     director: film.directors.map((name) => ({ "@type": "Person", name })),
     inLanguage: "zh-CN",
   };
@@ -273,11 +277,16 @@ export default async function FilmPage({
                   .join(" · ")}
               </p>
             ) : null}
+            {weiboMeta ? (
+              <p data-weibo-resource-meta className="mt-2 text-xs text-cinema-muted tabular-nums">
+                {weiboMeta.text}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
 
-      <OwnerQuarkLinks filmId={film.id} />
+      <OwnerResourceLinks filmId={film.id} />
 
       {film.cast.length > 0 || (film.directors.length > 0 && !plot) ? (
         <Section title={film.directors.length > 0 && !plot && film.cast.length > 0 ? "导演与主演" : film.directors.length > 0 && !plot ? "导演" : peopleLabel !== "导演" ? peopleLabel : "主演"}>
@@ -397,6 +406,14 @@ export default async function FilmPage({
                 <div className="flex flex-wrap items-center gap-2 text-xs text-cinema-muted">
                   {event.type !== "streaming" ? <time dateTime={event.date || undefined}>{event.dateLabel}</time> : null}
                   <TypeBadge type={event.type} label={event.badge === "新品" ? "新片" : event.badge} headline={event.headline} />
+                  {(() => {
+                    const meta = formatWeiboResourceMeta(event, "zh");
+                    return meta ? (
+                      <span data-weibo-resource-meta className="tabular-nums">
+                        {meta.text}
+                      </span>
+                    ) : null;
+                  })()}
                 </div>
                 <Link
                   href={`/event/${encodeURIComponent(event.id)}`}

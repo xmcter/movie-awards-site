@@ -61,7 +61,7 @@ export interface Film {
   id: string;
   title: string;
   titleEn?: string;
-  year: number;
+  year?: number;
   synopsis: string;
   /** English synopsis (translated by scripts/translate-new.mjs). */
   synopsisEn?: string;
@@ -178,6 +178,8 @@ export interface AuteurNews {
   /** 微博原帖；不存网盘链接或提取码。 */
   weiboUrl?: string;
   weiboLabel?: string;
+  /** 可见微博采集博主名单（按最新发帖倒序去重）。 */
+  resourceSources?: string[];
 }
 
 export type TimelineEventType = "nomination" | "win" | "streaming" | "auteur";
@@ -221,4 +223,6 @@ export interface TimelineEvent {
   sourcePublishedLabel?: string;
   weiboUrl?: string;
   weiboLabel?: string;
+  /** 可见微博采集博主名单（按最新发帖倒序去重）。 */
+  resourceSources?: string[];
 }

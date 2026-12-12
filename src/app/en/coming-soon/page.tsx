@@ -43,16 +43,6 @@ function nextWeekdayLabelEn(iso: string): string {
   return `Next ${WEEKDAY_EN[d.getDay()]}`;
 }
 
-function initials(title: string): string {
-  const trimmed = title.trim();
-  if (!trimmed) return "?";
-  const latin = trimmed.match(/[A-Za-z]+/g);
-  if (latin && latin.length > 0) {
-    return latin.slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
-  }
-  return trimmed.slice(0, 2);
-}
-
 function thumbSrc(poster?: string): string | undefined {
   if (!poster) return undefined;
   if (poster.startsWith("/posters/")) {
@@ -88,11 +78,7 @@ function ReleaseRow({ release, dateText }: { release: ComingSoonRelease; dateTex
               height={180}
               className="h-full w-full object-cover object-center"
             />
-          ) : (
-            <span className="flex h-full w-full items-center justify-center px-1 text-center font-display text-lg tracking-wide text-white/80">
-              {initials(release.filmTitleEn || release.filmTitle)}
-            </span>
-          )}
+          ) : null}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm text-cinema-text hover:text-cinema-gold">

@@ -226,7 +226,7 @@
     },
     {
       "id": "movie-douban-37068446",
-      "title": "生化危机",
+      "title": "生化危机：爆发夜",
       "titleEn": "Resident Evil",
       "year": 2026,
       "synopsis": "故事聚焦奉命奔赴浣熊市的医疗速递员布莱恩（奥斯汀·艾布拉姆斯 饰），意外深陷全城失控的病毒浩劫。浣熊市彻底沦陷，异变怪物横行肆虐、嗜血猎捕，身陷末日绝境的他，能否在这场惊魂噩梦中突围求生，搏出一线生机？",
@@ -1199,7 +1199,7 @@
       "id": "movie-douban-38521163",
       "title": "仲夏惊魂夜",
       "year": 2026,
-      "synopsis": "故事发生在盛夏“夏日万圣节”的狂欢夜晚，独居女主搬进城郊一栋老式独栋住宅，本打算趁着特色节日放松独处时光。一名妆容破败、面部带有撕裂伤痕的变态小丑杀手盯上了这栋偏僻屋子......",
+      "synopsis": "最新 故事发生在盛夏“夏日万圣节”的狂欢夜晚，独居女主搬进城郊一栋老式独栋住宅，本打算趁着特色节日放松独处时光。一名妆容破败、面部带有撕裂伤痕的变态小丑杀手盯上了这栋偏僻屋子......",
       "directors": [
         "瑞恩·埃伯特"
       ],
@@ -1320,7 +1320,7 @@
       "title": "所爱之人",
       "titleEn": "Queen at Sea",
       "year": 2026,
-      "synopsis": "《所爱之人 El Ser Querido》（2026） 该片入围第79届戛纳电影节主竞赛单元 片名 所爱之人 原名 El Ser Querido 又名 The Beloved / 负爱的价值(港) 导演 罗德里戈·索罗戈延 编剧 伊莎贝尔·佩尼亚 / 罗德里戈·索罗戈延 主演 哈维尔·巴登 / 玛琳娜·佛伊丝 / 玛丽娜·马修斯 / 劳尔·阿雷",
+      "synopsis": "阿尔茨海默病逐渐剥夺了一位女性表达自我的能力，也严重影响了她与他人的沟通。她的丈夫与女儿竭力为她谋求最大福祉——在爱与关怀、守护与自主之间的脆弱边界中艰难探寻平衡。",
       "directors": [
         "兰斯·汉默"
       ],
@@ -2871,52 +2871,57 @@
     {
       "id": "movie-lib-c817b91e",
       "title": "永恒阳光巡演",
+      "synopsis": "《岚 2015年巡回演唱会 Japonism》是日本男性偶像团体岚的演唱会录像。于2016年8月24日由J Storm发行。",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-c817b91e.jpg"
+    },
+    {
+      "id": "movie-lib-5105ddcf",
+      "title": "在浪中",
+      "synopsis": "洛杉矶少年AJ痴迷滑板与绘画，邂逅热爱冲浪的女孩克里斯汀，两人迅速坠入爱河",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-5105ddcf.jpg"
+    },
+    {
+      "id": "movie-lib-20581e72",
+      "title": "晨间集会",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-5105ddcf",
-      "title": "在浪中",
-      "synopsis": "在浪中 In Waves 2026 内封官中 最新爱情传记动画剧情片 提名第79届 金摄影机奖 第39届 最佳影片、最佳动画片 第50届安纳西国际动画电影节长篇动画单元长片水晶奖 洛杉矶少年AJ痴迷滑板与绘画，邂逅热爱冲浪的女孩克里斯汀，两人迅速坠入爱河",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-20581e72",
-      "title": "晨间集会",
-      "synopsis": "「自译推荐」第60届美国国家影 人协会奖最佳实验电影【晨间集会 (Morgenkreis)】(2025) 丨JP-390，翻译&校对&后期&压制：華堅馮力士， 科威特女导演巴斯玛·阿尔沙里夫执导，本片还入围第39届 最佳 ，",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-20581e72.jpg"
     },
     {
       "id": "movie-lib-2c097ed8",
       "title": "错觉而已",
-      "synopsis": "2026 错觉而已 中法双语 全面注释版（法国 埃里克·托莱达诺 / 奥利维埃·纳卡什） 本次翻译，我组为片中大量八十年代的流行梗和细节补充了注释，帮助大家更好地理解这部佳片。 法国新片《错觉而已",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2c097ed8.jpg"
     },
     {
       "id": "movie-lib-f10ee0d5",
       "title": "唯一的家园",
-      "synopsis": "《唯一的家园》 拉谢尔·瑟尔/尤瓦尔·亚伯拉罕导演作品 奥斯卡最佳纪录长片获奖作品 阿拉伯/希伯来/英语中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f10ee0d5.jpg"
     },
     {
       "id": "movie-douban-26213252",
@@ -3052,12 +3057,13 @@
     {
       "id": "movie-lib-2fb77ee8",
       "title": "防弹灵魂",
-      "synopsis": "2025 防弹灵魂 瑞典语字幕 北欧现实主义剧情片，片名灵感源自瑞典摇滚乐队Kent的同名歌曲，致郁又动人的北欧少年物语。 根据随机荐片系统自动抽取，源",
+      "synopsis": "北欧现实主义剧情片，片名灵感源自瑞典摇滚乐队Kent的同名歌曲，致郁又动人的北欧少年物语",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2fb77ee8.jpg"
     },
     {
       "id": "movie-douban-1958437",
@@ -3122,12 +3128,13 @@
     {
       "id": "movie-lib-4f0b0a5d",
       "title": "持守此山",
-      "synopsis": "2026 持守此山 中英双语（黑山 佩塔尔·格洛马济奇 / 比利亚娜·图托罗夫） ★ 第39届欧洲电影奖 最佳影片提名 ★ 第39届欧洲电影奖 最佳纪录片提名 ★ 第42届圣丹斯电影节 审团大奖 世界",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4f0b0a5d.jpg"
     },
     {
       "id": "movie-douban-6873891",
@@ -3183,7 +3190,7 @@
     {
       "id": "movie-douban-35240967",
       "title": "原野、山峰、海滩",
-      "synopsis": "",
+      "synopsis": "大林宣彦于1986年执导的反战青春剧情片，改编自佐藤春夫的",
       "directors": [
         "Dylan R. Nix"
       ],
@@ -3392,7 +3399,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e20a0e6a.jpg"
     },
     {
       "id": "movie-douban-4303624",
@@ -3462,22 +3470,24 @@
     {
       "id": "movie-lib-72d526ce",
       "title": "地姆",
-      "synopsis": "地姆 2025 张吉安执导 金MA封后片 中字 在马来西亚跟泰国边境，一个名叫凤音的农民，使用黑魔法来解决村民们在日常生活中遇到的问题，直到有一天，她遇到了一个鬼魂，发现了一个关于她丈夫神秘死亡的秘密。",
+      "synopsis": "在马来西亚跟泰国边境，一个名叫凤音的农民，使用黑魔法来解决村民们在日常生活中遇到的问题，直到有一天，她遇到了一个鬼魂，发现了一个关于她丈夫神秘死亡的秘密。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-72d526ce.jpg"
     },
     {
       "id": "movie-lib-88a0e107",
       "title": "反抗死亡的革命",
-      "synopsis": "《反抗死亡的革命》The Revolution Against Death (2026) 奥斯卡提名纪录片导演约书亚·奥本海默最新短片 导演: 约书亚·奥本海默 类型: 纪录片 / 短片 制片国家/地区: 丹麦 / 美国 / 瑞典 语言: 英语 上映日期: 2026-03-04(坦佩雷电影节) 片长: 24分钟 IMDb: tt40790329",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-88a0e107.jpg"
     },
     {
       "id": "movie-douban-36916000",
@@ -3873,7 +3883,7 @@
     {
       "id": "movie-douban-37558306",
       "title": "旷野追思：重返空难现场之旅",
-      "synopsis": "旷野追思：重返空难现场之旅 An Open Field 2025 自压官方中英双字 阿姆斯特丹国际 电影节最新纪录",
+      "synopsis": "",
       "directors": [
         "Teboho Edkins"
       ],
@@ -4072,17 +4082,18 @@
     {
       "id": "movie-lib-ccaec420",
       "title": "与我对话",
-      "synopsis": "「自译 」斯派克·李执行制片 第50届 审团奖最佳国际 【与我对话 (Talk Me)】(2025) 丨JP-380，翻译&校对&后期&压制：華堅馮力士， 何塞·汉纳自编自导自演，本片还提名第78届 酷儿棕榈奖短片酷儿棕榈奖、青年电",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ccaec420.jpg"
     },
     {
       "id": "movie-douban-39019708",
       "title": "最后的订单",
-      "synopsis": "长期从事得来速服务的工作人员西格尔·威廉姆斯原本期待一个平静的告别仪式，但她的家乡却另有安排",
+      "synopsis": "最新 长期从事得来速服务的工作人员西格尔·威廉姆斯原本期待一个平静的告别仪式，但她的家乡却另有安排",
       "directors": [
         "劳伦·德菲利波",
         "萨姆·索科"
@@ -4105,7 +4116,7 @@
     {
       "id": "movie-douban-37006345",
       "title": "与星共舞",
-      "synopsis": "舞蹈交响诗 The Symphony of Dance 2026 自压官方中英双字 翠贝卡电影节最新 《与星共舞》中的戴瑞克·厄伯特和海莉·厄伯特在一场漫长演出中陷入困境，而海莉却因突发的健康危机被迫与生命搏斗，幕后故事便呈现出截然不同的面貌。",
+      "synopsis": "《与星共舞》中的戴瑞克·厄伯特和海莉·厄伯特在一场漫长演出中陷入困境，而海莉却因突发的健康危机被迫与生命搏斗，幕后故事便呈现出截然不同的面貌。",
       "directors": [],
       "cast": [
         "Alan Bersten",
@@ -4155,12 +4166,13 @@
     {
       "id": "movie-lib-bf92e92c",
       "title": "蝉",
-      "synopsis": "2025 蝉 中英双语（德国 伊娜·韦斯） 伊莎贝尔一边照顾逐渐失去独立生活能力的父母，一边应对濒临破裂的婚姻。她往返于柏林和乡间别墅时，结识了独自抚养女儿、生活拮据的安雅。两个阶层迥异的女人逐渐靠近，也让伊莎贝尔原本井然有序的生活开始失控。 导",
+      "synopsis": "伊莎贝尔一边照顾逐渐失去独立生活能力的父母，一边应对濒临破裂的婚姻。她往返于柏林和乡间别墅时，结识了独自抚养女儿、生活拮据的安雅。两个阶层迥异的女人逐渐靠近，也让伊莎贝尔原本井然有序的生活开始失控。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-bf92e92c.jpg"
     },
     {
       "id": "movie-douban-1292959",
@@ -4229,12 +4241,13 @@
     {
       "id": "movie-lib-b1910f83",
       "title": "起飞",
-      "synopsis": "《起飞》 戛纳电影节导演双周单元提名作品 法语中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b1910f83.jpg"
     },
     {
       "id": "movie-douban-37923666",
@@ -4330,17 +4343,18 @@
     {
       "id": "movie-douban-2210031",
       "title": "宝拉X",
-      "synopsis": "莱奥·卡拉克斯 最后一部蓝光化的电影 宝拉X Pola X 4K修复 24.8GB 中文字幕来自@白石春子 仅调轴",
+      "synopsis": "《仙剑奇侠传》改编自PC游戏史上最为经典的游戏作品。 一心习武梦想名震江湖的李逍遥(胡歌 饰)，为求灵丹妙药救助忽患怪病相依为命的李大婶上了仙岛，在机缘巧合下结识神秘少女赵灵儿(刘亦菲 饰)。两人情投意合当日就成婚，并许诺永不相忘。遥带着金丹离岛救婶婶，却被骗服下“忘忧散”，把与灵儿的一切全部忘记！已身怀有孕的灵儿深受打击，又发现自己是“大地之母”女娲后人的真相，有着拯救苍生的使命只好忍痛放下私人感情！逍遥在行走江湖的途中结识了刘晋元及其外刚内柔的表妹妹林月如(安以轩 饰)，并渐渐和这个欢喜冤家产生了情愫。李逍遥的感情到底何去何从？作为女娲后人的赵灵儿又背负着怎样的命运？一路上的诡异事件又预示着如何的结局？",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-douban-2210031.jpg"
     },
     {
       "id": "movie-douban-25790003",
       "title": "那些女人们",
-      "synopsis": "2026 逝去的孩子 官方中字（西班牙 马里亚诺·巴罗索） 影片改编自西班牙作家费尔南多·阿兰布鲁2024年出版的同名小说，取材于1980年10月23日奥尔图埃利亚学校煤气爆炸事故。 导演马里亚诺·巴罗索曾凭《那些女人们》获得第28届西班牙戈雅奖最佳改编剧本奖，他在接受采",
+      "synopsis": "影片改编自西班牙作家费尔南多·阿兰布鲁2024年出版的同名小说，取材于1980年10月23日奥尔图埃利亚学校煤气爆炸事故。 导演马里亚诺·巴罗索曾凭《那些女人们》获得第28届西班牙戈雅奖最佳改编剧本奖，他在接受采",
       "directors": [
         "马里亚诺·巴罗索"
       ],
@@ -4428,7 +4442,7 @@
     {
       "id": "movie-douban-30183675",
       "title": "教派",
-      "synopsis": "《教派》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [
         "André Antônio"
       ],
@@ -4638,7 +4652,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d7f18732.jpg"
     },
     {
       "id": "movie-douban-1823501",
@@ -4954,7 +4969,7 @@
     {
       "id": "movie-douban-35166936",
       "title": "日落之前",
-      "synopsis": "日落之前 Before Dawn 2024 蓝光自压官方中英双字 澳大利亚最新战争片 一名年轻人离开位于澳大利亚内陆的家庭养羊场，加入第一次世界大战西线的同胞行列，希望能帮助这场血腥冲突早日结束。但随着战争的持续，他被迫面对堑壕战的残酷现实，包括几乎不间断地为生存而战——不能留下另",
+      "synopsis": "一名年轻人离开位于澳大利亚内陆的家庭养羊场，加入第一次世界大战西线的同胞行列，希望能帮助这场血腥冲突早日结束。但随着战争的持续，他被迫面对堑壕战的残酷现实，包括几乎不间断地为生存而战——不能留下另",
       "directors": [
         "Jordon Prince-Wright"
       ],
@@ -5068,7 +5083,7 @@
     {
       "id": "movie-douban-5199173",
       "title": "Love and Cameras in America",
-      "synopsis": "导演合集 4部 Love and Cameras in America (2008) 天网 The Web (2013) Once A Year (2006) Even the Best (2007)",
+      "synopsis": "",
       "directors": [],
       "cast": [
         "金泰妍",
@@ -5095,7 +5110,7 @@
     {
       "id": "movie-douban-38237444",
       "title": "男子气概",
-      "synopsis": "《男子气概 Manhood》（2026） 片名 男子气概 原名 Manhood 导演 丹尼尔·隆布罗索 主演 William Moore / Ruben Ramirez / David Smith 上映 2026-03-14(西南偏南电影节) 类型 剧情 / 纪录片 片长 91分钟 地区 美国 语言 英语 IMDb tt39637432 翻译不易，转载请注明出处，保留译者信",
+      "synopsis": "",
       "directors": [
         "丹尼尔·隆布罗索"
       ],
@@ -5193,17 +5208,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-93643154.jpg"
     },
     {
       "id": "movie-lib-38db049d",
       "title": "不留痕迹",
-      "synopsis": "《不留痕迹》 威尼斯电影节金狮奖提名作品 波兰语中英双字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-38db049d.jpg"
     },
     {
       "id": "movie-douban-36300768",
@@ -5295,47 +5312,51 @@
     {
       "id": "movie-lib-2c42edae",
       "title": "爱情是狗娘",
-      "synopsis": "爱情是狗娘 Amores Perros 2000 肥猫推荐指数：4.4/5 推荐理由： 惊艳的导演首作，三个故事串一起，虽然长达150分钟，但节奏紧还不散。 （而且我还做了一整周[捂嘴哭]） 剧情简介： 三个与狗有关的故事，三段令人唏嘘的人生。 （其他有剧透） 字幕来源：R3DVD 西语字幕：",
+      "synopsis": "三个与狗有关的故事，三段令人唏嘘的人生。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2c42edae.jpg"
     },
     {
       "id": "movie-lib-8ffdf3de",
       "title": "关于伊丽",
-      "synopsis": "《关于伊丽》 格什菲·法拉哈尼主演 阿斯加·法哈蒂导演作品 柏林电影节金熊奖提名作品 波斯/德语中字",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-02da21e4",
-      "title": "马特达蒙回乡清算记",
-      "synopsis": "马特达蒙回乡清算记 2026 蓝光自压官方中英双字",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-de7792fb",
-      "title": "马特达蒙要回家",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8ffdf3de.jpg"
+    },
+    {
+      "id": "movie-lib-02da21e4",
+      "title": "马特达蒙回乡清算记",
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-02da21e4.jpg"
+    },
+    {
+      "id": "movie-lib-de7792fb",
+      "title": "马特达蒙要回家",
+      "synopsis": "人死后，轮回之前，亡魂会来到一处奇异之地——“世外”。灵守日复一日引领亡魂去投胎，直至一天，灵守小鬼遇上了不愿转世的小妹，让不懂人类情感的小鬼看到了不再一样的“世外”。在带领小妹转世的路途上，小鬼揭示了她前世的遗憾，亦触发了难以逆转的诅咒——若小妹完全被忿恨支配，不论世外、人间，将与她一同灰飞烟灭⋯⋯为了小妹，小鬼得到天女的允许，与武功高强的黑天踏上横跨千年的征途，纵然在路上危机四伏，他仍不惜多次舍身相救，只为了小妹能忘记过去的伤痛，并原谅自己，一身轻盈，走上轮回转世之路⋯⋯",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-de7792fb.jpg"
     },
     {
       "id": "movie-douban-36692397",
       "title": "裁缝的抉择",
-      "synopsis": "裁缝的抉择 Sew Torn 2024 自压官中 西南偏南、洛迦诺、锡切斯电影节最新惊悚犯罪喜剧 一个女裁缝在从一次失败的毒品交易中偷了一个公文包后陷入了自己的困境。在一场不断升级的猫捉老鼠的游戏中，她的不同选择导致了截然不同的结果。",
+      "synopsis": "一个女裁缝在从一次失败的毒品交易中偷了一个公文包后陷入了自己的困境。在一场不断升级的猫捉老鼠的游戏中，她的不同选择导致了截然不同的结果。",
       "directors": [
         "弗雷迪·麦克唐纳"
       ],
@@ -5445,7 +5466,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ee7f6b90.jpg"
     },
     {
       "id": "movie-douban-26772086",
@@ -5562,7 +5584,8 @@
         "Japan"
       ],
       "streaming": [],
-      "year": 2016
+      "year": 2016,
+      "poster": "/posters/movie-lib-arashi-live-tour-japonism-arashi-4c7f9357.jpg"
     },
     {
       "id": "movie-douban-1295064",
@@ -5597,12 +5620,13 @@
     {
       "id": "movie-lib-13066a6f",
       "title": "食人丧尸杀手",
-      "synopsis": "《食人丧尸杀手》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-13066a6f.jpg"
     },
     {
       "id": "movie-douban-2144485",
@@ -5633,12 +5657,13 @@
     {
       "id": "movie-lib-40f4ca34",
       "title": "金橘",
-      "synopsis": "《金橘》 奥斯卡金像奖最佳外语片提名作品 爱沙尼亚语中英双字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-40f4ca34.jpg"
     },
     {
       "id": "movie-douban-3001114",
@@ -5691,7 +5716,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6f7d6874.jpg"
     },
     {
       "id": "movie-douban-38432165",
@@ -5726,22 +5752,24 @@
     {
       "id": "movie-lib-6addf7e5",
       "title": "方便下载传到 了",
-      "synopsis": "方便下载传到网盘了：",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6addf7e5.jpg"
     },
     {
       "id": "movie-lib-0b4b4cd6",
       "title": "扣萝兰",
-      "synopsis": "《扣萝兰》汉化17周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0b4b4cd6.jpg"
     },
     {
       "id": "movie-lib-86cfc403",
@@ -5751,7 +5779,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-86cfc403.jpg"
     },
     {
       "id": "movie-douban-35061444",
@@ -5841,22 +5870,24 @@
     {
       "id": "movie-lib-6434c3b5",
       "title": "后事",
-      "synopsis": "《后事》 威尼斯电影节金狮奖提名作品 帕布罗·拉雷恩导演作品 西班牙语中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6434c3b5.jpg"
     },
     {
       "id": "movie-lib-09c61f0f",
       "title": "天堂来的男孩",
-      "synopsis": "《天堂来的男孩》 戛纳电影节主竞赛单元最佳编剧获奖作品 阿拉伯语中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-09c61f0f.jpg"
     },
     {
       "id": "movie-lib-a30f8364",
@@ -5901,12 +5932,13 @@
         "中国香港"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-a30f8364.jpg"
     },
     {
       "id": "movie-douban-35876328",
       "title": "作呕",
-      "synopsis": "《作呕》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [
         "扬·冈扎乐兹"
       ],
@@ -6040,22 +6072,24 @@
     {
       "id": "movie-lib-3d7d81d1",
       "title": "马特达蒙回家记",
-      "synopsis": "《马特达蒙回家记》 内嵌中英双语字幕，🔗4K画质",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3d7d81d1.jpg"
     },
     {
       "id": "movie-lib-bc270bba",
       "title": "马特达蒙再次回乡复仇记",
-      "synopsis": "马特达蒙再次回乡复仇记 2026 蓝光 （中字质量未知）",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-bc270bba.jpg"
     },
     {
       "id": "movie-douban-1301875",
@@ -6117,7 +6151,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-requiem-27ae6dc8.jpg"
     },
     {
       "id": "movie-douban-37064296",
@@ -6175,12 +6210,13 @@
     {
       "id": "movie-lib-0fce68f2",
       "title": "惊吓疗法",
-      "synopsis": "《惊吓疗法》汉化十周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0fce68f2.jpg"
     },
     {
       "id": "movie-lib-023591a2",
@@ -6190,42 +6226,46 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-023591a2.jpg"
     },
     {
       "id": "movie-lib-7b97ef44",
       "title": "余命一年买男人",
-      "synopsis": "2026 余命一年买男人 官方中字 （日本 风间太树） 改编自吉川都里子的同名原著小说。从72万日圆的契约开始，展开一段对抗命运的成人故事，过程充满出乎意料的发展…… 40岁单身女子片仓唯（柴崎幸 饰）热衷于省钱，刻意避开所有她觉得不划算的事物，连恋爱和结婚也",
+      "synopsis": "改编自吉川都里子的同名原著小说。从72万日圆的契约开始，展开一段对抗命运的成人故事，过程充满出乎意料的发展…… 40岁单身女子片仓唯（柴崎幸 饰）热衷于省钱，刻意避开所有她觉得不划算的事物，连恋爱和结婚",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7b97ef44.jpg"
     },
     {
       "id": "movie-lib-f18a4ebb",
       "title": "狗狗的完美圣诞节",
-      "synopsis": "家庭温馨片《狗狗的完美圣诞节》（2026） 4K杜比HDR 内嵌中字 简介：讲述了一个陷入危机的家庭，他们忠诚的狗在圣诞节期间努力维持家庭的和睦。",
+      "synopsis": "讲述了一个陷入危机的家庭，他们忠诚的狗在圣诞节期间努力维持家庭的和睦。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f18a4ebb.jpg"
     },
     {
       "id": "movie-lib-22fabc0f",
       "title": "每时每刻",
-      "synopsis": "《每时每刻 Everytime》（2026） 该片获得第79届戛纳电影节一种关注大奖🏆 片名 每时每刻 原名 Everytime 又名 每时每刻 导演 桑德拉·沃纳尔 编剧 桑德拉·沃纳尔 主演 比吉特·米尼希迈尔 / 洛特·希林·凯林 / 特里斯坦·洛佩斯 / 卡拉·胡特曼 / 娜奥米·埃利亚·理查德 / Nanon Esja Mo",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-22fabc0f.jpg"
     },
     {
       "id": "movie-douban-5055925",
       "title": "他的烤饼",
-      "synopsis": "《他的烤饼》汉化2周年纪念日",
+      "synopsis": "",
       "directors": [
         "马尼·考尔"
       ],
@@ -6302,7 +6342,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c3193285.jpg"
     },
     {
       "id": "movie-douban-36405363",
@@ -6344,42 +6385,46 @@
     {
       "id": "movie-lib-c49bb918",
       "title": "小镇",
-      "synopsis": "《小镇》 东京电影节主竞赛单元最佳影片提名作品 努里·比格·锡兰导演作品 土耳其语中字",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-072ff5f5",
-      "title": "快递小哥的职业素养：与浣熊镇的不解之缘",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c49bb918.jpg"
+    },
+    {
+      "id": "movie-lib-072ff5f5",
+      "title": "快递小哥的职业素养：与浣熊镇的不解之缘",
+      "synopsis": "“新扎导”最新高口碑惊悚",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-072ff5f5.jpg"
     },
     {
       "id": "movie-lib-db0d87e4",
       "title": "一个倒霉快递员的故事",
-      "synopsis": "《一个倒霉快递员的故事》 内封中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-db0d87e4.jpg"
     },
     {
       "id": "movie-lib-d3fe24c6",
       "title": "女拳霸 国泰",
-      "synopsis": "女拳霸 2008 蓝光原盘REMUX国泰双语内封简繁中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d3fe24c6.jpg"
     },
     {
       "id": "movie-douban-35558888",
@@ -6408,72 +6453,79 @@
     {
       "id": "movie-lib-f2ece4d0",
       "title": "物质主义者",
-      "synopsis": "物质主义者 Materialists 2025 蓝光自压官方中英双字 达科塔·约翰逊 克里斯·埃文斯 佩德罗·帕斯卡主演 A24出品 最新爱情喜剧 年轻且企图心旺盛的纽约恋爱顾问Lucy发现自己在完美的另一半和不完美的前任之间犹豫不决。",
+      "synopsis": "达科塔·约翰逊 克里斯·埃文斯 佩德罗·帕斯卡主演 A24出品 最新爱情喜剧 年轻且企图心旺盛的纽约恋爱顾问Lucy发现自己在完美的另一半和不完美的前任之间犹豫不决。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f2ece4d0.jpg"
     },
     {
       "id": "movie-lib-687ebe88",
       "title": "阿加莎",
-      "synopsis": "《阿加莎》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-687ebe88.jpg"
     },
     {
       "id": "movie-lib-b382d691",
       "title": "第九人生",
-      "synopsis": "《第九人生》汉化十周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b382d691.jpg"
     },
     {
       "id": "movie-lib-3658885e",
       "title": "与一位幻想家生活",
-      "synopsis": "2026 与一位幻想家生活 ★ 第42届圣丹斯电影节 动画类短片 审团奖 相伴五十年的约翰和黛安娜步入晚年，生活也悄然发生变化。妻子眼中的世界渐渐多了许多奇异的景象，约翰在照顾她的日",
+      "synopsis": "相伴五十年的约翰和黛安娜步入晚年，生活也悄然发生变化。妻子眼中的世界渐渐多了许多奇异的景象，约翰在照顾她的日",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3658885e.jpg"
     },
     {
       "id": "movie-lib-f53c0b7b",
       "title": "野猪岭",
-      "synopsis": "野猪岭 Pig Hill 2025 伦敦惊魂节展映最新惊悚 自压官方中英双字 凯莉对猪山猪人当地的传说非常着迷，猪人是繁殖并制造混乱的可怕生物。随着第十名女性失踪，凯莉忍不住想这些故事背后可能还有更多秘密。",
+      "synopsis": "凯莉对猪山猪人当地的传说非常着迷，猪人是繁殖并制造混乱的可怕生物。随着第十名女性失踪，凯莉忍不住想这些故事背后可能还有更多秘密。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f53c0b7b.jpg"
     },
     {
       "id": "movie-lib-28772a94",
       "title": "夺命金",
-      "synopsis": "夺命金 2011 蓝光原盘REMUX国粤双语内封简繁中字，含花絮",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-28772a94.jpg"
     },
     {
       "id": "movie-lib-8aade92b",
       "title": "温泉鲨",
-      "synopsis": "温泉鲨 温泉シャーク 2024 日本惊悚动作喜剧片 蓝光自压官中 在S县暑海市发生了一起连环失踪案件，受害者的遗体竟然都在海中被发现。为了揭开真相，警察署长与海洋生物学博士联手展开调查，最终他们发现，远古鲨鱼通过温泉来回穿梭，袭击了无辜的市民…",
+      "synopsis": "在S县暑海市发生了一起连环失踪案件，受害者的遗体竟然都在海中被发现。为了揭开真相，警察署长与海洋生物学博士联手展开调查，最终他们发现，远古鲨鱼通过温泉来回穿梭，袭击了无辜的市民…",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8aade92b.jpg"
     },
     {
       "id": "movie-douban-5940814",
@@ -6575,32 +6627,35 @@
     {
       "id": "movie-lib-d1c5e27e",
       "title": "古惑狗天师",
-      "synopsis": "《古惑狗天师》汉化一周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d1c5e27e.jpg"
     },
     {
       "id": "movie-lib-68ea2599",
       "title": "初火",
-      "synopsis": "「自译 」2026年 “明日之豹” 单元国际竞赛特别提及奖获奖影片【初火 (Premier Feu)】(2026) 丨JP-379，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 克拉拉生下了她的第一个孩子，可是产后的",
+      "synopsis": "克拉拉生下了她的第一个孩子，可是产后的",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-68ea2599.jpg"
     },
     {
       "id": "movie-lib-493bec37",
       "title": "附身",
-      "synopsis": "《附身》汉化17周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-493bec37.jpg"
     },
     {
       "id": "movie-douban-35322132",
@@ -6719,12 +6774,13 @@
     {
       "id": "movie-lib-6d7f3b52",
       "title": "敢于创造奇迹",
-      "synopsis": "2024 敢于创造奇迹 内封中字 融合黑帮电影与舞厅美学，讲述为了向身为黑帮老大的父亲证明自己的能力，亚历山德罗带着朋友乔决定抢劫一家酒吧。两人闯入后，却发现这里是一家变装皇后表演酒吧。原本计划好的抢劫，因为一场意外的演出彻底偏离了方向。 源",
+      "synopsis": "融合黑帮电影与舞厅美学，讲述为了向身为黑帮老大的父亲证明自己的能力，亚历山德罗带着朋友乔决定抢劫一家酒吧。两人闯入后，却发现这里是一家变装皇后表演酒吧。原本计划好的抢劫，因为一场意外的演出彻底偏离了方向",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6d7f3b52.jpg"
     },
     {
       "id": "movie-douban-1870044",
@@ -6761,7 +6817,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-655179cc.jpg"
     },
     {
       "id": "movie-lib-b65b6337",
@@ -6771,27 +6828,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b65b6337.jpg"
     },
     {
       "id": "movie-lib-b2c0bf76",
       "title": "封锁蛛楼",
+      "synopsis": "人死后，轮回之前，亡魂会来到一处奇异之地——“世外”。灵守日复一日引领亡魂去投胎，直至一天，灵守小鬼遇上了不愿转世的小妹，让不懂人类情感的小鬼看到了不再一样的“世外”。在带领小妹转世的路途上，小鬼揭示了她前世的遗憾，亦触发了难以逆转的诅咒——若小妹完全被忿恨支配，不论世外、人间，将与她一同灰飞烟灭⋯⋯为了小妹，小鬼得到天女的允许，与武功高强的黑天踏上横跨千年的征途，纵然在路上危机四伏，他仍不惜多次舍身相救，只为了小妹能忘记过去的伤痛，并原谅自己，一身轻盈，走上轮回转世之路⋯⋯",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-b2c0bf76.jpg"
+    },
+    {
+      "id": "movie-lib-1-2-d303d344",
+      "title": "人皮客栈1+2",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-1-2-d303d344",
-      "title": "人皮客栈1+2",
-      "synopsis": "人皮客栈1+2 Hostel Part I&II 2005-2007 肥猫推荐指数：3.7/5 推荐理由： 一个真真实实冲击到了斯洛伐克旅游业的电影系列（即使是在挪威拍的），还有昆汀背书，给电影做执行制片，很难想不到伊莱·罗斯拍的有多自由[doge] （而且这次在朋友的建议下改了个压制参数，解决了4K",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1-2-d303d344.jpg"
     },
     {
       "id": "movie-douban-36025281",
@@ -6837,22 +6897,24 @@
     {
       "id": "movie-lib-verity-3be0882e",
       "title": "不存在的罪人Verity",
-      "synopsis": "不存在的罪人Verity（2026） 4K杜比视界 中英字幕 主演：安妮·海瑟薇/达科塔·约翰逊 简介：影片改编自柯琳·胡佛的同名畅销小说。当红小说家维瑞蒂（安妮·海瑟薇 饰）因故无法写作，落魄作家洛温（达科塔·约翰逊 饰）接受了为她代笔的工作。然而在整理资料时，洛温发现了一份深藏秘密的",
+      "synopsis": "影片改编自柯琳·胡佛的同名畅销小说。当红小说家维瑞蒂（安妮·海瑟薇 饰）因故无法写作，落魄作家洛温（达科塔·约翰逊 饰）接受了为她代笔的工作。然而在整理资料时，洛温发现了一份深藏秘密的",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-verity-3be0882e.jpg"
     },
     {
       "id": "movie-lib-9f3fd95b",
       "title": "厄运拼图",
-      "synopsis": "《厄运拼图》汉化五周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-9f3fd95b.jpg"
     },
     {
       "id": "movie-douban-37293105",
@@ -6891,42 +6953,46 @@
     {
       "id": "movie-lib-5132a345",
       "title": "尸袋",
-      "synopsis": "尸袋 1993 蓝光原盘REMUX英语内封中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5132a345.jpg"
     },
     {
       "id": "movie-lib-2-6ef60e47",
       "title": "断魂小丑2",
-      "synopsis": "《断魂小丑2》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-6ef60e47.jpg"
     },
     {
       "id": "movie-lib-405ad912",
       "title": "我们的时光",
-      "synopsis": "「自译 」最新高口碑科幻动作惊悚剧情片【朱庇特万岁！ (Estela de sombra)】(2026) 丨JP-381，翻译&校对&后期&压制：華堅馮力士，《我们的时光》导演卡洛斯·雷加达斯自编自导，本片还入围 ，原创中字。 （因",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-405ad912.jpg"
     },
     {
       "id": "movie-lib-6f42c591",
       "title": "监护人",
-      "synopsis": "监护人 (1973) (南斯拉夫 焦尔杰·卡迪耶维奇) 这是牛仔提供的高清重压制版 感谢他的压制 🐮",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6f42c591.jpg"
     },
     {
       "id": "movie-douban-36892441",
@@ -6971,27 +7037,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-dd1a5068.jpg"
     },
     {
       "id": "movie-lib-46cc762c",
       "title": "狗侦探",
-      "synopsis": "狗侦探 1974 蓝光原盘REMUX英语内封中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-46cc762c.jpg"
     },
     {
       "id": "movie-lib-c8520a02",
       "title": "怪猫有马御殿",
-      "synopsis": "《怪猫有马御殿》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c8520a02.jpg"
     },
     {
       "id": "movie-douban-37090026",
@@ -7072,12 +7141,13 @@
     {
       "id": "movie-lib-87cf7fdf",
       "title": "红色手提箱",
-      "synopsis": "「自译 」2023年 金像奖最佳真人 提名影片【治疗 (El tratamiento)】(2019) 丨JP-370，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 米格尔被自己的脱发问题困扰很久，意外得知有家诊所承诺能百分之百治愈。听上",
+      "synopsis": "米格尔被自己的脱发问题困扰很久，意外得知有家诊所承诺能百分之百治愈。听上",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-87cf7fdf.jpg"
     },
     {
       "id": "movie-douban-37508847",
@@ -7122,7 +7192,7 @@
     {
       "id": "movie-douban-4907847",
       "title": "40个白日梦 格",
-      "synopsis": "2011 40个白日梦 （美国 艾莉森·巴格纳尔） 格蕾塔·葛韦格早期的一部文艺之作。发现丈夫出轨后，葛韦格饰演的一名情绪崩溃的女子来到特拉华州海滨小镇，遇见一位失恋的英国少年。两人结伴喝酒",
+      "synopsis": "格蕾塔·葛韦格早期的一部文艺之作。发现丈夫出轨后，葛韦格饰演的一名情绪崩溃的女子来到特拉华州海滨小镇，遇见一位失恋的英国少年。两人结伴喝酒",
       "directors": [
         "艾莉森·巴格纳尔"
       ],
@@ -7158,12 +7228,13 @@
     {
       "id": "movie-lib-a23639ed",
       "title": "枭雄敌手",
-      "synopsis": "【枭雄敌手 \\ The Don Is Dead】 【导言】 理查德·弗莱舍的《枭雄敌手》（The Don Is Dead，1973）当然是弗朗西斯·福特·科波拉《教父》（1972）大卖后掀起的黑手党电影热潮中的一部。正如好莱坞的黄金时期，弗莱舍是因为能顺利完成任何类型项目而被制片厂请来的导演",
+      "synopsis": "理查德·弗莱舍的《枭雄敌手》（The Don Is Dead，1973）当然是弗朗西斯·福特·科波拉《教父》（1972）大卖后掀起的黑手党电影热潮中的一部。正如好莱坞的黄金时期，弗莱舍是因为能顺利完成任何类型项目而被制片厂请来的导",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a23639ed.jpg"
     },
     {
       "id": "movie-lib-08ccbd4a",
@@ -7173,7 +7244,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-08ccbd4a.jpg"
     },
     {
       "id": "movie-douban-1294558",
@@ -7211,12 +7283,13 @@
     {
       "id": "movie-lib-af7e4766",
       "title": "家庭恶魔",
-      "synopsis": "《家庭恶魔》汉化五周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-af7e4766.jpg"
     },
     {
       "id": "movie-douban-36623663",
@@ -7262,32 +7335,35 @@
     {
       "id": "movie-lib-74a8daa5",
       "title": "逃出布迪秀",
-      "synopsis": "《逃出布迪秀 Buddy》（2026） 片名 逃出布迪秀 原名 Buddy 导演 加斯帕·凯利 编剧 加斯帕·凯利 / 杰米·金 主演 德莱尼·奎因 / 凯莱布·威廉姆斯 / 科甘-迈克尔·凯 / 克里斯汀·米利欧缇 / 托弗·格雷斯 / 特里斯坦·博德斯 / 麦迪逊·波兰 / 卢克·斯皮克曼 / 帕顿·奥斯瓦尔特 / 克林特·霍",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-74a8daa5.jpg"
     },
     {
       "id": "movie-lib-10-b1d07bf8",
       "title": "电锯惊魂10",
-      "synopsis": "《电锯惊魂10》汉化三周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-10-b1d07bf8.jpg"
     },
     {
       "id": "movie-lib-19c0e1b1",
       "title": "我的有罪之人",
-      "synopsis": "《我的有罪之人 나의 유죄인간》（2026） 自压中字，每周一周二更新🎬 片名 我的有罪之人 原名 나의 유죄인간 又名 为什么不知道我是女人? / 你怎么不知道我是女人？ / 为什么不知道是女人? / Why Don't You Know I'm a Woman? / 여자인 걸 왜 모르지? / Love in Disguise 导演 朴丹熙 编剧 文秀贞",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-19c0e1b1.jpg"
     },
     {
       "id": "movie-douban-36879624",
@@ -7317,17 +7393,18 @@
     {
       "id": "movie-lib-a0fe27e4",
       "title": "塑料杀手",
-      "synopsis": "「自译 」 提名 马拉加电影节展映西班牙惊悚悬疑 【塑料杀手 (Plastic Killer)】(2022) 丨JP-368，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 安帕罗住在一间老旧的房子里，跟她作伴的只有卡梅拉——一个塑料",
+      "synopsis": "安帕罗住在一间老旧的房子里，跟她作伴的只有卡梅拉——一个塑料",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a0fe27e4.jpg"
     },
     {
       "id": "movie-douban-4825833",
       "title": "波尔图画板",
-      "synopsis": "补发&新增《波尔图画板 Painéis do Porto》：",
+      "synopsis": "",
       "directors": [
         "安东尼奥·雷斯",
         "César Guerra Leal"
@@ -7348,7 +7425,7 @@
     {
       "id": "movie-douban-37368863",
       "title": "莉莎与风之电话亭",
-      "synopsis": "2025 莉莎与风之电话亭 （阿根廷 胡安·卡布拉尔） ★ 2025马德普拉塔国际电影节 阿根廷竞赛单元最佳长片 “为什么人都得死呢？ 因为人生这份合同 就是这么签的” 阿根廷火地岛，十岁女孩莉莎与母亲相依为命。暑假期间，她发现一座废弃电话亭竟能与亡者通话",
+      "synopsis": "“为什么人都得死呢？ 因为人生这份合同 就是这么签的” 阿根廷火地岛，十岁女孩莉莎与母亲相依为命。暑假期间，她发现一座废弃电话亭竟能与亡者通话",
       "directors": [
         "胡安·卡布拉尔"
       ],
@@ -7368,32 +7445,35 @@
     {
       "id": "movie-lib-a250986a",
       "title": "高分惊悚短片",
-      "synopsis": "「自译 」高分惊悚短片 【诱惑的罪 (Into Temptation)】(2021) 丨JP-364，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 童年的经历让少年的心理产生了重大创伤，而面对近在眼前的那个始作俑者，原本应该出现的复仇戏码却突然变",
+      "synopsis": "童年的经历让少年的心理产生了重大创伤，而面对近在眼前的那个始作俑者，原本应该出现的复仇戏码却突然变",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a250986a.jpg"
     },
     {
       "id": "movie-lib-61a32e74",
       "title": "地下丝绒",
-      "synopsis": "地下丝绒 2021 蓝光原盘REMUX英语内封简繁中字",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-6b63f1df",
-      "title": "男孩与鹈鹕",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-61a32e74.jpg"
+    },
+    {
+      "id": "movie-lib-6b63f1df",
+      "title": "男孩与鹈鹕",
+      "synopsis": "故事发生在风景美丽如画的希腊小岛上，亚尼斯是生活在那里的一名14岁的少年。母亲在很早之前就离开了亚尼斯，现在他和父亲戴蒙思内过着相依为命的日子。戴蒙思内是一个非常严肃和古板的男人，平日里不苟言笑，并且",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-6b63f1df.jpg"
     },
     {
       "id": "movie-douban-38591081",
@@ -7421,12 +7501,13 @@
     {
       "id": "movie-lib-ff04d05c",
       "title": "周末夜狂热",
-      "synopsis": "1994 特沃塔和我（法国 帕特里西亚·玛佐） 1970年代末，法国少女克里斯蒂娜迷恋《周末夜狂热》中的约翰·特拉沃尔塔。一次公交车上的偶遇，让她爱上了热衷尼采和兰波的少年尼古拉。两人相约在滑冰场见面，但克里斯蒂娜必须照看家里的面包店，初恋的热情与现实的束缚开始发生冲突。 源",
+      "synopsis": "1970年代末，法国少女克里斯蒂娜迷恋《周末夜狂热》中的约翰·特拉沃尔塔。一次公交车上的偶遇，让她爱上了热衷尼采和兰波的少年尼古拉。两人相约在滑冰场见面，但克里斯蒂娜必须照看家里的面包店，初恋的热情与现实的束缚开始发生冲突",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ff04d05c.jpg"
     },
     {
       "id": "movie-lib-1ca3d146",
@@ -7436,7 +7517,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1ca3d146.jpg"
     },
     {
       "id": "movie-douban-36473007",
@@ -7523,32 +7605,35 @@
     {
       "id": "movie-lib-9b58c1b0",
       "title": "登峰传奇：丹增诺盖",
-      "synopsis": "《登峰传奇：丹增诺盖 Tenzing》（2026） 外挂中字，抖森最新力作🎬 片名 登峰传奇：丹增诺盖 原名 Tenzing 又名 登峰传奇：丹增·诺尔盖 / 丹增 导演 詹妮弗·皮多姆 编剧 詹妮弗·皮多姆 / 卢克·戴维斯 主演 更登彭措 / 汤姆·希德勒斯顿 / 威廉·达福 / 凯特芮娜·巴尔夫 / Tenzin Jigmey / Umesh Tama",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-9b58c1b0.jpg"
     },
     {
       "id": "movie-lib-50d17c3d",
       "title": "胖妞",
-      "synopsis": "《胖妞》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-50d17c3d.jpg"
     },
     {
       "id": "movie-lib-361fdff9",
       "title": "眩晕",
-      "synopsis": "2026 眩晕（法国 昆汀·杜皮约） ★ 第79届戛纳电影节 导演双周单元提名 《眩晕》是杜皮约首次执导动画长片，这位法国鬼才导演这次故意采用接近早期3D电游的粗糙画面，其中的人物动作僵硬、物体偶尔还会出现穿模",
+      "synopsis": "《眩晕》是杜皮约首次执导动画长片，这位法国鬼才导演这次故意采用接近早期3D电游的粗糙画面，其中的人物动作僵硬、物体偶尔还会出现穿模",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-361fdff9.jpg"
     },
     {
       "id": "movie-lib-dcba0b92",
@@ -7564,7 +7649,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-dcba0b92.jpg"
     },
     {
       "id": "movie-douban-35745636",
@@ -7608,12 +7694,13 @@
     {
       "id": "movie-lib-fad168db",
       "title": "黑车玄疑",
-      "synopsis": "《黑车玄疑》汉化十周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fad168db.jpg"
     },
     {
       "id": "movie-lib-bee9bbd6",
@@ -7630,27 +7717,30 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2018
+      "year": 2018,
+      "poster": "/posters/movie-lib-bee9bbd6.jpg"
     },
     {
       "id": "movie-lib-081fbe04",
       "title": "疯狗 意大利语",
-      "synopsis": "疯狗 1974 蓝光原盘（原始版）REMUX意大利语内封中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-081fbe04.jpg"
     },
     {
       "id": "movie-lib-e895e44a",
       "title": "希望",
-      "synopsis": "《希望 HOPE》（2026） 该片入围第79届戛纳电影节主竞赛单元 片名 希望 原名 HOPE 又名 호프 / 希望：末日血战(台) / HOPE：逆袭希望港(港) / 湖浦港 导演 罗泓轸 编剧 罗泓轸 主演 黄政民 / 赵寅成 / 郑好娟 / 迈克尔·法斯宾德 / 艾丽西亚·维坎德 / 泰勒·拉塞尔 / 卡梅隆·布莱顿 /",
+      "synopsis": "罗泓轼执导。第79届戛纳电影节主竞赛入围。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e895e44a.jpg"
     },
     {
       "id": "movie-lib-7e448b0b",
@@ -7660,27 +7750,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7e448b0b.jpg"
     },
     {
       "id": "movie-lib-c78fe367",
       "title": "萨娜",
-      "synopsis": "2026 萨娜 （法国 莱拉·皮内尔） ★ 第79届戛纳电影节 导演双周单元 剧作家和作曲家协会奖 ★ 第79届戛纳电影节 导演双周单元提名 年轻女子萨娜生活在巴黎，靠打零工维持生计，与家人关系紧张，感情生活也充",
+      "synopsis": "年轻女子萨娜生活在巴黎，靠打零工维持生计，与家人关系紧张，感情生活也充",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c78fe367.jpg"
     },
     {
       "id": "movie-lib-bbd4f52c",
       "title": "魔法情缘",
-      "synopsis": "《魔法情缘 Practical Magic》（1999）（2026） *🔗第一部和第二部 内封官中 片名 魔法情缘 原名 Practical Magic 2 又名 巫法闯情关：魔女秘密(港) / 超异能快感：魔法之书(台) / 巫法闯情关2 / 超异能快感2 导演 苏珊娜·比尔 编剧 阿齐瓦·高斯曼 / 乔治娅·普里奇特 主演 桑德拉·布洛克 / 妮可·基",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-bbd4f52c.jpg"
     },
     {
       "id": "movie-douban-24741412",
@@ -7715,12 +7808,13 @@
     {
       "id": "movie-lib-4df9eeea",
       "title": "别为往事懊恼",
-      "synopsis": "别为往事懊恼 2026 4K内封中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4df9eeea.jpg"
     },
     {
       "id": "movie-douban-30319942",
@@ -7748,22 +7842,24 @@
     {
       "id": "movie-lib-88c24cb3",
       "title": "种马兄弟",
-      "synopsis": "《种马兄弟》汉化五周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-88c24cb3.jpg"
     },
     {
       "id": "movie-lib-99400bc0",
       "title": "餐馆 中文英文",
-      "synopsis": "本命年 1990 国版蓝光原盘REMUX，普通话、导演谢飞 论音轨，内封中文英文",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-99400bc0.jpg"
     },
     {
       "id": "movie-douban-36025692",
@@ -7830,12 +7926,13 @@
     {
       "id": "movie-lib-cd9d2044",
       "title": "远云 林业厅职员石津圭三",
-      "synopsis": "1955 远云 （日本 木下惠介） 林业厅职员石津圭三因工作调动返回故乡飞驒高山，与曾经的恋人寺田冬子重逢。冬子早已嫁入富裕人家，如今丧夫独自抚养女儿。旧情重新萌发，但冬子的小叔子也爱慕着她。面对家族责",
+      "synopsis": "林业厅职员石津圭三因工作调动返回故乡飞驒高山，与曾经的恋人寺田冬子重逢。冬子早已嫁入富裕人家，如今丧夫独自抚养女儿。旧情重新萌发，但冬子的小叔子也爱慕着她。面对家族责",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cd9d2044.jpg"
     },
     {
       "id": "movie-douban-36885557",
@@ -7881,12 +7978,13 @@
     {
       "id": "movie-lib-acb23f61",
       "title": "纸飞机",
-      "synopsis": "2026 纸飞机（爱尔兰 西尔莎·罗南） 西尔莎·罗南的导演首作，入选了威尼斯电影节地平线单元国际短片竞赛，参与角逐最佳短片奖。罗南过去曾主演多部少女青春期成长的电影，而这部《纸飞机》就很贴近她",
+      "synopsis": "西尔莎·罗南的导演首作，入选了威尼斯电影节地平线单元国际短片竞赛，参与角逐最佳短片奖。罗南过去曾主演多部少女青春期成长的电影，而这部《纸飞机》就很贴近她",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-acb23f61.jpg"
     },
     {
       "id": "movie-douban-1421938",
@@ -7991,32 +8089,35 @@
     {
       "id": "movie-lib-67ed6a16",
       "title": "田园诗",
-      "synopsis": "2025 田园诗 中英双字（荷兰 埃仁·如可斯） ★ 第54届鹿特丹国际电影节 大银幕奖 最佳影片提名 一个家庭的四代人各自面对人生困局，以不同方式追寻所谓的完美人生，却不断撞上现实。《田园诗》",
+      "synopsis": "一个家庭的四代人各自面对人生困局，以不同方式追寻所谓的完美人生，却不断撞上现实。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-67ed6a16.jpg"
     },
     {
       "id": "movie-lib-834c6f98",
       "title": "打击惊魂",
-      "synopsis": "打击惊魂 1984 蓝光原盘REMUX英语内封简繁中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-834c6f98.jpg"
     },
     {
       "id": "movie-lib-6-489a08e1",
       "title": "潜伏6",
-      "synopsis": "🔥惊悚恐怖片《潜伏6》 流媒体正式版 4K杜比视界 内嵌中字",
+      "synopsis": "Insidious: Out of the Further。流媒体定档来自 When To Stream（美国区）。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6-489a08e1.jpg"
     },
     {
       "id": "movie-douban-35700395",
@@ -8078,7 +8179,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-db32d356.jpg"
     },
     {
       "id": "movie-lib-b5bf041b",
@@ -8088,7 +8190,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b5bf041b.jpg"
     },
     {
       "id": "movie-lib-81903bb1",
@@ -8150,27 +8253,30 @@
         "中国香港"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-81903bb1.jpg"
     },
     {
       "id": "movie-lib-66c695ba",
       "title": "三个男人一只脚",
-      "synopsis": "1998 三个男人一只脚（意大利公路喜剧） “一部笑着笑着就开始琢磨人生的公路喜剧” 三个在同一家五金店工作的朋友，从米兰南下参加其中一人的婚礼，同时替老板运送爱犬和一件昂贵的木腿雕塑。途中意外不断，一位女旅客的加入，也让他们重新审视各自的生活",
+      "synopsis": "“一部笑着笑着就开始琢磨人生的公路喜剧” 三个在同一家五金店工作的朋友，从米兰南下参加其中一人的婚礼，同时替老板运送爱犬和一件昂贵的木腿雕塑。途中意外不断，一位女旅客的加入，也让他们重新审视各自的生活",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-66c695ba.jpg"
     },
     {
       "id": "movie-lib-e6c4938f",
       "title": "邮票与舒芙蕾 陈意涵、张孝全主演台剧",
-      "synopsis": "邮票与舒芙蕾 陈意涵、张孝全主演台剧",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e6c4938f.jpg"
     },
     {
       "id": "movie-douban-3230569",
@@ -8202,12 +8308,13 @@
     {
       "id": "movie-lib-0a089f7d",
       "title": "新源氏物语",
-      "synopsis": "《新源氏物语》汉化六周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0a089f7d.jpg"
     },
     {
       "id": "movie-lib-83-saint-cyr-69188537",
@@ -8217,47 +8324,52 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-83-saint-cyr-69188537.jpg"
     },
     {
       "id": "movie-lib-077a7670",
       "title": "剧场版怪化猫：蛇神",
+      "synopsis": "手持退魔之剑的卖药郎与唐伞展开激战，随后又发生了因物怪而起的火鼠之乱，两场重大事件过后，大奥终于恢复了表面的平静。然而，卖药郎隐约察觉到， 似乎还有什么事情没有真正了结，因此始终保持警惕。 就在这股令人不安的平静之中，天皇的正室幸子终于怀上了盼望已久的男嗣。然而，这份喜悦转瞬即逝 — 尽管众人虔诚祈祷，孩子最终还是没能保住。 原本希望借由诞下继承人改变空洞婚姻的幸子陷入绝望，并被卷入一场足以动摇大奥根基的阴谋之中。 无法得到救赎的悲伤，无处宣泄的愤怒，这些情绪开始显现出形体。大奥信仰“御水大人”的祭司沟吕木北斗始终沉默地注视着一切。与此同时，大奥开始出现诡异的震动，仿佛有什么庞然大物正在地底蠕动。三角形的鳞片不知从何处飘落，紧接着，一连串骇人的死亡事件接踵而至。死者的尸体或扭曲变形，或遭到挤压，或被勒死。 出现在卖药郎面前的是化作巨蛇的物怪 — 蛇神。卖药郎暂时用符咒将其逼退，却依然无法拔出退魔之剑。要想拔剑，他必须找出物怪的“形”、“真”和“理”。只有如此，才能拔出退魔之剑，将物怪斩杀。 蛇神究竟诞生于何处？它为何怀有如此强烈的怨恨？又为何偏偏在此时现身？ 答案要追溯到 150 年前，藏在大奥建立背后的隐秘真相之中。很久以前，大奥由第三代天皇的乳母天局建立。 这",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-077a7670.jpg"
+    },
+    {
+      "id": "movie-lib-f6c2706e",
+      "title": "鬼打墙",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-f6c2706e",
-      "title": "鬼打墙",
-      "synopsis": "鬼打墙 2011 蓝光原盘REMUX英语内封简繁中字",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f6c2706e.jpg"
     },
     {
       "id": "movie-lib-fbf9dfee",
       "title": "地狱猫",
-      "synopsis": "《地狱猫》汉化五周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fbf9dfee.jpg"
     },
     {
       "id": "movie-lib-21fbd278",
       "title": "加菲猫进城",
-      "synopsis": "《加菲猫进城》汉化三周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-21fbd278.jpg"
     },
     {
       "id": "movie-douban-35639785",
@@ -8350,12 +8462,13 @@
     {
       "id": "movie-lib-c7d8dc76",
       "title": "太白山脉",
-      "synopsis": "太白山脉 1994 蓝光原盘REMUX韩语内封简繁中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c7d8dc76.jpg"
     },
     {
       "id": "movie-lib-m-6fa82108",
@@ -8372,47 +8485,52 @@
         "Germany"
       ],
       "streaming": [],
-      "year": 1931
+      "year": 1931,
+      "poster": "/posters/movie-lib-m-6fa82108.jpg"
     },
     {
       "id": "movie-lib-1e222cf1",
       "title": "书写人生：高中生眼中的埃尔诺",
-      "synopsis": "2025 书写人生：高中生眼中的埃尔诺 （法国 克莱尔·西蒙） 玫瑰花蕾影业原本邀请克莱尔·西蒙拍摄一部有关安妮·埃尔诺的肖像纪录片，但最终她没有选择传统的传记片路线，而是决定通过学生如何阅读埃",
+      "synopsis": "玫瑰花蕾影业原本邀请克莱尔·西蒙拍摄一部有关安妮·埃尔诺的肖像纪录片，但最终她没有选择传统的传记片路线，而是决定通过学生如何阅读埃",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1e222cf1.jpg"
     },
     {
       "id": "movie-lib-181401a5",
       "title": "恶魔娃娃",
-      "synopsis": "恶魔娃娃 1987 蓝光原盘REMUX英语内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-181401a5.jpg"
     },
     {
       "id": "movie-lib-fb347699",
       "title": "后室",
-      "synopsis": "后室 2026 加长版4K内封中英字幕，加长片段在片头的版本",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fb347699.jpg"
     },
     {
       "id": "movie-lib-24e55c87",
       "title": "我记得",
-      "synopsis": "我记得 2022 蓝光原盘REMUX韩语台配国语内封简繁中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-24e55c87.jpg"
     },
     {
       "id": "movie-douban-36530188",
@@ -8440,22 +8558,24 @@
     {
       "id": "movie-lib-d3bd1539",
       "title": "电影旬报",
-      "synopsis": "1955 这里有泉水（日本 今井正） 《电影旬报》历年十佳作品，也是1956年中国“日本电影周”展映的五部影片之一，与《二十四只眼睛》等片一同在中国上映。由高崎出身的制片人市川喜一根据群马交响",
+      "synopsis": "《电影旬报》历年十佳作品，也是1956年中国“日本电影周”展映的五部影片之一，与《二十四只眼睛》等片一同在中国上映。由高崎出身的制片人市川喜一根据群马交响",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d3bd1539.jpg"
     },
     {
       "id": "movie-lib-e2e4d083",
       "title": "金钱本色",
-      "synopsis": "金钱本色 1986 蓝光原盘REMUX内封简繁中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e2e4d083.jpg"
     },
     {
       "id": "movie-douban-1307363",
@@ -8497,42 +8617,46 @@
     {
       "id": "movie-lib-397058d2",
       "title": "加菲猫来了",
-      "synopsis": "《加菲猫来了》汉化三周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-397058d2.jpg"
     },
     {
       "id": "movie-lib-cecb94f9",
       "title": "我毕业了，但。。。",
-      "synopsis": "《我毕业了，但。。。》汉化2周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cecb94f9.jpg"
     },
     {
       "id": "movie-lib-f8539d59",
       "title": "影院时光",
-      "synopsis": "2025 影院时光（韩国 李宗弼 尹佳恩 张建宰） 《影院时光》由李宗弼、尹佳恩、张建宰三位导演共同执导，由《黑猩猩》、《自然一点》、《电影时光》三段构成，另有李宗弼拍摄的序幕和尾声，这部也是CineCube影",
+      "synopsis": "《影院时光》由李宗弼、尹佳恩、张建宰三位导演共同执导，由《黑猩猩》、《自然一点》、《电影时光》三段构成，另有李宗弼拍摄的序幕和尾声，这部也是CineCube影",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f8539d59.jpg"
     },
     {
       "id": "movie-lib-2c0a1c10",
       "title": "电话亭",
-      "synopsis": "电话亭 1972 蓝光原盘REMUX西班牙语内封中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2c0a1c10.jpg"
     },
     {
       "id": "movie-douban-36219463",
@@ -8572,7 +8696,7 @@
     {
       "id": "movie-douban-4004744",
       "title": "暗夜呢喃",
-      "synopsis": "《暗夜呢喃》汉化11周年纪念日",
+      "synopsis": "",
       "directors": [
         "Sean Branney"
       ],
@@ -8680,22 +8804,24 @@
     {
       "id": "movie-lib-2335555a",
       "title": "浅坟",
-      "synopsis": "浅坟 1994 蓝光原盘REMUX内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2335555a.jpg"
     },
     {
       "id": "movie-lib-24e42d0b",
       "title": "深夜调频",
-      "synopsis": "深夜调频 2010 蓝光原盘REMUX韩语内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-24e42d0b.jpg"
     },
     {
       "id": "movie-douban-1304869",
@@ -8881,12 +9007,13 @@
     {
       "id": "movie-lib-82615090",
       "title": "求救信号",
-      "synopsis": "✈️【2026第037部】本微博不发布任何电影资源 🔥《求救信号》冷战动作喜剧巨制来袭！ 📡冰原绝境敌我结伴逃亡 谍战冒险笑点与惊险双向拉满❄️ 🎬 片名： （Mayday） 冷战背景动作冒险力作，《龙与地下城：侠盗荣耀》导演搭档全新作品，110 分钟硬核谍战爽片，紧张追逐搭配黑色幽默，",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-82615090.jpg"
     },
     {
       "id": "movie-douban-36318703",
@@ -9191,42 +9318,46 @@
     {
       "id": "movie-lib-744da384",
       "title": "启航",
-      "synopsis": "🌊【2026第036部】本微博不发布任何电影资源 🔥 《 ：启航》真人版史诗起航！ 🛶少女破浪踏上传奇远征，南太平洋神话全新绽放✨ 🎬 片名： （Moana） 迪士尼真人奇幻冒险巨制，经典动画银幕重生！116 分钟沉浸式海洋史诗，歌舞、神话、成长与视觉奇观双向拉满🌴🎞",
+      "synopsis": "莫阿娜（凯瑟琳·拉加艾亚 饰）受到大海的召唤，与传奇半神毛伊（道恩·强森 饰）一同启航，首次跨越莫图鲁尼岛的礁石，驶向远方未知的海域。为了恢复部落往日的繁荣，他们踏上了一场壮阔而难忘的征程。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-744da384.jpg"
     },
     {
       "id": "movie-lib-076e096e",
       "title": "英雄 新版德版",
-      "synopsis": "英雄 2002 新版德版蓝光 导演剪辑版 原盘REMUX普通话内封简繁中字，含 电影原声音乐专辑，夸+度",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-076e096e.jpg"
     },
     {
       "id": "movie-lib-d76ee3d4",
       "title": "说分手的人也会难过",
-      "synopsis": "客串 第三集 献唱单元OST《说分手的人也会难过》",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d76ee3d4.jpg"
     },
     {
       "id": "movie-lib-52624829",
       "title": "变奏曲",
-      "synopsis": "《变奏曲》汉化5周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-52624829.jpg"
     },
     {
       "id": "movie-douban-1308722",
@@ -9264,12 +9395,13 @@
     {
       "id": "movie-lib-6e6af4cf",
       "title": "强森毛伊",
-      "synopsis": "强森毛伊（2026） 自压官方中英双字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6e6af4cf.jpg"
     },
     {
       "id": "movie-douban-1422186",
@@ -9324,7 +9456,8 @@
       ],
       "streaming": [],
       "year": 2026,
-      "titleEn": "Reminders of Him"
+      "titleEn": "Reminders of Him",
+      "poster": "/posters/movie-lib-d4e98fcf.jpg"
     },
     {
       "id": "movie-douban-5098699",
@@ -9393,12 +9526,13 @@
     {
       "id": "movie-lib-07469ed3",
       "title": "冬歇",
-      "synopsis": "冬歇 Midwinter Break (2026) 莱丝利·曼维尔 塞伦·希德主演 英国最新剧情片 蓝光自压官方中英双字 退休夫妇斯特拉和格里选择在深冬时节飞往阿姆斯特丹短暂休憩，期待在冰雪交织的景致中唤醒感官，重新审视彼此的人生轨迹。然而，在霜覆的街道与冰封的运河之间，那些关于北爱尔兰",
+      "synopsis": "退休夫妇斯特拉和格里选择在深冬时节飞往阿姆斯特丹短暂休憩，期待在冰雪交织的景致中唤醒感官，重新审视彼此的人生轨迹。然而，在霜覆的街道与冰封的运河之间，那些关于北爱尔兰",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-07469ed3.jpg"
     },
     {
       "id": "movie-douban-37354866",
@@ -9437,12 +9571,13 @@
     {
       "id": "movie-lib-d750708b",
       "title": "国宝",
-      "synopsis": "国宝 (2025) 李相日执导 吉泽亮 横滨流星 高畑充希 森七菜主演 获得第49届日本电影学院奖最佳影片等十一项大奖 提名第78届戛纳电影节导演双周单元 蓝光自压官中 改编自吉田为了采访3年，穿着歌舞伎的黑衣进入后台的经验而写出的长篇小说，出生于任侠一门、投身于歌舞伎世界、将青",
+      "synopsis": "改编自吉田为了采访3年，穿着歌舞伎的黑衣进入后台的经验而写出的长篇小说，出生于任侠一门、投身于歌舞伎世界、将青",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d750708b.jpg"
     },
     {
       "id": "movie-lib-nervous-energy-db48e307",
@@ -9459,27 +9594,30 @@
       ],
       "streaming": [],
       "year": 2024,
-      "titleEn": "Undergrads"
+      "titleEn": "Undergrads",
+      "poster": "/posters/movie-lib-nervous-energy-db48e307.jpg"
     },
     {
       "id": "movie-lib-2-90ac65ce",
       "title": "神秘感染2",
-      "synopsis": "《神秘感染2》汉化11周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-90ac65ce.jpg"
     },
     {
       "id": "movie-lib-1dd803ed",
       "title": "午后枪声",
-      "synopsis": "【午间之酒 \\ Noon Wine】 【导言】 即便拍出了《午后枪声》(1962)这样的杰作，因《邓迪少校》(1965) 拍摄期间与制片人爆发严重冲突，以及《辛辛那提小子》开机仅四天即被解雇，萨姆·佩金帕在事业最初期就遭到了封杀。而时代终于赶上了佩金帕，制片人丹尼尔·梅尔尼克",
+      "synopsis": "即便拍出了《午后枪声》(1962)这样的杰作，因《邓迪少校》(1965) 拍摄期间与制片人爆发严重冲突，以及《辛辛那提小子》开机仅四天即被解雇，萨姆·佩金帕在事业最初期就遭到了封杀。而时代终于赶上了佩金帕，制片人丹尼尔·梅尔尼克",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1dd803ed.jpg"
     },
     {
       "id": "movie-douban-36122242",
@@ -9513,22 +9651,24 @@
     {
       "id": "movie-lib-751369d4",
       "title": "加菲猫的万圣节冒险",
-      "synopsis": "《加菲猫的万圣节冒险》汉化三周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-751369d4.jpg"
     },
     {
       "id": "movie-lib-768c7f21",
       "title": "日本鬼子",
-      "synopsis": "2001 日本鬼子 中字（日本 松井稔） ★ 2001年柏林国际电影节论坛单元 世界首映 ★ 2001年慕尼黑国际纪录片电影节特别奖 ★ 2001年特罗亚国际电影节银海豚奖 感谢微博网友@blackisle666 的投稿，带来他自译的这部《日本鬼子》。 导演松井稔此前拍过剧情片，也",
+      "synopsis": "导演松井稔此前拍过剧情片",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-768c7f21.jpg"
     },
     {
       "id": "movie-douban-4320621",
@@ -9558,22 +9698,24 @@
     {
       "id": "movie-lib-35c3a1f0",
       "title": "尘封的心",
-      "synopsis": "《尘封的心》汉化三周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-35c3a1f0.jpg"
     },
     {
       "id": "movie-lib-96031178",
       "title": "逃亡者",
-      "synopsis": "逃亡者 The Runner （2026） 4K杜比中字+4K中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-96031178.jpg"
     },
     {
       "id": "movie-lib-26af39d9",
@@ -9589,37 +9731,41 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 1979
+      "year": 1979,
+      "poster": "/posters/movie-lib-26af39d9.jpg"
     },
     {
       "id": "movie-lib-46151802",
       "title": "给仙女的毒药",
-      "synopsis": "1986 给仙女的毒药 中字 - 奇幻暗黑童影 墨西哥小女孩维罗妮卡沉迷于女巫传说，并坚信自己拥有魔法力量。她向同学弗拉维娅讲述关于女巫的故事，两人成为朋友后，维罗妮卡逐渐将这些幻想带入现实。一场原本属于孩子的想象游戏，开始变得越来越诡异。 源",
+      "synopsis": "墨西哥小女孩维罗妮卡沉迷于女巫传说，并坚信自己拥有魔法力量。她向同学弗拉维娅讲述关于女巫的故事，两人成为朋友后，维罗妮卡逐渐将这些幻想带入现实。一场原本属于孩子的想象游戏，开始变得越来越诡异",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-46151802.jpg"
     },
     {
       "id": "movie-lib-23c20e97",
       "title": "噬草者",
-      "synopsis": "《噬草者》，卡勒姆·德夫林的的首部长篇剧情电影，近年来新西兰独立恐怖喜剧传统中的一部特色小成本类型片，已出，内封英字，源",
+      "synopsis": "《噬草者》，卡勒姆·德夫林的的首部长篇剧情电影，近年来新西兰独立恐怖喜剧传统中的一部特色小成本类型片",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-23c20e97.jpg"
     },
     {
       "id": "movie-lib-030e47ec",
       "title": "绝命代理",
-      "synopsis": "《绝命代理》汉化12周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-030e47ec.jpg"
     },
     {
       "id": "movie-lib-9c01ad09",
@@ -9629,37 +9775,41 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-9c01ad09.jpg"
     },
     {
       "id": "movie-lib-cd2eefcd",
       "title": "明天我会醒来用茶水烫伤自己 捷克语",
-      "synopsis": "明天我会醒来用茶水烫伤自己 1977 蓝光原盘REMUX捷克语内封简繁中字，夸+度",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cd2eefcd.jpg"
     },
     {
       "id": "movie-lib-c41b77cb",
       "title": "云山雾罩",
-      "synopsis": "《云山雾罩》汉化四周年纪念日",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c41b77cb.jpg"
     },
     {
       "id": "movie-lib-fdb60733",
       "title": "惊蛰无声",
-      "synopsis": "惊蛰无声 2026 港版蓝光原盘REMUX普通话内封简繁中字，夸+度",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fdb60733.jpg"
     },
     {
       "id": "movie-lib-9525d7b4",
@@ -9689,37 +9839,41 @@
         "中国大陆"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-9525d7b4.jpg"
     },
     {
       "id": "movie-lib-e5f1b1ea",
       "title": "给阿嫲的情书",
+      "synopsis": "1080P正式版国语中字 只出了国语的，音轨默认国语，潮汕语没出，但封装了潮汕语tc的音轨",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-e5f1b1ea.jpg"
+    },
+    {
+      "id": "movie-lib-5ef36a82",
+      "title": "杀出香港 双版本",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-5ef36a82",
-      "title": "杀出香港 双版本",
-      "synopsis": "杀出香港 1988 美版蓝光原盘REMUX双版本 港版粤语内封简繁中字+台版国语内封英字 夸+度 导演 主演： 港版台版区别： 1、8分36秒， 港版柯俊雄进入双层巴士下层查看匪徒尸体，原始画质。台版无 2、14分钟左右，狄威回忆过往的内容，台版和港版不",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5ef36a82.jpg"
     },
     {
       "id": "movie-lib-b6f987ee",
       "title": "那时候那些人",
-      "synopsis": "那时候那些人 2005 蓝光原盘REMUX韩语内封中字，夸+度",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b6f987ee.jpg"
     },
     {
       "id": "movie-lib-b1685b4b",
@@ -9737,107 +9891,118 @@
       ],
       "streaming": [],
       "year": 1971,
-      "titleEn": "The Devils"
+      "titleEn": "The Devils",
+      "poster": "/posters/movie-lib-b1685b4b.jpg"
     },
     {
       "id": "movie-lib-e63f2dd2",
       "title": "女学生与流氓鬼",
-      "synopsis": "女学生与流氓鬼 1989 美版蓝光原盘REMUX国语内封简繁中字，花絮：林小楼访谈国语。夸+度 插曲",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e63f2dd2.jpg"
     },
     {
       "id": "movie-lib-94a9a327",
       "title": "心跳",
-      "synopsis": "心跳 1997 蓝光原盘REMUX韩语内封中字，夸+度",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-94a9a327.jpg"
     },
     {
       "id": "movie-lib-5a380a0a",
       "title": "特写",
-      "synopsis": "特写 1990 蓝光原盘REMUX内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5a380a0a.jpg"
     },
     {
       "id": "movie-lib-f0916aba",
       "title": "你不属于这里",
-      "synopsis": "《你不属于这里 You Don’t Belong Here 》（2026） 该片获得第79届洛迦诺电影节金豹奖🏆 片名 你不属于这里 原名 Nu e locul tau aici 又名 You Don’t Belong Here / No Place for You 导演 弗洛林·谢尔班 编剧 弗洛林·谢尔班 主演 艾德里安·凡希加 / Teodor Butănescu / Janir",
+      "synopsis": "弗洛林·塞尔班执导。第79届洛迦诺电影节金豹奖。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f0916aba.jpg"
     },
     {
       "id": "movie-lib-9c8c600c",
       "title": "非常杀手",
-      "synopsis": "非常杀手 2022 蓝光原盘REMUX韩语内封简繁中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-9c8c600c.jpg"
     },
     {
       "id": "movie-lib-c1c1cc70",
       "title": "医生故事",
-      "synopsis": "医生故事 1971 蓝光原盘REMUX英语内封中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c1c1cc70.jpg"
     },
     {
       "id": "movie-lib-f547f9a5",
       "title": "逃狱惊魂",
-      "synopsis": "逃狱惊魂 1958 蓝光原盘REMUX英语内封中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f547f9a5.jpg"
     },
     {
       "id": "movie-lib-2e5e2bac",
       "title": "孽扣",
-      "synopsis": "孽扣 1988 蓝光原盘REMUX英语内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2e5e2bac.jpg"
     },
     {
       "id": "movie-lib-a2fba0cf",
       "title": "救赎",
-      "synopsis": "《救赎 Kurtuluş》（2026） 该片获得第76届柏林电影节 审团大奖🏆 片名 救赎 原名 Kurtuluş 又名 假救赎之名(港) / 梦的力量(台) / 以救赎之名 / 拯救 / 解放 / Salvation 导演 埃敏·阿尔柏 编剧 埃敏·阿尔柏 主演 埃尔达尔·阿吉尔 / 穆罕默德·塞利姆·阿克居尔 / 伯尔卡依·阿特",
+      "synopsis": "埃明·阿尔佩尔执导。第76届柏林电影节评审团大奖。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a2fba0cf.jpg"
     },
     {
       "id": "movie-lib-dc8b5520",
       "title": "苏姆苏姆，星辰之夜",
-      "synopsis": "《苏姆苏姆，星辰之夜 Soumsoum, la nuit des astres》（2026） 该片入围第76届柏林电影节主竞赛单元 片名 苏姆苏姆，星辰之夜 原名 Soumsoum, la nuit des astres 又名 Soumsoum, The Night of the Stars 导演 穆罕默德·萨利赫·哈伦 编剧 穆罕默德·萨利赫·哈伦 / 艾瑞克·艾伯纳尼 /",
+      "synopsis": "《阿基米德王子历险记》改编于《一千零一夜》。作品记叙了这样一个故事：邪恶的巫师献给哈里发一匹魔法飞马，想以此换取和哈里发的女儿迪娜纱德的婚姻。阿基米德王子厌恶这笔交易，劝说父王拒绝了巫师。巫师为了报复王子，念咒语欺骗王子坐上飞马，飞马腾空飞去，开始了一段漫长的冒险之旅。旅途中，王子一路消灾解难，来到被施了魔法的瓦克瓦克岛，爱上了岛上的公主帕丽•巴奴，经过了一段曲折，王子终于赢得了公主的心，带着公主回到了父王的宫殿。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-dc8b5520.jpg"
     },
     {
       "id": "movie-lib-c28d53d7",
@@ -9855,27 +10020,30 @@
       ],
       "streaming": [],
       "year": 2025,
-      "titleEn": "The Ritual"
+      "titleEn": "The Ritual",
+      "poster": "/posters/movie-lib-c28d53d7.jpg"
     },
     {
       "id": "movie-lib-fb0941d3",
       "title": "寻人",
-      "synopsis": "寻人 1982 蓝光原盘REMUX英语内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fb0941d3.jpg"
     },
     {
       "id": "movie-lib-3f643adf",
       "title": "别回头",
-      "synopsis": "别回头 1967 蓝光原盘REMUX英语内封简繁中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3f643adf.jpg"
     },
     {
       "id": "movie-lib-f7898b82",
@@ -9885,17 +10053,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f7898b82.jpg"
     },
     {
       "id": "movie-lib-c8f674b2",
       "title": "牛来",
-      "synopsis": "牛来（2026） TC版 快来见识下反向爆火的电影到底有多粗制滥造[doge]",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c8f674b2.jpg"
     },
     {
       "id": "movie-lib-le-fabuleux-destin-d-am-lie-poul-c4a5577a",
@@ -9912,7 +10082,8 @@
         "Germany"
       ],
       "streaming": [],
-      "year": 2001
+      "year": 2001,
+      "poster": "/posters/movie-lib-le-fabuleux-destin-d-am-lie-poul-c4a5577a.jpg"
     },
     {
       "id": "movie-lib-d8e2eb4b",
@@ -9922,7 +10093,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d8e2eb4b.jpg"
     },
     {
       "id": "movie-lib-7a9003b8",
@@ -9932,7 +10104,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7a9003b8.jpg"
     },
     {
       "id": "movie-lib-c9d006e9",
@@ -9950,7 +10123,8 @@
       ],
       "streaming": [],
       "year": 2015,
-      "titleEn": "Eye in the Sky"
+      "titleEn": "Eye in the Sky",
+      "poster": "/posters/movie-lib-c9d006e9.jpg"
     },
     {
       "id": "movie-lib-0473ef0c",
@@ -9960,7 +10134,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0473ef0c.jpg"
     },
     {
       "id": "movie-lib-e31e367e",
@@ -9977,7 +10152,8 @@
       ],
       "streaming": [],
       "year": 1938,
-      "titleEn": "You Can't Take It with You"
+      "titleEn": "You Can't Take It with You",
+      "poster": "/posters/movie-lib-e31e367e.jpg"
     },
     {
       "id": "movie-lib-837e0558",
@@ -9994,7 +10170,8 @@
       ],
       "streaming": [],
       "year": 2016,
-      "titleEn": "Hidden Figures"
+      "titleEn": "Hidden Figures",
+      "poster": "/posters/movie-lib-837e0558.jpg"
     },
     {
       "id": "movie-douban-37096700",
@@ -10072,7 +10249,8 @@
         "美国"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-293cff29.jpg"
     },
     {
       "id": "movie-lib-5c4508e8",
@@ -10082,7 +10260,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5c4508e8.jpg"
     },
     {
       "id": "movie-douban-3258561",
@@ -10112,22 +10291,24 @@
     {
       "id": "movie-lib-396c524d",
       "title": "女仆日记",
-      "synopsis": "《女仆日记 The Diary of a Chambermaid》（2026） 该片入围第79届戛纳电影节导演双周单元 片名 女仆日记 原名 Journal d’une femme de chambre 又名 The Diary of a Chambermaid / Jurnalul unei cameriste / Journal d'une femme 导演 拉杜·裘德 编剧 拉杜·裘德 主演 安娜·杜米特",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-x-6a76ae50",
-      "title": "嫌疑人X的献身",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-396c524d.jpg"
+    },
+    {
+      "id": "movie-lib-x-6a76ae50",
+      "title": "嫌疑人X的献身",
+      "synopsis": "人死后，轮回之前，亡魂会来到一处奇异之地——“世外”。灵守日复一日引领亡魂去投胎，直至一天，灵守小鬼遇上了不愿转世的小妹，让不懂人类情感的小鬼看到了不再一样的“世外”。在带领小妹转世的路途上，小鬼揭示了她前世的遗憾，亦触发了难以逆转的诅咒——若小妹完全被忿恨支配，不论世外、人间，将与她一同灰飞烟灭⋯⋯为了小妹，小鬼得到天女的允许，与武功高强的黑天踏上横跨千年的征途，纵然在路上危机四伏，他仍不惜多次舍身相救，只为了小妹能忘记过去的伤痛，并原谅自己，一身轻盈，走上轮回转世之路⋯⋯",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-x-6a76ae50.jpg"
     },
     {
       "id": "movie-lib-c40605a6",
@@ -10137,17 +10318,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c40605a6.jpg"
     },
     {
       "id": "movie-lib-2d59dee4",
       "title": "青年华盛顿",
-      "synopsis": "",
+      "synopsis": "1080P中英字幕",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2d59dee4.jpg"
     },
     {
       "id": "movie-lib-da5cc748",
@@ -10157,7 +10340,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-da5cc748.jpg"
     },
     {
       "id": "movie-lib-e970a244",
@@ -10167,7 +10351,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e970a244.jpg"
     },
     {
       "id": "movie-lib-ccfcb5b2",
@@ -10184,7 +10369,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-ccfcb5b2.jpg"
     },
     {
       "id": "movie-lib-fba431ab",
@@ -10194,27 +10380,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fba431ab.jpg"
     },
     {
       "id": "movie-lib-f15b5348",
       "title": "欢迎回家，宝贝",
-      "synopsis": "「自译 」第75届 展映 奇幻电影节提名 【欢迎回家，宝贝 (Welcome Home Baby)】(2025) 丨JP-356，翻译&校对&后期&压制：華堅馮力士。 『从海底出击』奥地利导演安德烈亚斯·普罗查斯卡执导并参与编剧，第15届",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f15b5348.jpg"
     },
     {
       "id": "movie-lib-8c4ed85d",
       "title": "鬼低语",
-      "synopsis": "鬼低语 超清 自压中英字幕 乌拉圭 惊悚 恐怖 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8c4ed85d.jpg"
     },
     {
       "id": "movie-lib-9dafcc61",
@@ -10224,7 +10413,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-9dafcc61.jpg"
     },
     {
       "id": "movie-lib-a1d31054",
@@ -10246,7 +10436,8 @@
       ],
       "streaming": [],
       "year": 2015,
-      "titleEn": "Avril et le monde truqué"
+      "titleEn": "Avril et le monde truqué",
+      "poster": "/posters/movie-lib-a1d31054.jpg"
     },
     {
       "id": "movie-lib-ab3a001f",
@@ -10256,7 +10447,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ab3a001f.jpg"
     },
     {
       "id": "movie-lib-1fb24703",
@@ -10273,17 +10465,19 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-1fb24703.jpg"
     },
     {
       "id": "movie-lib-0be50b60",
       "title": "燃比娃",
-      "synopsis": "燃比娃（2025） 4K国语中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0be50b60.jpg"
     },
     {
       "id": "movie-lib-fcb00adb",
@@ -10305,7 +10499,8 @@
         "Philippines"
       ],
       "streaming": [],
-      "year": 2025
+      "year": 2025,
+      "poster": "/posters/movie-lib-fcb00adb.jpg"
     },
     {
       "id": "movie-lib-7727ae22",
@@ -10324,7 +10519,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 1984
+      "year": 1984,
+      "poster": "/posters/movie-lib-7727ae22.jpg"
     },
     {
       "id": "movie-lib-5e618be0",
@@ -10334,7 +10530,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5e618be0.jpg"
     },
     {
       "id": "movie-douban-1468547",
@@ -10373,7 +10570,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-123f538d.jpg"
     },
     {
       "id": "movie-lib-2-84b11fed",
@@ -10383,7 +10581,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-84b11fed.jpg"
     },
     {
       "id": "movie-douban-30482958",
@@ -10431,17 +10630,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5d8b96ce.jpg"
     },
     {
       "id": "movie-lib-01-02-01e9fae6",
       "title": "死神 千年血战篇 -祸进谭- 01-02",
-      "synopsis": "死神 千年血战篇 -祸进谭- 01-02日语中字 内含全系列+漫画",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-01-02-01e9fae6.jpg"
     },
     {
       "id": "movie-lib-6-a7499c11",
@@ -10472,7 +10673,8 @@
         "美国"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-6-a7499c11.jpg"
     },
     {
       "id": "movie-lib-e9f8552d",
@@ -10482,7 +10684,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e9f8552d.jpg"
     },
     {
       "id": "movie-lib-92704d62",
@@ -10500,7 +10703,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 1991
+      "year": 1991,
+      "poster": "/posters/movie-lib-92704d62.jpg"
     },
     {
       "id": "movie-douban-24857986",
@@ -10547,7 +10751,8 @@
       ],
       "streaming": [],
       "year": 2017,
-      "titleEn": "花に嵐"
+      "titleEn": "花に嵐",
+      "poster": "/posters/movie-lib-re-02-cc05dc47.jpg"
     },
     {
       "id": "movie-lib-70dbca93",
@@ -10557,7 +10762,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-70dbca93.jpg"
     },
     {
       "id": "movie-douban-36497704",
@@ -10584,12 +10790,13 @@
     {
       "id": "movie-lib-649097c9",
       "title": "孵化",
-      "synopsis": "「自译 」第76届 主竞赛单元金熊奖提名 【疑婴夜生 (Yön lapsi)】(2026) 丨JP-355，翻译&校对&后期&压制：華堅馮力士。个人自译过的《孵化》 的芬兰女导演汉娜·伯格霍尔姆自编自导，塞迪·哈拉、“罗恩”鲁伯特·格林特主演",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-649097c9.jpg"
     },
     {
       "id": "movie-douban-2981447",
@@ -10639,7 +10846,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 1971
+      "year": 1971,
+      "poster": "/posters/movie-lib-d01ff776.jpg"
     },
     {
       "id": "movie-douban-3191686",
@@ -10743,7 +10951,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b798d7ab.jpg"
     },
     {
       "id": "movie-lib-1d434690",
@@ -10762,7 +10971,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 1990
+      "year": 1990,
+      "poster": "/posters/movie-lib-1d434690.jpg"
     },
     {
       "id": "movie-lib-d75fecc8",
@@ -10772,7 +10982,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d75fecc8.jpg"
     },
     {
       "id": "movie-lib-600d67fe",
@@ -10790,7 +11001,8 @@
         "Greece"
       ],
       "streaming": [],
-      "year": 2024
+      "year": 2024,
+      "poster": "/posters/movie-lib-600d67fe.jpg"
     },
     {
       "id": "movie-lib-db149e1c",
@@ -10808,7 +11020,8 @@
       ],
       "streaming": [],
       "year": 2002,
-      "titleEn": "Ghost Ship"
+      "titleEn": "Ghost Ship",
+      "poster": "/posters/movie-lib-db149e1c.jpg"
     },
     {
       "id": "movie-lib-c0be23d8",
@@ -10818,7 +11031,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c0be23d8.jpg"
     },
     {
       "id": "movie-lib-cf195799",
@@ -10828,7 +11042,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cf195799.jpg"
     },
     {
       "id": "movie-lib-859b23ce",
@@ -10845,7 +11060,8 @@
       ],
       "streaming": [],
       "year": 2009,
-      "titleEn": "The Road"
+      "titleEn": "The Road",
+      "poster": "/posters/movie-lib-859b23ce.jpg"
     },
     {
       "id": "movie-lib-43515f7a",
@@ -10855,7 +11071,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-43515f7a.jpg"
     },
     {
       "id": "movie-lib-adc32fd5",
@@ -10872,7 +11089,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-adc32fd5.jpg"
     },
     {
       "id": "movie-douban-1308912",
@@ -10919,7 +11137,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e49349f4.jpg"
     },
     {
       "id": "movie-lib-2cfc9c08",
@@ -10936,7 +11155,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-2cfc9c08.jpg"
     },
     {
       "id": "movie-douban-1299103",
@@ -10975,27 +11195,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5c3640bc.jpg"
     },
     {
       "id": "movie-lib-529e4201",
       "title": "向流星许愿的我们 向流星許願的我們",
-      "synopsis": "片名 向流星许愿的我们 原名 向流星許願的我們 又名 Wishing Upon The Shooting Star 导演 姜瑞智 编剧 郑涵文 / 黃詩婷 / 王慈華 / 陳昱昊 主演 初孟轩 / 钟岳轩 / 余杰恩 / 各务孝太 / 李李仁 / 邱凯伟 / 曹兰 / 陳彥旭 / 郭大睿 / 方语昕 / 吴岳擎 / 连晨翔 / 余晋 / 林子闳 播出 LINE",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-529e4201.jpg"
     },
     {
       "id": "movie-lib-305d8653",
       "title": "大濛",
-      "synopsis": "片名 大濛 又名 A Foggy Tale 导演 陈玉勋 编剧 陈玉勋 主演 方郁婷 / 柯炜林 / 汤毓绮 / 曾敬骅 / 陈以文 / 蔡昌宪 / 陈竹升 / 詹馥瑄 / 胡智强 / 陈俊成 / 刘冠廷 / 林美秀 / 谢章颖 / 林志儒 / 陈季霞 / 王传一 / 林雨宣 / 朱德刚 / 黄丞邦 / 廖邱堃 / 百白 / 许莉廷 / 江澄瑄 / 姜予",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-305d8653.jpg"
     },
     {
       "id": "movie-lib-cd515a01",
@@ -11005,7 +11228,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cd515a01.jpg"
     },
     {
       "id": "movie-lib-72811e54",
@@ -11015,7 +11239,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-72811e54.jpg"
     },
     {
       "id": "movie-lib-6c822ae1",
@@ -11025,7 +11250,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6c822ae1.jpg"
     },
     {
       "id": "movie-douban-26588314",
@@ -11074,12 +11300,13 @@
     {
       "id": "movie-lib-1fd6f99e",
       "title": "惨绿少年 战",
-      "synopsis": "惨绿少年 (1948) (美国 约瑟夫·罗西) 战争孤儿彼得，经过小镇上警察的帮助和一个退休的演员住在一起。 有天，他看到了战争海报上的孤儿照片，让他感到深切的触动，认为自己也可能是这些战争孤儿中的一员。被这种念头折磨着，他的头发一夜之间变成了",
+      "synopsis": "战争孤儿彼得，经过小镇上警察的帮助和一个退休的演员住在一起。 有天，他看到了战争海报上的孤儿照片，让他感到深切的触动，认为自己也可能是这些战争孤儿中的一员。被这种念头折磨着，他的头发一夜之间变成了",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1fd6f99e.jpg"
     },
     {
       "id": "movie-lib-2a431d5c",
@@ -11089,7 +11316,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2a431d5c.jpg"
     },
     {
       "id": "movie-lib-2b9b3bc4",
@@ -11099,7 +11327,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2b9b3bc4.jpg"
     },
     {
       "id": "movie-lib-c5bcb704",
@@ -11109,7 +11338,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c5bcb704.jpg"
     },
     {
       "id": "movie-lib-c4689319",
@@ -11128,7 +11358,8 @@
       ],
       "streaming": [],
       "year": 2011,
-      "titleEn": "Paul"
+      "titleEn": "Paul",
+      "poster": "/posters/movie-lib-c4689319.jpg"
     },
     {
       "id": "movie-lib-6a82ba76",
@@ -11143,7 +11374,8 @@
         "Germany"
       ],
       "streaming": [],
-      "year": 2025
+      "year": 2025,
+      "poster": "/posters/movie-lib-6a82ba76.jpg"
     },
     {
       "id": "movie-lib-e3d5ec08",
@@ -11162,7 +11394,8 @@
         "United Kingdom"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-e3d5ec08.jpg"
     },
     {
       "id": "movie-lib-0f213c5c",
@@ -11172,17 +11405,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0f213c5c.jpg"
     },
     {
       "id": "movie-lib-4f1bd930",
       "title": "美丽山谷的故事",
-      "synopsis": "《美丽山谷的故事 Historias del buen valle》（2025) 该片入围第73届圣塞巴斯蒂安国际电影节主竞赛单元 片名 美丽山谷的故事 原名 Historias del buen valle 又名 Good Valley Stories / En marge / 从前有个快活谷(港) 导演 何塞·路易斯·格林 编剧 何塞·路易斯·格林 上映 2025-09-2",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4f1bd930.jpg"
     },
     {
       "id": "movie-lib-louise-nicolas-keitel-1308e3b5",
@@ -11192,7 +11427,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-louise-nicolas-keitel-1308e3b5.jpg"
     },
     {
       "id": "movie-lib-90817cbe",
@@ -11212,7 +11448,8 @@
         "France"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-90817cbe.jpg"
     },
     {
       "id": "movie-lib-cb0ad19c",
@@ -11230,7 +11467,8 @@
         "United Kingdom"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-cb0ad19c.jpg"
     },
     {
       "id": "movie-lib-3b01f410",
@@ -11249,7 +11487,8 @@
         "United Kingdom"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-3b01f410.jpg"
     },
     {
       "id": "movie-lib-afff1bd7",
@@ -11268,7 +11507,8 @@
         "Finland"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-afff1bd7.jpg"
     },
     {
       "id": "movie-lib-563cb5f8",
@@ -11285,17 +11525,19 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-563cb5f8.jpg"
     },
     {
       "id": "movie-lib-d0d9d499",
       "title": "小迷兔",
-      "synopsis": "小迷兔 超清 自压中英字幕 美国 剧情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d0d9d499.jpg"
     },
     {
       "id": "movie-lib-a2dc9bdb",
@@ -11312,7 +11554,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-a2dc9bdb.jpg"
     },
     {
       "id": "movie-lib-b5ce6743",
@@ -11322,17 +11565,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b5ce6743.jpg"
     },
     {
       "id": "movie-lib-e26d0919",
       "title": "努力克服自卑的我们",
-      "synopsis": "片名 努力克服自卑的我们 原名 모두가 자신의 무가치함과 싸우고 있다 又名 所有人都在与自己的无价值对抗 / 每个人都在与自己的无价值作斗争 / 所有人都在与自身的无价值斗争 / 人人都在与自己的无价值感作斗争 / Everyone is Fighting Their Own Worthlessness 导演 车荣勋 编剧 朴惠英 主",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e26d0919.jpg"
     },
     {
       "id": "movie-lib-1f089f9d",
@@ -11347,7 +11592,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 1979
+      "year": 1979,
+      "poster": "/posters/movie-lib-1f089f9d.jpg"
     },
     {
       "id": "movie-lib-c4766f5e",
@@ -11365,7 +11611,8 @@
         "France"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-c4766f5e.jpg"
     },
     {
       "id": "movie-lib-cdc33745",
@@ -11375,7 +11622,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cdc33745.jpg"
     },
     {
       "id": "movie-douban-4219788",
@@ -11405,12 +11653,13 @@
     {
       "id": "movie-lib-51320bd6",
       "title": "棉花糖泡泡糖",
-      "synopsis": "棉花糖泡泡糖 超清 自压中英字幕 美国 喜剧 剧情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-51320bd6.jpg"
     },
     {
       "id": "movie-lib-35f4115d",
@@ -11427,37 +11676,41 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2016
+      "year": 2016,
+      "poster": "/posters/movie-lib-35f4115d.jpg"
     },
     {
       "id": "movie-lib-7e8aefcd",
       "title": "生病的小狗",
-      "synopsis": "生病的小狗 超清 自压中英字幕 加拿大 恐怖 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7e8aefcd.jpg"
     },
     {
       "id": "movie-lib-27261fde",
       "title": "长着我面容的女人",
-      "synopsis": "长着我面容的女人 超清 自压中英字幕 美国 惊悚 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-27261fde.jpg"
     },
     {
       "id": "movie-lib-6dce69ab",
       "title": "撒旦：黑暗",
-      "synopsis": "撒旦：黑暗 超清 自压中英字幕 印度 恐怖 惊悚 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6dce69ab.jpg"
     },
     {
       "id": "movie-lib-6ad0f611",
@@ -11472,7 +11725,8 @@
         "Japan"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-6ad0f611.jpg"
     },
     {
       "id": "movie-lib-573653b3",
@@ -11490,7 +11744,8 @@
         "United Arab Emirates"
       ],
       "streaming": [],
-      "year": 2025
+      "year": 2025,
+      "poster": "/posters/movie-lib-573653b3.jpg"
     },
     {
       "id": "movie-lib-9fb923ce",
@@ -11506,7 +11761,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-9fb923ce.jpg"
     },
     {
       "id": "movie-lib-cebd6be9",
@@ -11516,7 +11772,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cebd6be9.jpg"
     },
     {
       "id": "movie-lib-b58c600a",
@@ -11526,47 +11783,52 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b58c600a.jpg"
     },
     {
       "id": "movie-lib-53fe43b0",
       "title": "女士优先",
-      "synopsis": "女士优先 超清 自压官方中字 美国 喜剧 爱情 2026 超清流媒体上线 主演新片",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-53fe43b0.jpg"
     },
     {
       "id": "movie-lib-245a88fd",
       "title": "海军陆战队员尤金",
-      "synopsis": "海军陆战队员尤金 超清 自压中英字幕 美国 惊悚 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-245a88fd.jpg"
     },
     {
       "id": "movie-lib-6849a0b7",
       "title": "真实之物",
-      "synopsis": "真实之物 超清 自压中英字幕 爱沙尼亚 惊悚 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6849a0b7.jpg"
     },
     {
       "id": "movie-lib-8a68764e",
       "title": "大百足",
-      "synopsis": "大百足 超清 自压中英字幕 泰国 战争 恐怖 惊悚 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8a68764e.jpg"
     },
     {
       "id": "movie-lib-364b3893",
@@ -11583,17 +11845,19 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2022
+      "year": 2022,
+      "poster": "/posters/movie-lib-364b3893.jpg"
     },
     {
       "id": "movie-lib-cf56fe80",
       "title": "战骸模因",
-      "synopsis": "战骸模因 超清 自压中英字幕 美国 战争 恐怖 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-cf56fe80.jpg"
     },
     {
       "id": "movie-lib-936f6799",
@@ -11609,37 +11873,41 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-936f6799.jpg"
     },
     {
       "id": "movie-lib-3a289555",
       "title": "老师的宠物",
-      "synopsis": "老师的宠物 超清 自压中英字幕 美国 惊悚 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3a289555.jpg"
     },
     {
       "id": "movie-lib-c478941d",
       "title": "迈尔安德快感",
-      "synopsis": "迈尔安德快感 超清 自压中英字幕 加拿大 喜剧 爱情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c478941d.jpg"
     },
     {
       "id": "movie-lib-42773fb3",
       "title": "体坛秘史：英国篇：利物浦的伊斯坦布尔奇迹",
-      "synopsis": "体坛秘史：英国篇：利物浦的伊斯坦布尔奇迹 超清 自压官方中字 英国 纪录片 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-42773fb3.jpg"
     },
     {
       "id": "movie-lib-e90fa07d",
@@ -11650,157 +11918,173 @@
       "genres": [],
       "country": [],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-e90fa07d.jpg"
     },
     {
       "id": "movie-lib-70268e63",
       "title": "生活如是",
-      "synopsis": "生活如是 超清 自压官方中字 意大利 喜剧 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-70268e63.jpg"
     },
     {
       "id": "movie-lib-8332acbd",
       "title": "不要浪费时间",
-      "synopsis": "不要浪费时间 超清 自压中英字幕 意大利 剧情 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8332acbd.jpg"
     },
     {
       "id": "movie-lib-fd7fe2ea",
       "title": "伪钞之王",
-      "synopsis": "伪钞之王 超清 自压中英字幕 法国 犯罪 传记 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fd7fe2ea.jpg"
     },
     {
       "id": "movie-lib-2-91ac57df",
       "title": "黑煞女2",
-      "synopsis": "黑煞女2 超清 自压中英字幕 泰国 恐怖 2026 超清流媒正式版来了",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-91ac57df.jpg"
     },
     {
       "id": "movie-lib-1f213ab4",
       "title": "死亡循环",
-      "synopsis": "死亡循环 超清 自压中英字幕 加拿大 恐怖 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1f213ab4.jpg"
     },
     {
       "id": "movie-lib-8f4546ae",
       "title": "罪欲欣狂",
-      "synopsis": "罪欲欣狂 超清 自压中英字幕 印度 剧情 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8f4546ae.jpg"
     },
     {
       "id": "movie-lib-54435374",
       "title": "最后的财富列车",
-      "synopsis": "最后的财富列车 超清 自压中英字幕 美国 西部 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-54435374.jpg"
     },
     {
       "id": "movie-lib-96ce592e",
       "title": "消防员",
-      "synopsis": "消防员 超清 自压官方中字 韩国 灾难 剧情 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-96ce592e.jpg"
     },
     {
       "id": "movie-lib-1f1a6055",
       "title": "埃伦·科尔的最后一战",
-      "synopsis": "埃伦·科尔的最后一战 超清 自压中英字幕 美国 动作 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1f1a6055.jpg"
     },
     {
       "id": "movie-lib-e0f8c577",
       "title": "夜晚的他处",
-      "synopsis": "夜晚的他处 超清 自压中英字幕 加拿大 剧情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e0f8c577.jpg"
     },
     {
       "id": "movie-lib-2-38ec633e",
       "title": "神医2",
-      "synopsis": "神医2 超清 自压中英字幕 德国 剧情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-38ec633e.jpg"
     },
     {
       "id": "movie-lib-4faa134e",
       "title": "阿根廷人种",
-      "synopsis": "阿根廷人种 超清 自压中英字幕 阿根廷 喜剧 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4faa134e.jpg"
     },
     {
       "id": "movie-lib-2f481a29",
       "title": "沉睡者",
-      "synopsis": "沉睡者 超清 自压中英字幕 土耳其 动作 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2f481a29.jpg"
     },
     {
       "id": "movie-lib-f8921720",
       "title": "驾驶课",
-      "synopsis": "驾驶课 超清 自压中英字幕 美国 动作 喜剧 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f8921720.jpg"
     },
     {
       "id": "movie-lib-a045ff42",
       "title": "长夜将尽",
-      "synopsis": "长夜将尽 2025 4KHDR 杜比视界",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a045ff42.jpg"
     },
     {
       "id": "movie-lib-a39eb092",
@@ -11810,7 +12094,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a39eb092.jpg"
     },
     {
       "id": "movie-lib-1eebbd7c",
@@ -11825,7 +12110,8 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-1eebbd7c.jpg"
     },
     {
       "id": "movie-lib-d3c44fd8",
@@ -11842,27 +12128,30 @@
         "Taiwan"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-d3c44fd8.jpg"
     },
     {
       "id": "movie-lib-f2f136c7",
       "title": "玛夫卡：真实神话",
-      "synopsis": "玛夫卡：真实神话 超清 自压中英字幕 乌克兰 奇幻 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f2f136c7.jpg"
     },
     {
       "id": "movie-lib-06ba6c50",
       "title": "白天是阿波罗，晚",
-      "synopsis": "《白天是阿波罗，晚上是雅典娜》 东京电影节亚洲未来单元最佳影片获奖作品 土耳其语中字",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-06ba6c50.jpg"
     },
     {
       "id": "movie-lib-745e6ce7",
@@ -11878,77 +12167,85 @@
         "France"
       ],
       "streaming": [],
-      "year": 2016
+      "year": 2016,
+      "poster": "/posters/movie-lib-745e6ce7.jpg"
     },
     {
       "id": "movie-lib-56fc492d",
       "title": "偷苹果的人",
-      "synopsis": "偷苹果的人 超清 自压中英字幕 芬兰 剧情 2024",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-9be120f3",
-      "title": "周末情战",
-      "synopsis": "周末情战 超清 中英字幕 美国 剧情 2025",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-cd34c464",
-      "title": "尤为明亮的生物",
-      "synopsis": "尤为明亮的生物 超清 自压官方中字 美国 剧情 2026",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-6165b4fa",
-      "title": "脱口秀之路",
-      "synopsis": "脱口秀之路 超清 自压中英字幕 美国 剧情 2025",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-5427e217",
-      "title": "怒兽出笼",
-      "synopsis": "怒兽出笼 超清 中英字幕 美国 动作 2026",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-68e81ddb",
-      "title": "无处单身",
-      "synopsis": "无处单身 超清 自压官方中字 意大利 喜剧 爱情 2026",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-douban-37242626",
-      "title": "夺命许愿 기리고 为了纪念",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-56fc492d.jpg"
+    },
+    {
+      "id": "movie-lib-9be120f3",
+      "title": "周末情战",
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-9be120f3.jpg"
+    },
+    {
+      "id": "movie-lib-cd34c464",
+      "title": "尤为明亮的生物",
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-cd34c464.jpg"
+    },
+    {
+      "id": "movie-lib-6165b4fa",
+      "title": "脱口秀之路",
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-6165b4fa.jpg"
+    },
+    {
+      "id": "movie-lib-5427e217",
+      "title": "怒兽出笼",
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-5427e217.jpg"
+    },
+    {
+      "id": "movie-lib-68e81ddb",
+      "title": "无处单身",
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-68e81ddb.jpg"
+    },
+    {
+      "id": "movie-douban-37242626",
+      "title": "夺命许愿 기리고 为了纪念",
+      "synopsis": "一名信奉伊斯兰教的职业杀手，妻子离世后，他与襁褓幼子卷入地下势力纷争。危机降临，他只能把婴儿背在身上，手握长刀躲避多方追杀。游走在暴力黑暗的地下世界，在信仰戒律与生死厮杀之间艰难抉择，拼尽全力守护自己的孩子。",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-douban-37242626.jpg"
     },
     {
       "id": "movie-douban-37134474",
@@ -11989,22 +12286,24 @@
     {
       "id": "movie-lib-999fcb05",
       "title": "伪钞重案",
-      "synopsis": "伪钞重案 4KHDR 2026 高码率60帧 杜比视界",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-999fcb05.jpg"
     },
     {
       "id": "movie-lib-e4cb4643",
       "title": "血爱杀手",
-      "synopsis": "血爱杀手 超清 自压官方中字 泰国 动作 惊悚 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e4cb4643.jpg"
     },
     {
       "id": "movie-lib-amoeba-f97d8430",
@@ -12023,47 +12322,52 @@
         "South Korea"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-amoeba-f97d8430.jpg"
     },
     {
       "id": "movie-lib-4eb90f11",
       "title": "死亡不存在",
-      "synopsis": "死亡不存在 超清 自压中英字幕 法国 动画 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4eb90f11.jpg"
     },
     {
       "id": "movie-lib-b82f74b0",
       "title": "诱惑的阴影",
-      "synopsis": "诱惑的阴影 超清 自压中英字幕 乌克兰 惊悚 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b82f74b0.jpg"
     },
     {
       "id": "movie-lib-a986001f",
       "title": "血性小子",
-      "synopsis": "血性小子 超清 自压中英字幕 美国 运动 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a986001f.jpg"
     },
     {
       "id": "movie-lib-afd2ecea",
       "title": "故土的余响",
-      "synopsis": "故土的余响 超清 自压中英字幕 西班牙 剧情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-afd2ecea.jpg"
     },
     {
       "id": "movie-lib-kpi-b1cfe1a2",
@@ -12078,27 +12382,30 @@
         "Thailand"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-kpi-b1cfe1a2.jpg"
     },
     {
       "id": "movie-lib-45cf847d",
       "title": "乡村有恋",
-      "synopsis": "乡村有恋 超清 自压中英字幕 罗马尼亚 喜剧 爱情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-45cf847d.jpg"
     },
     {
       "id": "movie-lib-fc064dda",
       "title": "绝岭遗志",
-      "synopsis": "绝岭遗志 超清 自压中英字幕 塞尔维亚 动作 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fc064dda.jpg"
     },
     {
       "id": "movie-lib-2e1789af",
@@ -12115,27 +12422,30 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-2e1789af.jpg"
     },
     {
       "id": "movie-lib-3294f74a",
       "title": "古董",
-      "synopsis": "古董 超清 自压中英字幕 格鲁吉亚 剧情 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3294f74a.jpg"
     },
     {
       "id": "movie-lib-5ffbe289",
       "title": "极地边缘",
-      "synopsis": "极地边缘 超清 自压中英字幕 英国 惊悚 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5ffbe289.jpg"
     },
     {
       "id": "movie-lib-1d08e8ca",
@@ -12151,97 +12461,107 @@
         "Canada"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/movie-lib-1d08e8ca.jpg"
     },
     {
       "id": "movie-lib-5f7712a7",
       "title": "我的朝圣之路",
-      "synopsis": "我的朝圣之路 超清 自压官方中字 澳大利亚 剧情 喜剧 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5f7712a7.jpg"
     },
     {
       "id": "movie-lib-2-49ca8e09",
       "title": "准备好了没2：我来了",
-      "synopsis": "准备好了没2：我来了 超清 自压人工中英字幕 美国 惊悚 恐怖 喜剧 2026 超清流媒体正式版来了，人工中英字幕",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-49ca8e09.jpg"
     },
     {
       "id": "movie-lib-71a25ae9",
       "title": "庞尼因·塞尔文：第二部分",
-      "synopsis": "庞尼因·塞尔文：第二部分 超清 自压中英字幕 印度 动作 剧情 2023",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-71a25ae9.jpg"
     },
     {
       "id": "movie-lib-ec3de1cd",
       "title": "青蛙之神",
-      "synopsis": "青蛙之神 超清 自压中英字幕 美国 奇幻 恐怖 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ec3de1cd.jpg"
     },
     {
       "id": "movie-lib-b70f7469",
       "title": "火葬",
-      "synopsis": "火葬 超清 自压官方中字 柬埔寨 恐怖 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b70f7469.jpg"
     },
     {
       "id": "movie-lib-66866e42",
       "title": "蜂蜜的针",
-      "synopsis": "蜂蜜的针 4K臻彩 60帧 2026 DTS环绕声&FLAC无损HiFi声",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-66866e42.jpg"
     },
     {
       "id": "movie-lib-f335ad05",
       "title": "顿巴斯的养蜂人",
-      "synopsis": "顿巴斯的养蜂人 超清 自压中英字幕 乌克兰 剧情 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f335ad05.jpg"
     },
     {
       "id": "movie-lib-5b198e60",
       "title": "暗夜边缘",
-      "synopsis": "暗夜边缘 超清 自压中英字幕 土耳其 剧情 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5b198e60.jpg"
     },
     {
       "id": "movie-lib-42fbedf7",
       "title": "理想之魂",
-      "synopsis": "理想之魂 超清 自压中英字幕 法国 喜剧 爱情 奇幻 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-42fbedf7.jpg"
     },
     {
       "id": "movie-lib-26cf1c4b",
@@ -12256,57 +12576,63 @@
         "Japan"
       ],
       "streaming": [],
-      "year": 1948
+      "year": 1948,
+      "poster": "/posters/movie-lib-26cf1c4b.jpg"
     },
     {
       "id": "movie-lib-426f40a9",
       "title": "葬礼的节拍",
-      "synopsis": "葬礼的节拍 超清 自压中英字幕 加拿大 剧情 音乐 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-426f40a9.jpg"
     },
     {
       "id": "movie-lib-f83a9afb",
       "title": "异端",
-      "synopsis": "异端 超清 自压中英字幕 荷兰 恐怖 悬疑 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f83a9afb.jpg"
     },
     {
       "id": "movie-lib-2-e32fd06a",
       "title": "喀拉拉邦故事2",
-      "synopsis": "喀拉拉邦故事2 超清 自压中英字幕 印度 惊悚 历史 2026",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2-e32fd06a.jpg"
     },
     {
       "id": "movie-lib-2ca36654",
       "title": "狂野世道",
-      "synopsis": "狂野世道 超清 自压中英字幕 美国 动作 2024",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2ca36654.jpg"
     },
     {
       "id": "movie-lib-c7254699",
       "title": "国家公诉人",
-      "synopsis": "国家公诉人 超清 自压中英字幕 法国 历史 剧情 2025",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c7254699.jpg"
     },
     {
       "id": "movie-lib-747545e4",
@@ -12316,17 +12642,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-747545e4.jpg"
     },
     {
       "id": "movie-lib-2e534246",
       "title": "局外人",
-      "synopsis": "片名 局外人 原名 L'Étranger 又名 The Outsider / The Stranger / 異鄉人(港) 导演 弗朗索瓦·欧容 编剧 阿尔贝·加缪 / 弗朗索瓦·欧容 / 菲利普·皮亚佐 主演 本杰明·瓦赞 / 丽贝卡·马德 / 皮埃尔·洛廷 / 德尼·拉旺 / 斯万·阿劳德 / 克里斯托弗·马拉沃伊 / 尼古拉斯·瓦德 / 让-查理·克里切特 /",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2e534246.jpg"
     },
     {
       "id": "movie-lib-5e875cc1",
@@ -12337,7 +12665,8 @@
       "genres": [],
       "country": [],
       "streaming": [],
-      "year": 1976
+      "year": 1976,
+      "poster": "/posters/movie-lib-5e875cc1.jpg"
     },
     {
       "id": "movie-lib-345a0a24",
@@ -12354,7 +12683,8 @@
         "France"
       ],
       "streaming": [],
-      "year": 2025
+      "year": 2025,
+      "poster": "/posters/movie-lib-345a0a24.jpg"
     },
     {
       "id": "movie-lib-6a09fdc0",
@@ -12369,17 +12699,19 @@
         "Japan"
       ],
       "streaming": [],
-      "year": 2025
+      "year": 2025,
+      "poster": "/posters/movie-lib-6a09fdc0.jpg"
     },
     {
       "id": "movie-lib-37756831",
       "title": "宫本武藏",
-      "synopsis": "",
+      "synopsis": "宫本武藏 三部曲（1954-1956） 第一部获得第28届奥斯卡最佳外语片，稻垣浩导演作品，三船敏郎、三国连太郎、八千草薰、冈田茉莉子主演。 三部均为蓝光1080P，共26.33G，外挂中文字幕取自字幕库",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-37756831.jpg"
     },
     {
       "id": "movie-lib-d4842473",
@@ -12389,7 +12721,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d4842473.jpg"
     },
     {
       "id": "movie-lib-78b69dc5",
@@ -12399,7 +12732,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-78b69dc5.jpg"
     },
     {
       "id": "movie-lib-8b360f2a",
@@ -12415,7 +12749,8 @@
         "Japan"
       ],
       "streaming": [],
-      "year": 1968
+      "year": 1968,
+      "poster": "/posters/movie-lib-8b360f2a.jpg"
     },
     {
       "id": "movie-lib-2689c27c",
@@ -12425,7 +12760,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2689c27c.jpg"
     },
     {
       "id": "movie-douban-1302789",
@@ -12488,7 +12824,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e534d704.jpg"
     },
     {
       "id": "movie-lib-f785eb75",
@@ -12498,7 +12835,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f785eb75.jpg"
     },
     {
       "id": "movie-lib-d8d02946",
@@ -12515,7 +12853,8 @@
         "France"
       ],
       "streaming": [],
-      "year": 1979
+      "year": 1979,
+      "poster": "/posters/movie-lib-d8d02946.jpg"
     },
     {
       "id": "movie-lib-2192754b",
@@ -12525,7 +12864,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2192754b.jpg"
     },
     {
       "id": "movie-lib-888d6bb6",
@@ -12569,12 +12909,13 @@
     {
       "id": "movie-lib-15-0271af54",
       "title": "审判 15",
-      "synopsis": "审判 (1970) (匈牙利 费伦茨·古萨) 1514年，农民起义失败，多萨被捕。韦尔伯奇试图让这位身陷囹圄的农民领袖否认革命，并以起义者的性命作为交换条件。在审讯间隙，多萨的回忆如潮水般涌现——起义中的每场战斗，他与牧师洛林茨关于革命道路的激辩",
+      "synopsis": "1514年，农民起义失败，多萨被捕。韦尔伯奇试图让这位身陷囹圄的农民领袖否认革命，并以起义者的性命作为交换条件。在审讯间隙，多萨的回忆如潮水般涌现——起义中的每场战斗，他与牧师洛林茨关于革命道路的激辩",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-15-0271af54.jpg"
     },
     {
       "id": "movie-lib-13a3af51",
@@ -12584,7 +12925,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-13a3af51.jpg"
     },
     {
       "id": "movie-lib-48bb4766",
@@ -12594,7 +12936,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-48bb4766.jpg"
     },
     {
       "id": "movie-lib-0ee1385d",
@@ -12604,7 +12947,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0ee1385d.jpg"
     },
     {
       "id": "movie-lib-b334d0c6",
@@ -12614,7 +12958,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b334d0c6.jpg"
     },
     {
       "id": "movie-lib-1b61aa1b",
@@ -12624,7 +12969,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1b61aa1b.jpg"
     },
     {
       "id": "movie-lib-ac77fa3b",
@@ -12634,7 +12980,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ac77fa3b.jpg"
     },
     {
       "id": "movie-lib-f4b7cee1",
@@ -12644,7 +12991,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f4b7cee1.jpg"
     },
     {
       "id": "movie-lib-d4286df8",
@@ -12654,7 +13002,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d4286df8.jpg"
     },
     {
       "id": "movie-lib-89ecd8eb",
@@ -12664,7 +13013,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-89ecd8eb.jpg"
     },
     {
       "id": "movie-lib-c00bcea4",
@@ -12674,7 +13024,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c00bcea4.jpg"
     },
     {
       "id": "movie-lib-4856eaac",
@@ -12684,17 +13035,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4856eaac.jpg"
     },
     {
       "id": "movie-lib-e5b43804",
       "title": "含羞草",
-      "synopsis": "含羞草 (2016) (西班牙 奥利维尔·拉克谢) 一个中东游牧民族部落的酋长自知自己命不久矣，便带领自己的部落，想要回到自己的故乡，然后落叶归根，可在旅途之中发生了意外... 本片曾获第69届戛纳电影节影 人周单元 影 人周单元大奖 本片译者：枳染 源 ，如果被吞了",
+      "synopsis": "一个中东游牧民族部落的酋长自知自己命不久矣，便带领自己的部落，想要回到自己的故乡，然后落叶归根，可在旅途之中发生了意外... 本片曾获第69届戛纳电影节影 人周单元 影 人周单元大奖",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e5b43804.jpg"
     },
     {
       "id": "movie-lib-aceb3c4a",
@@ -12714,37 +13067,41 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0ad638be.jpg"
     },
     {
       "id": "movie-lib-8-7896e2e9",
       "title": "碟中谍8：最终清算",
-      "synopsis": "片名 碟中谍8：最终清算 原名 Mission: Impossible - The Final Reckoning 又名 碟中谍8 / 不可能的任务：最终清算(台) / 职业特工队：最终清算(港) / 碟中谍8：致命清算(下) / Mission: Impossible – Dead Reckoning Part Two / Mission: Impossible 8 / MI8 导演 克里斯托弗·麦奎里",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8-7896e2e9.jpg"
     },
     {
       "id": "movie-lib-teki-cometh-c4680495",
       "title": "敌 敵 Teki Cometh / 生之敌",
-      "synopsis": "片名 敌 原名 敵 又名 Teki Cometh / 生之敌(台/港) 导演 吉田大八 编剧 吉田大八 / 筒井康隆 主演 长塚京三 / 泷内公美 / 黑泽明日香 / 河合优实 / 松尾谕 / 松尾贵史 / 加藤信介 / 中岛步 / 高畑遊 / 二瓶鲛一 / 高桥洋 / 唯野未步子 / 户田昌宏 / 松永大辅 上映 2024-10-31(东京国际",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-teki-cometh-c4680495.jpg"
     },
     {
       "id": "movie-lib-dr-mmer-bd769c5e",
       "title": "性梦爱三部曲：梦 Drømmer 性爱梦之做梦",
-      "synopsis": "片名 性梦爱三部曲：梦 原名 Drømmer 又名 性爱梦之做梦(港) / 同夢奇緣之夢(港) / Sex Dreams Love Trilogy: Dreams / Drømmer (Sex Drømmer Kjærlighet) / Dreams 导演 达格·约翰·豪格鲁德 编剧 达格·约翰·豪格鲁德 主演 艾拉·奥弗比 / 安妮·达尔·托普 / 塞罗姆·埃内图 / 英格丽德·",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-dr-mmer-bd769c5e.jpg"
     },
     {
       "id": "movie-lib-jurassic-world-rebirth-302e2067",
@@ -12754,52 +13111,57 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-jurassic-world-rebirth-302e2067.jpg"
     },
     {
       "id": "movie-lib-305825b6",
-      "title": "无赦之仇 광장 广场 / Mercy For None",
-      "synopsis": "🔗： 片名 无赦之仇 原名 광장 又名 广场 / Mercy For None / Square 导演 崔成恩 编剧 吴世亨 / 金均泰 主演 苏志燮 / 许峻豪 / 车胜元 / 李浚赫 / 安吉江 / 孔明 / 秋泳愚 / 李凡秀 / 赵汉哲 / 崔元英 / 安世镐 播出 Netflix 首播 2025-06-06(韩国) 类型 动作 / 惊悚 / 犯罪",
+      "title": "无赦之仇 광장 广场",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-305825b6.jpg"
     },
     {
       "id": "movie-lib-d1d30ce2",
       "title": "初吻",
-      "synopsis": "【🔗： 片名 初吻 原名 ファーストキス 又名 跨越时空的初吻(台) / 穿越时空の初吻 / 1ST KISS 初吻 / 1st Kiss / ファーストキス 1ST KISS 导演 冢原亚由子 编剧 坂元裕二 主演 松隆子 / 松村北斗 / 吉冈里帆 / 森七菜 / 中川雅也 / 江原由希子 / 竹原和生 / 松田大辅 / 和",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d1d30ce2.jpg"
     },
     {
       "id": "movie-lib-22a509a1",
       "title": "挖眼睛",
-      "synopsis": "片名 挖眼睛 又名 Cut Out The Eyes 导演 徐童 编剧 徐童 主演 二后生 类型 纪录片 片长 90min / 96min 地区 中国大陆 语言 汉语普通话 IMDb tt4665926",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-22a509a1.jpg"
     },
     {
       "id": "movie-lib-13d4888c",
       "title": "你的鸟儿会唱歌",
-      "synopsis": "片名 你的鸟儿会唱歌 原名 きみの鳥はうたえる 又名 函馆夜空更深蓝(港) / 你的鸟儿能歌唱 / And Your Bird Can Sing 导演 三宅唱 编剧 佐藤泰志 / 三宅唱 主演 柄本佑 / 染谷将太 / 石桥静河 / 足立智充 / 山本亚依 上映 2018-09-01(日本) 类型 剧情 / 爱情 片长 106分钟 地区 日本 语言",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-13d4888c.jpg"
     },
     {
       "id": "movie-lib-c5dfe13a",
       "title": "不要随便捡漂亮小可怜",
-      "synopsis": "《不要随便捡漂亮小可怜》作者：一口白米饭 垮：",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -12809,7 +13171,7 @@
     {
       "id": "movie-lib-b130933e",
       "title": "被迫成为万人迷之后",
-      "synopsis": "《被迫成为万人迷之后》作者：音蜗.txt 垮：",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -12819,7 +13181,7 @@
     {
       "id": "movie-lib-5c5c7a22",
       "title": "被仇敌俘虏后我成了他的男后",
-      "synopsis": "《被仇敌俘虏后我成了他的男后》作者：水止 垮：",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -12829,7 +13191,7 @@
     {
       "id": "movie-lib-71bcc0c0",
       "title": "为何寡人会怀孕！ 作者：长生千叶 垮",
-      "synopsis": "为何寡人会怀孕！ 作者：长生千叶 垮：",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -12839,7 +13201,7 @@
     {
       "id": "movie-lib-alpha-de06eb81",
       "title": "和竹马alpha商业联姻之后 作者：未见山海 垮",
-      "synopsis": "和竹马alpha商业联姻之后 作者：未见山海 垮：",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -12849,72 +13211,79 @@
     {
       "id": "movie-lib-01a4c36a",
       "title": "梦想成为律师的律师们",
-      "synopsis": "片名 梦想成为律师的律师们 原名 에스콰이어: 변호사를 꿈꾸는 변호사들 又名 时尚先生：梦想成为律师的律师 / 에스콰이어 / 时尚先生 / 律师 / 梦想成为律师的律师们 / Esquire / Esquire: Lawyers Dreaming of Becoming Lawyers / Beyond the Bar 导演 金宰弘 编剧 朴美贤 主演 李阵郁",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-01a4c36a.jpg"
     },
     {
       "id": "movie-lib-9a5ffa01",
       "title": "冥婚红包 ซองแดงแต่งผี 关于我和鬼变成",
-      "synopsis": "片名 冥婚红包 原名 ซองแดงแต่งผี 又名 关于我和鬼变成家人的那封利是(港) / 冥婚闹泰大(台) / 关于我和鬼变成家人的那件事(泰国版) / 红包鬼魂 / 红包 / Marry My Dead Body / Red Envelope, Marry a Ghost / The Red Envelope 导演 查亚诺普·布恩帕拉科布 编剧 查亚诺普·布",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-9a5ffa01.jpg"
     },
     {
       "id": "movie-lib-33816fa8",
       "title": "无权转让的钥匙",
-      "synopsis": "无权转让的钥匙 (1977) (苏联 蒂娜拉·阿萨诺娃) 十年级\"B\"班的学生总与家长和老师冲突不断，唯独对自己的班主任玛丽娜·马克西莫夫娜例外。这位年轻、叛逆且才华横溢的女教师，成为了学生们倾诉心事的对象，去她的家里做客，早已成为这群孩子的传统",
+      "synopsis": "十年级\"B\"班的学生总与家长和老师冲突不断，唯独对自己的班主任玛丽娜·马克西莫夫娜例外。这位年轻、叛逆且才华横溢的女教师，成为了学生们倾诉心事的对象，去她的家里做客，早已成为这群孩子的传统",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-33816fa8.jpg"
     },
     {
       "id": "movie-lib-e7735d83",
       "title": "请和我的老公结婚",
-      "synopsis": "片名 请和我的老公结婚 原名 私の夫と結婚して 又名 请和我的老公结婚 日版 / Marry My Husband 导演 安吉镐 编剧 大岛里美 主演 小芝风花 / 佐藤健 / 白石圣 / 横山裕 / 田畑智子 / 黑崎莉奈 / 七五三掛龙也 / 津田宽治 播出 Prime Video 首播 2025-06-27(日本) 类型 爱情 / 悬疑 集数 1",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e7735d83.jpg"
     },
     {
       "id": "movie-lib-28-28-years-later-28-01dd7f27",
       "title": "惊变28年 28 Years Later 28年后",
-      "synopsis": "片名 惊变28年 原名 28 Years Later 又名 28年后(港) / 28年毁灭倒数(台) 导演 丹尼·博伊尔 编剧 亚历克斯·加兰 主演 朱迪·科默 / 阿尔菲·威廉姆斯 / 亚伦·泰勒-约翰逊 / 拉尔夫·费因斯 / 杰克·奥康奈尔 / 齐·刘易斯-帕里 / 艾德文·瑞丁 / 克里斯托弗·富尔福德 / 斯特拉·古奈特 / 艾琳·凯",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-28-28-years-later-28-01dd7f27.jpg"
     },
     {
       "id": "movie-lib-ok-7770e646",
       "title": "去唱卡拉OK吧！",
-      "synopsis": "片名 去唱卡拉OK吧！ 原名 カラオケ行こ！ 又名 去K歌吧！ 导演 中谷亚沙美 编剧 成田良美 主演 堀江瞬 / 小野大辅 / 德留慎乃佑 播出 TOKYO MX 首播 2025-07-24(日本) 类型 喜剧 / 动画 / 音乐 每集 25分钟 地区 日本 语言 日语 IMDb tt34512704",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ok-7770e646.jpg"
     },
     {
       "id": "movie-lib-a69b18b9",
       "title": "做我的丈夫",
-      "synopsis": "做我的丈夫 (1982) (苏联 阿拉·苏丽科娃) 儿科医生维克托来到黑海沿岸。他终于盼来了期待已久的假期。当然，酒店已经没有空房了，但这位医生并没有灰心，决定去露营。在车站，维克托偶然结识了一位漂亮但是很傲慢的女子——娜塔莎·科斯蒂科娃，她带",
+      "synopsis": "儿科医生维克托来到黑海沿岸。他终于盼来了期待已久的假期。当然，酒店已经没有空房了，但这位医生并没有灰心，决定去露营。在车站，维克托偶然结识了一位漂亮但是很傲慢的女子——娜塔莎·科斯蒂科娃，她带",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a69b18b9.jpg"
     },
     {
       "id": "movie-lib-ff2da378",
@@ -12924,7 +13293,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ff2da378.jpg"
     },
     {
       "id": "movie-lib-fc38f6b6",
@@ -12934,17 +13304,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-fc38f6b6.jpg"
     },
     {
       "id": "movie-lib-59344eaa",
       "title": "小薇拉 小",
-      "synopsis": "小薇拉 (1988) (苏联 瓦西里·皮楚尔) 小维拉出身于工人家庭，中学毕业后因成绩不佳未能上大学。由于父母脾气暴躁，经常争吵，他们对整日游手好闲的小维拉十分不满，因此决定让在莫斯科工作的哥哥维克多回家对她进行教育。为了打发时间，小维拉打扮",
+      "synopsis": "小维拉出身于工人家庭，中学毕业后因成绩不佳未能上大学。由于父母脾气暴躁，经常争吵，他们对整日游手好闲的小维拉十分不满，因此决定让在莫斯科工作的哥哥维克多回家对她进行教育。为了打发时间，小维拉打扮",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-59344eaa.jpg"
     },
     {
       "id": "movie-lib-d43d398f",
@@ -12954,7 +13326,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d43d398f.jpg"
     },
     {
       "id": "movie-lib-71641ecf",
@@ -12964,17 +13337,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-71641ecf.jpg"
     },
     {
       "id": "movie-lib-f6bbf471",
       "title": "优秀战士",
-      "synopsis": "下士和他的七个新娘 (1971) (苏联 维塔利·梅利尼科夫) 这是苏联的一部喜剧电影。即将退伍的下士科斯佳·兹布鲁耶夫的照片登上了《优秀战士》杂志的封面，名声大噪。有七位来自全国不同地区的姑娘向他写信邀约。在退伍后 ，科斯佳踏上了从乌克兰草原",
+      "synopsis": "这是苏联的一部喜剧电影。即将退伍的下士科斯佳·兹布鲁耶夫的照片登上了《优秀战士》杂志的封面，名声大噪。有七位来自全国不同地区的姑娘向他写信邀约。在退伍后 ，科斯佳踏上了从乌克兰草原",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f6bbf471.jpg"
     },
     {
       "id": "movie-lib-223912f0",
@@ -12984,77 +13359,85 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-223912f0.jpg"
     },
     {
       "id": "movie-lib-4dae3674",
       "title": "丧失名誉的卡塔琳娜·布鲁姆",
-      "synopsis": "",
+      "synopsis": "丧失名誉的卡塔琳娜·布鲁姆 Die verlorene Ehre der Katharina Blum (1975) 本片改编德国著名作家，诺贝尔文学奖获得者海因里希•伯尔的同名小说。蓝光1080P，9.64G，外挂中文字幕取自字幕库",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4dae3674.jpg"
     },
     {
       "id": "movie-lib-d9fb9a34",
       "title": "蓝缕:衣布兴衰史",
-      "synopsis": "蓝缕:衣布兴衰史(2009) (美国 Marc Levin) 曾几何时，服装业是纽约的经济支柱和移民的创业摇篮。2009年，这个产业在美国本土趋于消亡。1911年导致146名女工丧生的三角内衣厂大火成为推动工会崛起的转折点，他们的壮大不仅大幅改善了工资和危险的工",
+      "synopsis": "曾几何时，服装业是纽约的经济支柱和移民的创业摇篮。2009年，这个产业在美国本土趋于消亡。1911年导致146名女工丧生的三角内衣厂大火成为推动工会崛起的转折点，他们的壮大不仅大幅改善了工资和危险的工",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d9fb9a34.jpg"
     },
     {
       "id": "movie-lib-203e3a1b",
       "title": "奇怪的女人",
-      "synopsis": "奇怪的女人 Странная женщина (1978) (苏联 尤里·莱兹曼) 这是一部关于爱情的电影，而且聚焦于苏联电影中较少展现的一面——婚姻中的爱情。影片围绕一位女主角展开，由伊琳娜·库普琴科饰演这位性格独特的女性。她塑造的叶夫根尼娅，",
+      "synopsis": "这是一部关于爱情的电影，而且聚焦于苏联电影中较少展现的一面——婚姻中的爱情。影片围绕一位女主角展开，由伊琳娜·库普琴科饰演这位性格独特的女性。她塑造的叶夫根尼娅",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-203e3a1b.jpg"
     },
     {
       "id": "movie-lib-e3ee4f40",
       "title": "强盗",
-      "synopsis": "强盗 (1946) (意大利 阿尔贝托·拉图瓦达) 战后，埃内斯托从德国战俘营回到都灵，家破人亡的他试图诚实地谋生。这部电影收入为184,000,000 里拉，在意大利年度票房排名第三，同时在1947年的意大利电影银丝带奖中获得了最佳男主角奖-授予阿梅德奥·纳",
+      "synopsis": "战后，埃内斯托从德国战俘营回到都灵，家破人亡的他试图诚实地谋生。这部电影收入为184,000,000 里拉，在意大利年度票房排名第三，同时在1947年的意大利电影银丝带奖中获得了最佳男主角奖-授予阿梅德奥·纳",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e3ee4f40.jpg"
     },
     {
       "id": "movie-lib-24-7ea00f13",
       "title": "24小时偷窥网络",
-      "synopsis": "24小时偷窥网络 (2004) (日本 土屋豊) 2004年的日本，仍处于阪神大地震(1995)到山一证券、北海道拓殖银行相继破产(1997-1998)所引发的持续经济与社会动荡中。更确切地说，影片对应的是2ch-4ch(1999-2004)等BBS社区刚刚兴起的时期。《动物化的后现代",
+      "synopsis": "2004年的日本，仍处于阪神大地震(1995)到山一证券、北海道拓殖银行相继破产(1997-1998)所引发的持续经济与社会动荡中。更确切地说，影片对应的是2ch-4ch(1999-2004)等BBS社区刚刚兴起的时期。《动物化的后现代",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-24-7ea00f13.jpg"
     },
     {
       "id": "movie-lib-8d491e35",
       "title": "安娜·巴甫洛娃",
-      "synopsis": "安娜·巴甫洛娃 (1983) (苏联 埃米尔·洛特阿努) 本片改编自俄罗斯传奇芭蕾舞演员安娜·帕夫洛娃的传记。1909年，她随佳吉列夫芭蕾舞团在巴黎和伦敦演出后，成为享誉国际的芭蕾明星。安娜·帕夫洛娃最终组建了自己的舞团，与身兼丈夫和经纪人双重身份的",
+      "synopsis": "本片改编自俄罗斯传奇芭蕾舞演员安娜·帕夫洛娃的传记。1909年，她随佳吉列夫芭蕾舞团在巴黎和伦敦演出后，成为享誉国际的芭蕾明星。安娜·帕夫洛娃最终组建了自己的舞团，与身兼丈夫和经纪人双重身份的",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8d491e35.jpg"
     },
     {
       "id": "movie-lib-k-b2b4d187",
       "title": "在我死后请责怪K.克拉瓦",
-      "synopsis": "在我死后请责怪K.克拉瓦 (1979) (苏联 尼古拉·列别捷夫) 谢廖沙四岁了，他死活不肯待在幼儿园，直到克拉瓦的出现，谢廖沙对眼前这个女孩一见钟情，他们一起上学度过了美好的童年时光。可等他们都升入高年级时，克拉瓦却厌倦了这个数学竞赛次次拿冠",
+      "synopsis": "谢廖沙四岁了，他死活不肯待在幼儿园，直到克拉瓦的出现，谢廖沙对眼前这个女孩一见钟情，他们一起上学度过了美好的童年时光。可等他们都升入高年级时，克拉瓦却厌倦了这个数学竞赛次次拿冠",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-k-b2b4d187.jpg"
     },
     {
       "id": "movie-lib-4c4b4ce8",
@@ -13064,7 +13447,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-4c4b4ce8.jpg"
     },
     {
       "id": "movie-lib-d080b9ef",
@@ -13074,97 +13458,107 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d080b9ef.jpg"
     },
     {
       "id": "movie-lib-e34fdb0d",
       "title": "恋爱锦鲤",
-      "synopsis": "◎译 名 恋爱锦鲤 ◎片 名 恋結びの里 ◎年 代 2012 ◎产 地 日本 ◎语 言 日语 ◎上映日期 2012(日本) ◎导 演 濑木直贵 Naoki Segi",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e34fdb0d.jpg"
     },
     {
       "id": "movie-lib-e0de6e7e",
       "title": "床与沙发",
-      "synopsis": "床与沙发 (1927) (苏联 阿布拉姆·卢姆) 科里亚与瓦洛加是一同参加红军的战友，后来分别做了建筑工人和印刷工人。科里亚与妻子柳达生活在莫斯科一间狭小的居室内，乐天的科里亚不曾留意妻子的琐碎不满。适逢瓦洛加奔赴莫斯科寻找工作，一时没有落脚",
+      "synopsis": "科里亚与瓦洛加是一同参加红军的战友，后来分别做了建筑工人和印刷工人。科里亚与妻子柳达生活在莫斯科一间狭小的居室内，乐天的科里亚不曾留意妻子的琐碎不满。适逢瓦洛加奔赴莫斯科寻找工作，一时没有落脚",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-e0de6e7e.jpg"
     },
     {
       "id": "movie-lib-8013a208",
       "title": "最后一跳",
-      "synopsis": "海之花 (1986) (葡萄牙 约阿·凯撒·蒙泰罗) 炎热的夏日, 一个罗马的寡妇 Laura Rossellini 在阿尔加维(Algarve)海滩过暑. 一天她发现一个躺在橡皮筏里的受伤的男子 Robert 被冲到了海边. 她把他带回了家, 当他苏醒后, 慢慢对她讲述了自己的故事, 他们",
+      "synopsis": "炎热的夏日, 一个罗马的寡妇 Laura Rossellini 在阿尔加维(Algarve)海滩过暑. 一天她发现一个躺在橡皮筏里的受伤的男子 Robert 被冲到了海边. 她把他带回了家, 当他苏醒后, 慢慢对她讲述了自己的故事, 他们",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8013a208.jpg"
     },
     {
       "id": "movie-lib-51f3cbb8",
       "title": "伊豆舞女",
-      "synopsis": "1963 伊豆舞女 伊豆の踊子【封装国配音轨.外挂中字】 ◎片 名 伊豆の踊子 ◎年 代 1963 ◎产 地 日本 ◎类 别 爱情 ◎语 言 日语 ◎上映日期 1963-06-02(日本) ◎片 长 87分钟 ◎导 演 西河克己 Katsumi Nishikawa ◎编 剧 川端康成 Yasunari Kawabata / 西",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-51f3cbb8.jpg"
     },
     {
       "id": "movie-lib-269e7170",
       "title": "泪光闪闪",
-      "synopsis": "2006 泪光闪闪 涙そうそう【封装台配国语.简繁中字】 ◎片 名 涙そうそう ◎年 代 2006 ◎产 地 日本 ◎类 别 剧情/爱情 ◎语 言 日语 ◎上映日期 2006-09-30(日本) ◎片 长 118 分钟(日本) ◎导 演 土井裕泰 Nobuhiro Doi ◎编 剧 吉田纪子 Noriko Yoshida",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-269e7170.jpg"
     },
     {
       "id": "movie-lib-c175e54d",
       "title": "土炕",
-      "synopsis": "土炕上的木凳 (1972) (苏联 瓦西里·舒克申) 这是一个关于西伯利亚拖拉机司机伊万·拉斯托尔古耶夫（瓦西里·舒克申饰）与妻子（莉季娅·费奥多谢耶娃-舒克申娜饰）前往黑海度假村旅行、首次到访莫斯科的悲喜故事。 影片以近乎纪录片的手法拍摄乡村生活",
+      "synopsis": "这是一个关于西伯利亚拖拉机司机伊万·拉斯托尔古耶夫（瓦西里·舒克申饰）与妻子（莉季娅·费奥多谢耶娃-舒克申娜饰）前往黑海度假村旅行、首次到访莫斯科的悲喜故事。 影片以近乎纪录片的手法拍摄乡村生活",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c175e54d.jpg"
     },
     {
       "id": "movie-lib-b2993ac9",
       "title": "绅士吉姆",
-      "synopsis": "绅士吉姆 (1942) (美国 拉乌尔·沃尔什) 当裸拳拳击迈入新时期，性格张扬的吉姆·科贝特凭借革新性的比赛规则与令人目眩的新式步法，成功问鼎拳坛巅峰。 本片是电影手册TOP250中的电影之一 本片译者：逆旅 源 ，如果被吞了公众号关注「影世绘字",
+      "synopsis": "当裸拳拳击迈入新时期，性格张扬的吉姆·科贝特凭借革新性的比赛规则与令人目眩的新式步法，成功问鼎拳坛巅峰。 本片是电影手册TOP250中的电影之一",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b2993ac9.jpg"
     },
     {
       "id": "movie-lib-6-9579b7d2",
       "title": "死神来了6:血脉诅咒",
-      "synopsis": "《死神来了6:血脉诅咒》[恐怖] 4K 中英字幕[努力][努力] [附前五部] 拿走点的赞，支持一下哦，球球了[苦涩] 死神来了6部全",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6-9579b7d2.jpg"
     },
     {
       "id": "movie-lib-ead66583",
       "title": "地狱",
-      "synopsis": "约翰·韦恩之胯 (1997) (葡萄牙 约阿·凯撒·蒙泰罗) 两位在斯特林堡戏剧《地狱》中分别扮演上帝与路西法的演员，现实生活产生了奇妙交集。饰演上帝的恩里克痴迷于约翰·韦恩的胯部摆动，视之为神圣象征。 本片译者：blackisle666 本片压制：Haleyrink1",
+      "synopsis": "两位在斯特林堡戏剧《地狱》中分别扮演上帝与路西法的演员，现实生活产生了奇妙交集。饰演上帝的恩里克痴迷于约翰·韦恩的胯部摆动，视之为神圣象征",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ead66583.jpg"
     },
     {
       "id": "movie-douban-2328749",
@@ -13199,32 +13593,35 @@
     {
       "id": "movie-lib-ce4ae7c0",
       "title": "闻香识女人",
-      "synopsis": "洗版 4K修复及首次4KUHD 字幕来源字幕库 调试匹配 国英双语 ◎译 名 闻香识女人/女人的芳香/女人香 ◎片 名 Scent of a Woman ◎年 代 1992 ◎产 地 美国 ◎类 别 剧情 ◎语 言 英语 ◎上映日期 1992-12-23(美国) ◎IMDb 分 8/10 from 350736 users",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ce4ae7c0.jpg"
     },
     {
       "id": "movie-lib-8b3cc743",
       "title": "首蓝",
-      "synopsis": "洗版首蓝 国语中字 DVD字幕来源：布洛芬 调试匹配 ◎译 名 The Snake Prince ◎片 名 蛇王子 ◎年 代 1976 ◎产 地 中国香港 ◎类 别 歌舞/奇幻 ◎语 言 汉语普通话 ◎上映日期 1976-07-31 ◎IMDb 分 6.4/10 from 48 users ◎IMDb◎豆瓣 分",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8b3cc743.jpg"
     },
     {
       "id": "movie-lib-8d33b51e",
       "title": "孝子",
-      "synopsis": "洗版 网飞流媒体压制 字幕来源@枫影FY7 ◎译 名 孝子/老妈变僵尸/我媽變成僵屍回來了/A Good Son/Dutiful Son/Hyo-ja ◎片 名 효자 ◎年 代 2022 ◎产 地 韩国 ◎类 别 剧情/喜剧/惊悚/家庭 ◎语 言 韩语 ◎上映日期 2022-01-27(韩国) ◎IMDb 分 8.1/10 from 1",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-8d33b51e.jpg"
     },
     {
       "id": "movie-lib-1cc44ed8",
@@ -13239,7 +13636,8 @@
         "Japan"
       ],
       "streaming": [],
-      "year": 1977
+      "year": 1977,
+      "poster": "/posters/movie-lib-1cc44ed8.jpg"
     },
     {
       "id": "movie-lib-9e252a87",
@@ -13256,17 +13654,19 @@
         "United States of America"
       ],
       "streaming": [],
-      "year": 2006
+      "year": 2006,
+      "poster": "/posters/movie-lib-9e252a87.jpg"
     },
     {
       "id": "movie-lib-6ab2c244",
       "title": "阿霞·克辽奇娜的故事",
-      "synopsis": "芦花鸡 (1995) (俄罗斯 安德烈·康查洛夫斯基) 距《阿霞·克辽奇娜的故事》中所述事件已过去二十年。故事发生在约1990年代的俄罗斯乡村深处。影片以荒诞离奇的民间版画风格，展现了矛盾交织的农村生活。阿霞是个古怪农妇，几杯私酿下肚便开始与自家母",
+      "synopsis": "距《阿霞·克辽奇娜的故事》中所述事件已过去二十年。故事发生在约1990年代的俄罗斯乡村深处。影片以荒诞离奇的民间版画风格，展现了矛盾交织的农村生活。阿霞是个古怪农妇，几杯私酿下肚便开始与自家母",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6ab2c244.jpg"
     },
     {
       "id": "movie-lib-c9b9cc60",
@@ -13283,37 +13683,41 @@
       ],
       "streaming": [],
       "year": 2005,
-      "titleEn": "가발"
+      "titleEn": "가발",
+      "poster": "/posters/movie-lib-c9b9cc60.jpg"
     },
     {
       "id": "movie-lib-75826964",
       "title": "夜与日",
-      "synopsis": "夜与日 (1975) (波兰 泽基·安特科扎克) 一部以女性视角讲述的涅赫契奇家族史诗传奇。1914年，在饱受战争摧残的卡里涅茨，芭芭拉·涅赫契奇回忆着她青春时期的爱情、婚姻的艰辛、乡间的家庭生活，以及最终丈夫的离世。 本片译者：德奥尔珂尼基 源",
+      "synopsis": "一部以女性视角讲述的涅赫契奇家族史诗传奇。1914年，在饱受战争摧残的卡里涅茨，芭芭拉·涅赫契奇回忆着她青春时期的爱情、婚姻的艰辛、乡间的家庭生活，以及最终丈夫的离世",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-75826964.jpg"
     },
     {
       "id": "movie-lib-323c07c7",
       "title": "护士小",
-      "synopsis": "洗版 亚马逊WEB压制 片源： 字幕OCRDVD熟肉 调试匹配 ◎译 名 护士小葵SP：樱川医院最糟的一天/護士小葵SP~櫻川醫院最糟的一天 ◎片 名 Ns'あおい スペシャル 桜川病院最悪の日 ◎年 代 2006 ◎产 地 日本 ◎语 言 日语 ◎上映日期 2006-09-26(日本) ◎IMDb",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-323c07c7.jpg"
     },
     {
       "id": "movie-lib-50630a33",
       "title": "谎言",
-      "synopsis": "洗版 首蓝 字幕来源@枫影FY7 OCR转简 调试匹配 ◎译 名 谎言/痛苦的快感 ◎片 名 거짓말 ◎年 代 1999 ◎产 地 韩国 ◎类 别 剧情 ◎语 言 韩语 ◎上映日期 1999-09-15 ◎IMDb◎豆瓣 分 6.1/10 from 978 users ◎豆瓣",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-50630a33.jpg"
     },
     {
       "id": "movie-lib-e4bc8a30",
@@ -13329,27 +13733,30 @@
         "Thailand"
       ],
       "streaming": [],
-      "year": 2012
+      "year": 2012,
+      "poster": "/posters/movie-lib-e4bc8a30.jpg"
     },
     {
       "id": "movie-lib-dvd-33cf0954",
       "title": "亚马逊 仅洗了第三话 自DVD版本 ◎",
-      "synopsis": "洗版 亚马逊流媒体压制 仅洗了第三话 片源 字幕OCR自DVD版本 调试匹配 ◎译 名 女之一代记/一代骄女 ◎片 名 女の一代記 ◎年 代 2005 ◎产 地 日本 ◎类 别 剧情 ◎语 言 日语 ◎上映日期 2005-11-24(日本) ◎IMDb 分 9.2/10 from 8 users ◎IMDb链",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-dvd-33cf0954.jpg"
     },
     {
       "id": "movie-lib-509ecb27",
       "title": "死神名为天使",
-      "synopsis": "死神名为天使 (1963) (捷克斯诺伐克 杨·卡达尔) 战争终会结束，但伤痕将在人类记忆中持续渗血。这段关于二战末期捷克游击队员的故事，正是如此写照。 本片译者：德奥尔珂尼基 源 ，如果被吞了公众号关注「影世绘字幕组」获取",
+      "synopsis": "战争终会结束，但伤痕将在人类记忆中持续渗血。这段关于二战末期捷克游击队员的故事，正是如此写照",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-509ecb27.jpg"
     },
     {
       "id": "movie-lib-6c982eeb",
@@ -13366,17 +13773,19 @@
         "France"
       ],
       "streaming": [],
-      "year": 1961
+      "year": 1961,
+      "poster": "/posters/movie-lib-6c982eeb.jpg"
     },
     {
       "id": "movie-lib-99f8d7a9",
       "title": "鬼宿舍",
-      "synopsis": "洗版 首蓝 字幕来源：搜游子 ◎译 名 鬼宿舍/鬼书友(港)/我的幽灵朋友/Dek hor/Dorm ◎片 名 เด็กหอ ◎年 代 2006 ◎产 地 泰国 ◎类 别 剧情/恐怖 ◎语 言 泰语 ◎上映日期 2006-02-02 ◎IMDb 分 6.8/10 from 2304 users ◎IMDb◎豆瓣",
+      "synopsis": "保护伞泰恐套装八部洗版+单独发售的鬼影4K 鬼影： 鬼宿舍： 连体阴： 死神的十字路口： 致命倒计时： 另外四部曾经都已出过蓝了 其中厉鬼将映也被error4444洗过：",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-99f8d7a9.jpg"
     },
     {
       "id": "movie-lib-97dfe2fb",
@@ -13393,147 +13802,162 @@
         "Italy"
       ],
       "streaming": [],
-      "year": 1984
+      "year": 1984,
+      "poster": "/posters/movie-lib-97dfe2fb.jpg"
     },
     {
       "id": "movie-lib-0ebefbaa",
       "title": "死神的十字路口",
-      "synopsis": "洗版 首蓝 字幕来源：搜游子 ◎译 名 死神的十字路口/4条大路通阴间/鬼4虐/鬼乱4/See Prang ◎片 名 สี่แพร่ง ◎年 代 2008 ◎产 地 泰国 ◎类 别 剧情/悬疑/惊悚/恐怖 ◎语 言 泰语/英语 ◎上映日期 2008-04-25 ◎IMDb 分 6.6/10 from 3815 users ◎IMDb",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0ebefbaa.jpg"
     },
     {
       "id": "movie-lib-96b73676",
       "title": "燃烧的谷仓",
-      "synopsis": "燃烧的谷仓 (1973) (法国 让·沙波＆阿兰·德龙) 隆冬时节，上杜布斯地区一处偏僻角落发生了一起罪案。调查法官怀疑附近一座大农场中的某个家庭成员。家族女家长罗丝（Rose）——一位性格刚毅的女性——挺身对抗他的调查。 本片译者：逆旅 源 ，",
+      "synopsis": "隆冬时节，上杜布斯地区一处偏僻角落发生了一起罪案。调查法官怀疑附近一座大农场中的某个家庭成员。家族女家长罗丝（Rose）——一位性格刚毅的女性——挺身对抗他的调查",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-96b73676.jpg"
     },
     {
       "id": "movie-lib-35878a92",
       "title": "鬼驱人",
-      "synopsis": "洗版 首次4KUHD 字幕翻译：Emtee 调试匹配 ◎译 名 鬼驱人/鬼声啸啸/And You Will Live in Terror: The Beyond/Seven Doors of Death/The Beyond ◎片 名 E tu vivrai nel terrore - L'aldilà ◎年 代 1981 ◎产 地 意大利 ◎类 别 恐怖 ◎语 言 意大利语/英语 ◎上映日期 19",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-35878a92.jpg"
     },
     {
       "id": "movie-lib-2ef11335",
       "title": "人间大浩劫",
-      "synopsis": "洗版 首次4KUHD 字幕来源字幕库 调试匹配 ◎译 名 人间大浩劫/死城/天劫屠城/天外来菌/仙女座菌株(台)/致命病种(港) ◎片 名 The Andromeda Strain ◎年 代 1971 ◎产 地 美国 ◎类 别 科幻/悬疑/惊悚 ◎语 言 英语 ◎上映日期 1971-03-12(美国) ◎IMDb 分 7.2/10 from 42",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2ef11335.jpg"
     },
     {
       "id": "movie-lib-c1c05dd4",
       "title": "厉鬼将",
-      "synopsis": "洗版 首蓝 自购error4444 字幕来源：字幕库 调配匹配 ◎译 名 厉鬼将映/鬼片(台)/厉鬼即将复仇/下期放映/阴容院在/Coming Soon ◎片 名 โปรแกรมหน้า วิญญาณอาฆาต ◎年 代 2008 ◎产 地 泰国 ◎类 别 惊悚/恐怖 ◎语 言 泰语 ◎上映日期 2008-10-30 ◎I",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c1c05dd4.jpg"
     },
     {
       "id": "movie-lib-3713947f",
       "title": "黄金",
-      "synopsis": "洗版 首蓝 自购尖叫厂套装 字幕来源@黑日字幕组 OCR调试匹配 ◎译 名 黄金骷髅侠/黄金蝙蝠/黄金骷髅/Gold Bat/Ōgon Bat/Phantaman/Phantoma/The Golden Bat/The Phanta Man ◎片 名 黄金バット ◎年 代 1966 ◎产 地 日本 ◎类 别 动作/科幻/惊悚/冒险 ◎语 言 日语 ◎上映",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3713947f.jpg"
     },
     {
       "id": "movie-lib-ccc4532a",
       "title": "鬼影",
-      "synopsis": "洗版 保护伞4K修复及首次4KUHD 字幕来源：字幕库 调试匹配 ◎译 名 鬼影/Están entre nosotros/Shutter/Shutter: They Are Around Us ◎片 名 ชัตเตอร์ กดติดวิญญาณ ◎年 代 2004 ◎产 地 泰国 ◎类 别 悬疑/惊悚/恐怖 ◎语 言 泰语 ◎上映日期 2004-09-0",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ccc4532a.jpg"
     },
     {
       "id": "movie-lib-81151038",
       "title": "神秘马戏团",
-      "synopsis": "洗版 首蓝 字幕来源：Giloo官中及特爱共享 调试匹配 ◎译 名 神秘马戏团/奇妙马戏团/奇异人生马戏团/Kimyô na sâkasu/Strange Circus ◎片 名 奇妙なサーカス ◎年 代 2005 ◎产 地 日本 ◎类 别 剧情/悬疑/恐怖 ◎语 言 日语 ◎上映日期 2005-12-24(日本) ◎IMDb 分 6.9/1",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-81151038.jpg"
     },
     {
       "id": "movie-lib-0a900599",
       "title": "啄木鸟不会得头痛 这是",
-      "synopsis": "啄木鸟不会得头痛 (苏联 蒂娜拉·阿萨诺娃) 这是关于七年级学生谢瓦·穆欣的故事。他在学校成绩并不突出，大家都叫他“苍蝇”，而他确实也长得像只苍蝇，其貌不扬，头发蓬乱。但是他却怀着炽热的梦想，渴望成为一名鼓手。他整日敲打着不知道用什么破",
+      "synopsis": "这是关于七年级学生谢瓦·穆欣的故事。他在学校成绩并不突出，大家都叫他“苍蝇”，而他确实也长得像只苍蝇，其貌不扬，头发蓬乱。但是他却怀着炽热的梦想，渴望成为一名鼓手。他整日敲打着不知道用什么破",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0a900599.jpg"
     },
     {
       "id": "movie-lib-7c659c65",
       "title": "肮脏的哈里",
-      "synopsis": "洗版 首次4KUHD 字幕来源字幕库 调试匹配 ◎译 名 肮脏的哈里/紧急追捕令/警探哈里/辣手神探夺命枪 ◎片 名 Dirty Harry ◎年 代 1971 ◎产 地 美国 ◎类 别 动作/惊悚/犯罪 ◎语 言 英语 ◎上映日期 1971-12-22 ◎IMDb 分 7.7/10 from 174707 users ◎IMDb",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7c659c65.jpg"
     },
     {
       "id": "movie-lib-100a4e2a",
       "title": "芭芭拉·拉齐维乌的墓志铭",
-      "synopsis": "芭芭拉·拉齐维乌的墓志铭 (波兰 雅努什·马耶夫斯基) 这部电影讲述了历史人物芭芭拉·拉齐维乌的故事，包括她与波兰国王齐格蒙特二世·奥古斯特的恋情、她的离世，以及她死后灵柩重返维尔纽斯的经历。 本片译者：德奥尔珂尼基 源 ，如果被吞了公",
+      "synopsis": "这部电影讲述了历史人物芭芭拉·拉齐维乌的故事，包括她与波兰国王齐格蒙特二世·奥古斯特的恋情、她的离世，以及她死后灵柩重返维尔纽斯的经历",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-100a4e2a.jpg"
     },
     {
       "id": "movie-lib-420d3c09",
       "title": "恶棍万和铁",
-      "synopsis": "洗版 首蓝 字幕来源字幕库 调试匹配 ◎译 名 恶棍万和铁/Jakoman and Tetsu ◎片 名 ジャコ萬と鉄 ◎年 代 1964 ◎产 地 日本 ◎类 别 剧情 ◎语 言 日语 ◎上映日期 1964-02-08 ◎IMDb 分 7.3/10 from 95 users ◎IMDb◎豆瓣 分 8.1/10 from",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-420d3c09.jpg"
     },
     {
       "id": "movie-lib-83caf1ba",
       "title": "快照",
-      "synopsis": "洗版 4KUHD原盘压制 字幕来源：搜游子 调试匹配 ◎译 名 快照/One More Minute ◎片 名 Snapshot ◎年 代 1979 ◎产 地 澳大利亚 ◎类 别 剧情/惊悚/恐怖 ◎语 言 英语 ◎IMDb 分 5.4/10 from 839 users ◎IMDb◎豆瓣 分 /10 from 0 users ◎",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-83caf1ba.jpg"
     },
     {
       "id": "movie-lib-5b7244fa",
       "title": "呢喃",
-      "synopsis": "呢喃 (1974) (卡洛斯·贝洛) (中文字幕) 废弃的农业社区Juchitepec及其居民的写照，他们在极端贫困的环境中挣扎求存。导演Rubén Gámez 聆听那些一无所有者的心声，让人回想起胡安·鲁尔福作品中的诗化世界。 翻译：lodine 源",
+      "synopsis": "废弃的农业社区Juchitepec及其居民的写照，他们在极端贫困的环境中挣扎求存。导演Rubén Gámez 聆听那些一无所有者的心声，让人回想起胡安·鲁尔福作品中的诗化世界",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-5b7244fa.jpg"
     },
     {
       "id": "movie-lib-3dd1e851",
@@ -13543,47 +13967,52 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3dd1e851.jpg"
     },
     {
       "id": "movie-lib-462cc604",
       "title": "蓝胡子",
-      "synopsis": "法国2013 趁人之危（凯瑟琳·布雷亚）中英双字 剧情梗概：法国女王布蕾雅（《蓝胡子》）的半自传，是她04年中风后的亲身经历，好看是伊莎贝雨蓓来演导演的化身，操控慾极强的她，在奋力复元身体和创作力的当儿，看到刚出狱的大骗子上电视，不知哪来的躁动，二话不说抓他来当新",
+      "synopsis": "法国女王布蕾雅（《蓝胡子》）的半自传，是她04年中风后的亲身经历，好看是伊莎贝雨蓓来演导演的化身，操控慾极强的她，在奋力复元身体和创作力的当儿，看到刚出狱的大骗子上电视，不知哪来的躁动，二话不说抓他来当新",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-462cc604.jpg"
     },
     {
       "id": "movie-lib-270a6f68",
       "title": "火蜥蜴男孩",
-      "synopsis": "火蜥蜴男孩 (2021) 翻译/压制：牛仔C麦 校对：小包纸 感谢：HaFilm8 源",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-270a6f68.jpg"
     },
     {
       "id": "movie-lib-2f0f12ad",
       "title": "茜云",
-      "synopsis": "茜云 (1967) (日本 筱田正浩&岩下志麻) 茜云 あかね雲 (1967) 昭和十二年。在深蓝色的能登海背景下，薄命却顽强求生的当地女子阿松与逃亡中的逃兵小杉之间，燃起了悲情的爱火。唯有那如血般赤红的晚霞以彩色画面插入，仿佛在象征二人的命运。 本片译者：高进 源 ，",
+      "synopsis": "昭和十二年。在深蓝色的能登海背景下，薄命却顽强求生的当地女子阿松与逃亡中的逃兵小杉之间，燃起了悲情的爱火。唯有那如血般赤红的晚霞以彩色画面插入，仿佛在象征二人的命运",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2f0f12ad.jpg"
     },
     {
       "id": "movie-lib-86870baf",
       "title": "夜之素颜",
-      "synopsis": "夜之素颜 (1958) (吉村公三郎&京町子&若尾文子) 夜之素颜 夜の素顔 (1958) 战争期间，菊影朱实在军事基地为士兵们跳舞服务，一次空袭后，若林中尉带着她逃向了丛林，就此逃过一难，此后，菊影前往东京著名的小村志乃那里拜师学艺，过了几年，已建成",
+      "synopsis": "战争期间，菊影朱实在军事基地为士兵们跳舞服务，一次空袭后，若林中尉带着她逃向了丛林，就此逃过一难，此后，菊影前往东京著名的小村志乃那里拜师学艺，过了几年，已建成",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-86870baf.jpg"
     },
     {
       "id": "movie-lib-eb5368b4",
@@ -13593,47 +14022,52 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-eb5368b4.jpg"
     },
     {
       "id": "movie-lib-1974-f62975df",
       "title": "法国1974年沉睡的人",
-      "synopsis": "法国1974年沉睡的人（伯纳德·奎桑）中字 剧情梗概：一个普通的年青学生打算在喧闹的城市中与世隔绝以体验一种最极简化的生活，随着时间的流逝，他的生活越来越单调，行为也越来越机械，然而他的内心却愈加能更清晰地观察这个世界，他每天不断的沉思和冥想自己就好像行走在巴黎",
+      "synopsis": "一个普通的年青学生打算在喧闹的城市中与世隔绝以体验一种最极简化的生活，随着时间的流逝，他的生活越来越单调，行为也越来越机械，然而他的内心却愈加能更清晰地观察这个世界，他每天不断的沉思和冥想自己就好像行走在巴黎",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-1974-f62975df.jpg"
     },
     {
       "id": "movie-lib-d2f5fa27",
       "title": "蝴蝶",
-      "synopsis": "蝴蝶 (2024) (第74届柏林电影节获奖短片) (中文字幕) 本片改编自法国传奇犹太裔游泳运动员Alfred Nakache的故事。主人公从小在父母和周围朋友的鼓励下开始了游泳，随后一步步赢得了全国大赛，并走上了奥运会的舞台，但在纳粹统治下因其身份而遭遇排",
+      "synopsis": "本片改编自法国传奇犹太裔游泳运动员Alfred Nakache的故事。主人公从小在父母和周围朋友的鼓励下开始了游泳，随后一步步赢得了全国大赛，并走上了奥运会的舞台，但在纳粹统治下因其身份而遭遇排",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d2f5fa27.jpg"
     },
     {
       "id": "movie-lib-a-place-without-fear-5509da77",
       "title": "A Place Without Fear",
-      "synopsis": "A Place Without Fear (2024) 这部影片通过非线性、抽象而超现实的叙事形式，跟随主人公穿梭于由实体与情感困境交织的迷宫中。故事发生的宅邸既是叙事场景，亦是心灵的隐喻空间。影片采用模拟与数字技术交融的创作手法：实体墙面绘画、数字渲染与虚拟形象、定格动画绘制、手稿",
+      "synopsis": "这部影片通过非线性、抽象而超现实的叙事形式，跟随主人公穿梭于由实体与情感困境交织的迷宫中。故事发生的宅邸既是叙事场景，亦是心灵的隐喻空间。影片采用模拟与数字技术交融的创作手法：实体墙面绘画、数字渲染与虚拟形象、定格动画绘制、手稿",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a-place-without-fear-5509da77.jpg"
     },
     {
       "id": "movie-lib-01f23182",
       "title": "林璎：强烈而清晰的洞察力",
-      "synopsis": "",
+      "synopsis": "莉莎啊莉莎，天空是灰色的 Liza, Liza, Skies Are Grey (2015) 16岁的米奇·麦迪森主演，导演特瑞·桑德斯为《林璎：强烈而清晰的洞察力》制片人。WEB 1080P，4.79G，英文字幕",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-01f23182.jpg"
     },
     {
       "id": "movie-lib-952d4712",
@@ -13643,27 +14077,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-952d4712.jpg"
     },
     {
       "id": "movie-lib-2607808e",
       "title": "朝やけの詩",
-      "synopsis": "1973 朝やけの詩 翻译：夙月 校队：艾千又 时间轴：夙月 压制：夙月 ◎译 名 朝霞的诗/朝霞之诗/Rise, Fair Sun ◎片 名 朝やけの詩 ◎年 代 1973 ◎产 地 日本 ◎类 别 剧情 ◎语 言 日语 ◎上映日期 1973-10-27(日本) ◎片 长 130分钟 ◎导",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": []
-    },
-    {
-      "id": "movie-lib-ee899d1d",
-      "title": "待绽蔷薇",
       "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2607808e.jpg"
+    },
+    {
+      "id": "movie-lib-ee899d1d",
+      "title": "待绽蔷薇",
+      "synopsis": "西恩·墨菲是一艘救援船的船长，莫瑞恩·爱普斯是船上救援小组的组长，他们带领的是救援行业里最出色的团队，他们的工作是登上一艘被遗弃的船，使它能够航行，并把船带回海岸，以此获得雇主的酬劳。这一次，雇佣他们的是发现那艘神秘大船的人，加拿大空军飞行员杰克·弗里曼。那艘船，正是四十年前失踪的安东尼亚号。根据海洋法，任何在公海发现的船只都归发现者所有，如果他有足够运气和技巧发现并把它拖回岸上。对救援队来说，这条豪华客轮是一笔很大的财产。就看他们有没有办法了。西恩带着他“北冰洋武士号”的船员，他的大副格里尔，技术师道奇，门德尔和桑托斯，和莫瑞恩一起，登上了这艘意大利客轮。船不再是当初的样子了。自然。除了岁月造成的痕迹外，怪异的事情也一桩接一桩地发生，比他们以前经历过的都要恐怖和致命。——这艘船并没有被遗弃。船员们的任务不再是获得财富，而是找到出当初这艘船上发生的真相，解开一切秘密，因为船上的神秘力量已经威胁到他们的生命。",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-ee899d1d.jpg"
     },
     {
       "id": "movie-lib-98d3be44",
@@ -13673,7 +14110,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-98d3be44.jpg"
     },
     {
       "id": "movie-lib-d52f52e4",
@@ -13683,27 +14121,30 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-d52f52e4.jpg"
     },
     {
       "id": "movie-lib-39878be6",
       "title": "名利场",
-      "synopsis": "",
+      "synopsis": "荧屏在发光 I Saw the TV Glow (2024) 《名利场》年度最佳电影第一名，Film Stage年度五十佳第一名。蓝光1080P，11.24G，官方中字",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-39878be6.jpg"
     },
     {
       "id": "movie-lib-c24e91e7",
       "title": "八小时不是一日",
-      "synopsis": "",
+      "synopsis": "八小时不是一日 Acht Stunden sind kein Tag (1972) 豆瓣9.0分，赖纳·维尔纳·法斯宾德导演作品。蓝光1080P，64.80G。外挂中文字幕取自SubHD",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-c24e91e7.jpg"
     },
     {
       "id": "movie-lib-a3dd3bf7",
@@ -13713,7 +14154,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a3dd3bf7.jpg"
     },
     {
       "id": "movie-lib-45f7afe9",
@@ -13723,7 +14165,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-45f7afe9.jpg"
     },
     {
       "id": "movie-lib-0a60269f",
@@ -13733,7 +14176,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-0a60269f.jpg"
     },
     {
       "id": "movie-lib-7dbc687d",
@@ -13743,7 +14187,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7dbc687d.jpg"
     },
     {
       "id": "movie-lib-f06b5397",
@@ -13753,7 +14198,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-f06b5397.jpg"
     },
     {
       "id": "movie-lib-a1c046cf",
@@ -13763,7 +14209,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a1c046cf.jpg"
     },
     {
       "id": "movie-lib-3afa9fbc",
@@ -13773,17 +14220,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-3afa9fbc.jpg"
     },
     {
       "id": "movie-lib-b56ff863",
       "title": "雏菊",
-      "synopsis": "",
+      "synopsis": "凯瑟琳上校（海伦·米伦 Helen Mirren 饰）率英国情报单位追捕一名女性恐怖分子长达六年，经由美军加入高空监视行动，好不容易在秘密基地找到疑似她的身影，特种部队准备活捉她时，高空侦查人员却意外发现该名恐怖分子正与其他人密谋自杀炸弹攻击，为了防止伤害，凯瑟琳下令轰炸秘密基地将敌人歼灭。当无人战斗机的驾驶员史蒂夫（亚伦·保尔 Aaron Paul 饰）瞄准目标后，却发现这个“秘密基地”竟然是普通的民居，而一名女孩更是跑进他的攻击范围玩耍，原本单纯的跨国逮捕行动瞬间变成复杂难解的反恐任务。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-b56ff863.jpg"
     },
     {
       "id": "movie-lib-79044bb4",
@@ -13793,17 +14242,19 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-79044bb4.jpg"
     },
     {
       "id": "movie-lib-7a564c03",
       "title": "棉花绽放的日子",
-      "synopsis": "《棉花绽放的日子》（2024）中文字幕 “我们，再次绽放吧。” 感谢 @小玩剧 翻译制作 感谢17位伙伴的倾情支持 🔗自取~",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-7a564c03.jpg"
     },
     {
       "id": "movie-lib-6a8801bd",
@@ -13813,7 +14264,8 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-6a8801bd.jpg"
     },
     {
       "id": "movie-douban-36392039",
@@ -13855,7 +14307,7 @@
     {
       "id": "movie-lib-4-6be686a6",
       "title": "复仇者联盟4：终局之战",
-      "synopsis": "",
+      "synopsis": "影片讲述了来自三个不同宇宙的英雄面对前所未有的生存威胁，跨宇宙集结再掀对决的传奇故事。",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -13924,17 +14376,18 @@
     {
       "id": "movie-lib-24-3bb5c394",
       "title": "编号24",
-      "synopsis": "",
+      "synopsis": "米奇·巴恩斯（罗伯特·帕丁森 饰）在地球一事无成，无奈下加入星际殖民计划，任职“消耗体”，从此开启了可以反复去世又不断重生、高危工作繁多望不到头的“宇宙牛马”死去活来打工记。某次，第17号米奇从又一危险任务死里逃生，回家后却发现自己已经被米奇18号取代了位置，一场啼笑皆非的科幻冒险黑色喜剧就此上演。 影片改编自爱德华·阿什顿的科幻小说《米奇7号》。",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-24-3bb5c394.jpg"
     },
     {
       "id": "movie-lib-5f23cb4f",
       "title": "美丽的自由",
-      "synopsis": "1983 美丽的自由 法语听译（法国 帕斯卡尔·卡内） “一部有些被遗忘的法国青春片，还能看到年轻时的朱丽叶·比诺什。” ★ 入选1983年戛纳电影节“法国电影展望”单元 导演帕斯卡尔·卡内曾于1967年至1981年间为法国《电影手册》杂志撰稿，后来转向电影创作",
+      "synopsis": "“一部有些被遗忘的法国青春片，还能看到年轻时的朱丽叶·比诺什。” ★ 入选1983年戛纳电影节“法国电影展望”单元 导演帕斯卡尔·卡内曾于1967年至1981年间为法国《电影手册》杂志撰稿，后来转向电影创作",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -13944,7 +14397,7 @@
     {
       "id": "movie-lib-17b7e8fd",
       "title": "影集/惊悚",
-      "synopsis": "爱情是狗娘 Amores Perros 2000 肥猫推荐指数：4.4/5 推荐理由： 惊艳的导演首作，三个故事串一起，虽然长达150分钟，但节奏紧还不散。 （而且我还做了一整周[捂嘴哭]） 剧情简介： 三个与狗有关的故事，三段令人唏嘘的人生。 （其他有剧透） 字幕来源：R3DVD 西语字幕：",
+      "synopsis": "三个与狗有关的故事，三段令人唏嘘的人生。",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -13991,7 +14444,7 @@
     {
       "id": "movie-lib-2b659b61",
       "title": "今日上线",
-      "synopsis": "2026 余命一年买男人 官方中字 （日本 风间太树） 改编自吉川都里子的同名原著小说。从72万日圆的契约开始，展开一段对抗命运的成人故事，过程充满出乎意料的发展…… 40岁单身女子片仓唯（柴崎幸 饰）热衷于省钱，刻意避开所有她觉得不划算的事物，连恋爱和结婚也",
+      "synopsis": "改编自吉川都里子的同名原著小说。从72万日圆的契约开始，展开一段对抗命运的成人故事，过程充满出乎意料的发展…… 40岁单身女子片仓唯（柴崎幸 饰）热衷于省钱，刻意避开所有她觉得不划算的事物，连恋爱和结婚",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14009,12 +14462,13 @@
         "Taiwan"
       ],
       "streaming": [],
-      "year": 1989
+      "year": 1989,
+      "poster": "/posters/movie-lib-4k-a162a87b.jpg"
     },
     {
       "id": "movie-lib-45798a11",
       "title": "法国动画短片",
-      "synopsis": "2024 敢于创造奇迹 内封中字 融合黑帮电影与舞厅美学，讲述为了向身为黑帮老大的父亲证明自己的能力，亚历山德罗带着朋友乔决定抢劫一家酒吧。两人闯入后，却发现这里是一家变装皇后表演酒吧。原本计划好的抢劫，因为一场意外的演出彻底偏离了方向。 源",
+      "synopsis": "融合黑帮电影与舞厅美学，讲述为了向身为黑帮老大的父亲证明自己的能力，亚历山德罗带着朋友乔决定抢劫一家酒吧。两人闯入后，却发现这里是一家变装皇后表演酒吧。原本计划好的抢劫，因为一场意外的演出彻底偏离了方向",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14024,7 +14478,7 @@
     {
       "id": "movie-lib-d526da3e",
       "title": "影集/恐怖",
-      "synopsis": "人皮客栈1+2 Hostel Part I&II 2005-2007 肥猫推荐指数：3.7/5 推荐理由： 一个真真实实冲击到了斯洛伐克旅游业的电影系列（即使是在挪威拍的），还有昆汀背书，给电影做执行制片，很难想不到伊莱·罗斯拍的有多自由[doge] （而且这次在朋友的建议下改了个压制参数，解决了4K",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14034,27 +14488,29 @@
     {
       "id": "movie-lib-2ced98cb",
       "title": "悬而未决的一夜",
-      "synopsis": "「自译 」 展映 【悬而未决的一夜 (Quem se move)】(2025) 丨JP-372，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 里斯本的夜晚，弥漫着蕾妮的炽烈气息——这位处境艰难的巴西女孩暂居于此，深",
+      "synopsis": "里斯本的夜晚，弥漫着蕾妮的炽烈气息——这位处境艰难的巴西女孩暂居于此，深",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2ced98cb.jpg"
     },
     {
       "id": "movie-lib-2de9b97a",
-      "title": "结局 Upshot)",
-      "synopsis": "「自译 」 获奖巴勒斯坦 【结局 Upshot)】(2024) 丨JP-371，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 在将来的某个地方，一对隐居山谷的老夫妇除了干干活儿便是念叨着他们的五个孩子，谁打",
+      "title": "结局",
+      "synopsis": "在将来的某个地方，一对隐居山谷的老夫妇除了干干活儿便是念叨着他们的五个孩子，谁打",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-2de9b97a.jpg"
     },
     {
       "id": "movie-lib-8dffeab5",
       "title": "诱惑的罪",
-      "synopsis": "「自译 」高分惊悚短片 【诱惑的罪 (Into Temptation)】(2021) 丨JP-364，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 童年的经历让少年的心理产生了重大创伤，而面对近在眼前的那个始作俑者，原本应该出现的复仇戏码却突然变",
+      "synopsis": "童年的经历让少年的心理产生了重大创伤，而面对近在眼前的那个始作俑者，原本应该出现的复仇戏码却突然变",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14064,7 +14520,7 @@
     {
       "id": "movie-lib-e1a5d810",
       "title": "抖森新片",
-      "synopsis": "《登峰传奇：丹增诺盖 Tenzing》（2026） 外挂中字，抖森最新力作🎬 片名 登峰传奇：丹增诺盖 原名 Tenzing 又名 登峰传奇：丹增·诺尔盖 / 丹增 导演 詹妮弗·皮多姆 编剧 詹妮弗·皮多姆 / 卢克·戴维斯 主演 更登彭措 / 汤姆·希德勒斯顿 / 威廉·达福 / 凯特芮娜·巴尔夫 / Tenzin Jigmey / Umesh Tama",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14074,7 +14530,7 @@
     {
       "id": "movie-lib-827f167b",
       "title": "罗泓轸新作",
-      "synopsis": "《希望 HOPE》（2026） 该片入围第79届戛纳电影节主竞赛单元 片名 希望 原名 HOPE 又名 호프 / 希望：末日血战(台) / HOPE：逆袭希望港(港) / 湖浦港 导演 罗泓轸 编剧 罗泓轸 主演 黄政民 / 赵寅成 / 郑好娟 / 迈克尔·法斯宾德 / 艾丽西亚·维坎德 / 泰勒·拉塞尔 / 卡梅隆·布莱顿 /",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14084,40 +14540,23 @@
     {
       "id": "movie-lib-ceeb2edb",
       "title": "苍蝇",
-      "synopsis": "「自译 」第76届 主竞赛单元金熊奖提名影片【苍蝇 (Moscas)】(2026) 丨JP-362，翻译&校对&后期&压制：華堅馮力士。 黑白喜剧剧情片，墨西哥导演费南多·伊姆贝克自编自导，原创中字。 奥尔加生活在一栋庞大的公寓楼里，过着",
+      "synopsis": "奥尔加生活在一栋庞大的公寓楼里，过着",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-ceeb2edb.jpg"
     },
     {
       "id": "movie-lib-a569bcd7",
       "title": "稀有佳片",
-      "synopsis": "1986 给仙女的毒药 中字 - 奇幻暗黑童影 墨西哥小女孩维罗妮卡沉迷于女巫传说，并坚信自己拥有魔法力量。她向同学弗拉维娅讲述关于女巫的故事，两人成为朋友后，维罗妮卡逐渐将这些幻想带入现实。一场原本属于孩子的想象游戏，开始变得越来越诡异。 源",
+      "synopsis": "墨西哥小女孩维罗妮卡沉迷于女巫传说，并坚信自己拥有魔法力量。她向同学弗拉维娅讲述关于女巫的故事，两人成为朋友后，维罗妮卡逐渐将这些幻想带入现实。一场原本属于孩子的想象游戏，开始变得越来越诡异",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
       "streaming": []
-    },
-    {
-      "id": "movie-lib-f4c8ac50",
-      "title": "拍得不错",
-      "synopsis": "由五个单元故事组成的GOOD TAKE，是香港电影新一代导演的创新作品，包括导演曾国祥《水泥》，讲述警员9413（周柏豪）前往报案地点查案，最后只留下电话铃声却不见其人，令人毛骨悚然；导演黄智亨的《囍宴》，一个小孩跟着跟爸爸（张兆辉饰）一起前赴妈妈新婚囍宴的故事，童真与成年人的无奈都尽在心头；导演黄进的《Good Take》，透过甘草演员泰勒（卢海鹏饰）的生活是向资深电影从业员致敬的故事；导演杨龙澄的《不一定》，以型格对比色彩重构暴力血腥镜头；导演黄精甫的《吓鬼》，Charlene（蔡卓妍饰）挑战鬼屋一夜游，遇上中国僵尸、长发贞子和辫子姑娘，过程又惊又笑！五个故事各自有着不同风格及不同戏味！",
-      "directors": [],
-      "cast": [],
-      "genres": [
-        "喜剧",
-        "剧情",
-        "恐怖"
-      ],
-      "country": [
-        "Hong Kong",
-        "Macao"
-      ],
-      "streaming": [],
-      "year": 2016
     },
     {
       "id": "movie-lib-a5bf5db6",
@@ -14132,17 +14571,18 @@
     {
       "id": "movie-lib-44e9a395",
       "title": "让娜·迪尔曼",
-      "synopsis": "每日电影分享（最新BFI蓝光原盘） 让娜·迪尔曼（比利时 香特尔·阿克曼） Jeanne Dielman, 23 Quai du Commerce, 1080 Bruxelles (1975) 剧情简介： 影片内容用一句话就可以概括：一个中年寡妇三天的日常生活（影片其实是从第一天下午到第三天的下午，仔细算下来也就两天多一点）",
+      "synopsis": "影片内容用一句话就可以概括：一个中年寡妇三天的日常生活（影片其实是从第一天下午到第三天的下午，仔细算下来也就两天多一点）",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-44e9a395.jpg"
     },
     {
       "id": "movie-lib-8e6593a0",
       "title": "向流星许愿的我们",
-      "synopsis": "片名 向流星许愿的我们 原名 向流星許願的我們 又名 Wishing Upon The Shooting Star 导演 姜瑞智 编剧 郑涵文 / 黃詩婷 / 王慈華 / 陳昱昊 主演 初孟轩 / 钟岳轩 / 余杰恩 / 各务孝太 / 李李仁 / 邱凯伟 / 曹兰 / 陳彥旭 / 郭大睿 / 方语昕 / 吴岳擎 / 连晨翔 / 余晋 / 林子闳 播出 LINE",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14157,12 +14597,13 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-a6e9486f.jpg"
     },
     {
       "id": "movie-lib-045-6e7fb663",
       "title": "惨绿少年",
-      "synopsis": "惨绿少年 (1948) (美国 约瑟夫·罗西) 战争孤儿彼得，经过小镇上警察的帮助和一个退休的演员住在一起。 有天，他看到了战争海报上的孤儿照片，让他感到深切的触动，认为自己也可能是这些战争孤儿中的一员。被这种念头折磨着，他的头发一夜之间变成了",
+      "synopsis": "战争孤儿彼得，经过小镇上警察的帮助和一个退休的演员住在一起。 有天，他看到了战争海报上的孤儿照片，让他感到深切的触动，认为自己也可能是这些战争孤儿中的一员。被这种念头折磨着，他的头发一夜之间变成了",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14172,17 +14613,18 @@
     {
       "id": "movie-lib-412b814f",
       "title": "我，许可",
-      "synopsis": "我，许可 2026 4KHDR 60帧 杜比视界",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": []
+      "streaming": [],
+      "poster": "/posters/movie-lib-412b814f.jpg"
     },
     {
       "id": "movie-lib-043-16ef81fd",
       "title": "审判",
-      "synopsis": "审判 (1970) (匈牙利 费伦茨·古萨) 1514年，农民起义失败，多萨被捕。韦尔伯奇试图让这位身陷囹圄的农民领袖否认革命，并以起义者的性命作为交换条件。在审讯间隙，多萨的回忆如潮水般涌现——起义中的每场战斗，他与牧师洛林茨关于革命道路的激辩",
+      "synopsis": "1514年，农民起义失败，多萨被捕。韦尔伯奇试图让这位身陷囹圄的农民领袖否认革命，并以起义者的性命作为交换条件。在审讯间隙，多萨的回忆如潮水般涌现——起义中的每场战斗，他与牧师洛林茨关于革命道路的激辩",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14192,7 +14634,7 @@
     {
       "id": "movie-lib-1729f61b",
       "title": "敌",
-      "synopsis": "片名 敌 原名 敵 又名 Teki Cometh / 生之敌(台/港) 导演 吉田大八 编剧 吉田大八 / 筒井康隆 主演 长塚京三 / 泷内公美 / 黑泽明日香 / 河合优实 / 松尾谕 / 松尾贵史 / 加藤信介 / 中岛步 / 高畑遊 / 二瓶鲛一 / 高桥洋 / 唯野未步子 / 户田昌宏 / 松永大辅 上映 2024-10-31(东京国际",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14202,7 +14644,7 @@
     {
       "id": "movie-lib-afcac5ca",
       "title": "性梦爱三部曲：梦",
-      "synopsis": "片名 性梦爱三部曲：梦 原名 Drømmer 又名 性爱梦之做梦(港) / 同夢奇緣之夢(港) / Sex Dreams Love Trilogy: Dreams / Drømmer (Sex Drømmer Kjærlighet) / Dreams 导演 达格·约翰·豪格鲁德 编剧 达格·约翰·豪格鲁德 主演 艾拉·奥弗比 / 安妮·达尔·托普 / 塞罗姆·埃内图 / 英格丽德·",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14212,7 +14654,7 @@
     {
       "id": "movie-lib-cf6b1a3e",
       "title": "无赦之仇",
-      "synopsis": "🔗： 片名 无赦之仇 原名 광장 又名 广场 / Mercy For None / Square 导演 崔成恩 编剧 吴世亨 / 金均泰 主演 苏志燮 / 许峻豪 / 车胜元 / 李浚赫 / 安吉江 / 孔明 / 秋泳愚 / 李凡秀 / 赵汉哲 / 崔元英 / 安世镐 播出 Netflix 首播 2025-06-06(韩国) 类型 动作 / 惊悚 / 犯罪",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14222,7 +14664,7 @@
     {
       "id": "movie-lib-bdb6d7a4",
       "title": "冥婚红包",
-      "synopsis": "片名 冥婚红包 原名 ซองแดงแต่งผี 又名 关于我和鬼变成家人的那封利是(港) / 冥婚闹泰大(台) / 关于我和鬼变成家人的那件事(泰国版) / 红包鬼魂 / 红包 / Marry My Dead Body / Red Envelope, Marry a Ghost / The Red Envelope 导演 查亚诺普·布恩帕拉科布 编剧 查亚诺普·布",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14232,7 +14674,7 @@
     {
       "id": "movie-lib-28-32dea43c",
       "title": "惊变28年",
-      "synopsis": "片名 惊变28年 原名 28 Years Later 又名 28年后(港) / 28年毁灭倒数(台) 导演 丹尼·博伊尔 编剧 亚历克斯·加兰 主演 朱迪·科默 / 阿尔菲·威廉姆斯 / 亚伦·泰勒-约翰逊 / 拉尔夫·费因斯 / 杰克·奥康奈尔 / 齐·刘易斯-帕里 / 艾德文·瑞丁 / 克里斯托弗·富尔福德 / 斯特拉·古奈特 / 艾琳·凯",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14242,7 +14684,7 @@
     {
       "id": "movie-lib-033-3d23831a",
       "title": "小薇拉",
-      "synopsis": "小薇拉 (1988) (苏联 瓦西里·皮楚尔) 小维拉出身于工人家庭，中学毕业后因成绩不佳未能上大学。由于父母脾气暴躁，经常争吵，他们对整日游手好闲的小维拉十分不满，因此决定让在莫斯科工作的哥哥维克多回家对她进行教育。为了打发时间，小维拉打扮",
+      "synopsis": "小维拉出身于工人家庭，中学毕业后因成绩不佳未能上大学。由于父母脾气暴躁，经常争吵，他们对整日游手好闲的小维拉十分不满，因此决定让在莫斯科工作的哥哥维克多回家对她进行教育。为了打发时间，小维拉打扮",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14252,7 +14694,7 @@
     {
       "id": "movie-lib-022-ea0a8535",
       "title": "海之花",
-      "synopsis": "海之花 (1986) (葡萄牙 约阿·凯撒·蒙泰罗) 炎热的夏日, 一个罗马的寡妇 Laura Rossellini 在阿尔加维(Algarve)海滩过暑. 一天她发现一个躺在橡皮筏里的受伤的男子 Robert 被冲到了海边. 她把他带回了家, 当他苏醒后, 慢慢对她讲述了自己的故事, 他们",
+      "synopsis": "炎热的夏日, 一个罗马的寡妇 Laura Rossellini 在阿尔加维(Algarve)海滩过暑. 一天她发现一个躺在橡皮筏里的受伤的男子 Robert 被冲到了海边. 她把他带回了家, 当他苏醒后, 慢慢对她讲述了自己的故事, 他们",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14262,7 +14704,7 @@
     {
       "id": "movie-lib-44da6bbc",
       "title": "日本",
-      "synopsis": "2006 泪光闪闪 涙そうそう【封装台配国语.简繁中字】 ◎片 名 涙そうそう ◎年 代 2006 ◎产 地 日本 ◎类 别 剧情/爱情 ◎语 言 日语 ◎上映日期 2006-09-30(日本) ◎片 长 118 分钟(日本) ◎导 演 土井裕泰 Nobuhiro Doi ◎编 剧 吉田纪子 Noriko Yoshida",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14272,7 +14714,7 @@
     {
       "id": "movie-lib-021-b72be8c9",
       "title": "土炕上的木凳",
-      "synopsis": "土炕上的木凳 (1972) (苏联 瓦西里·舒克申) 这是一个关于西伯利亚拖拉机司机伊万·拉斯托尔古耶夫（瓦西里·舒克申饰）与妻子（莉季娅·费奥多谢耶娃-舒克申娜饰）前往黑海度假村旅行、首次到访莫斯科的悲喜故事。 影片以近乎纪录片的手法拍摄乡村生活",
+      "synopsis": "这是一个关于西伯利亚拖拉机司机伊万·拉斯托尔古耶夫（瓦西里·舒克申饰）与妻子（莉季娅·费奥多谢耶娃-舒克申娜饰）前往黑海度假村旅行、首次到访莫斯科的悲喜故事。 影片以近乎纪录片的手法拍摄乡村生活",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14282,7 +14724,7 @@
     {
       "id": "movie-lib-013-a127744c",
       "title": "啄木鸟不会得头痛",
-      "synopsis": "啄木鸟不会得头痛 (苏联 蒂娜拉·阿萨诺娃) 这是关于七年级学生谢瓦·穆欣的故事。他在学校成绩并不突出，大家都叫他“苍蝇”，而他确实也长得像只苍蝇，其貌不扬，头发蓬乱。但是他却怀着炽热的梦想，渴望成为一名鼓手。他整日敲打着不知道用什么破",
+      "synopsis": "这是关于七年级学生谢瓦·穆欣的故事。他在学校成绩并不突出，大家都叫他“苍蝇”，而他确实也长得像只苍蝇，其貌不扬，头发蓬乱。但是他却怀着炽热的梦想，渴望成为一名鼓手。他整日敲打着不知道用什么破",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14292,7 +14734,7 @@
     {
       "id": "movie-lib-002-c3430644",
       "title": "影世绘短片计划#002",
-      "synopsis": "A Place Without Fear (2024) 这部影片通过非线性、抽象而超现实的叙事形式，跟随主人公穿梭于由实体与情感困境交织的迷宫中。故事发生的宅邸既是叙事场景，亦是心灵的隐喻空间。影片采用模拟与数字技术交融的创作手法：实体墙面绘画、数字渲染与虚拟形象、定格动画绘制、手稿",
+      "synopsis": "这部影片通过非线性、抽象而超现实的叙事形式，跟随主人公穿梭于由实体与情感困境交织的迷宫中。故事发生的宅邸既是叙事场景，亦是心灵的隐喻空间。影片采用模拟与数字技术交融的创作手法：实体墙面绘画、数字渲染与虚拟形象、定格动画绘制、手稿",
       "directors": [],
       "cast": [],
       "genres": [],
@@ -14302,12 +14744,117 @@
     {
       "id": "movie-lib-27-32e90043",
       "title": "朝霞的诗",
-      "synopsis": "1973 朝やけの詩 翻译：夙月 校队：艾千又 时间轴：夙月 压制：夙月 ◎译 名 朝霞的诗/朝霞之诗/Rise, Fair Sun ◎片 名 朝やけの詩 ◎年 代 1973 ◎产 地 日本 ◎类 别 剧情 ◎语 言 日语 ◎上映日期 1973-10-27(日本) ◎片 长 130分钟 ◎导",
+      "synopsis": "",
       "directors": [],
       "cast": [],
       "genres": [],
       "country": [],
       "streaming": []
+    },
+    {
+      "id": "movie-lib-303b851a",
+      "title": "夜王 剪辑加长版",
+      "synopsis": "尖东“夜场传奇”欢哥（黄子华 饰）万万没想到，中年最大危机是被收购，空降新上司竟是自己的霸道前妻V姐（郑秀文 饰）。前妻变上司，夜场秒变修罗场，欢哥和团队成员为保饭碗，花招频出，却发现背后是更大的资本收割棋局。夜场灭灯在即，昔日冤家从“互怼”变“盟友”，与东日仝人使出浑身离谱解数，誓与资本硬杠到底！一场爆笑逆袭之战，即将开打......",
+      "directors": [
+        "吴炜伦"
+      ],
+      "cast": [
+        "黄子华",
+        "郑秀文",
+        "王丹妮",
+        "廖子妤",
+        "杨伟伦",
+        "谢君豪",
+        "卢镇业",
+        "何启华",
+        "杨偲泳",
+        "谭旻萱",
+        "李芯駖",
+        "林熙彤",
+        "邓丽英",
+        "蔡蕙琪",
+        "黄洁琪",
+        "赵君瑜",
+        "王紫影",
+        "黎纪君",
+        "董玮",
+        "甄懋强",
+        "许素莹",
+        "张可坚",
+        "徐浩昌",
+        "陈献略",
+        "邱颂伟",
+        "苏民峰",
+        "麦子云",
+        "廖颖琛"
+      ],
+      "genres": [],
+      "country": [
+        "中国大陆",
+        "中国香港"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-lib-303b851a.jpg"
+    },
+    {
+      "id": "movie-lib-5df1b30e",
+      "title": "水泥",
+      "synopsis": "由五个单元故事组成的GOOD TAKE，是香港电影新一代导演的创新作品，包括导演曾国祥《水泥》，讲述警员9413（周柏豪）前往报案地点查案，最后只留下电话铃声却不见其人，令人毛骨悚然；导演黄智亨的《囍宴》，一个小孩跟着跟爸爸（张兆辉饰）一起前赴妈妈新婚囍宴的故事，童真与成年人的无奈都尽在心头；导演黄进的《Good Take》，透过甘草演员泰勒（卢海鹏饰）的生活是向资深电影从业员致敬的故事；导演杨龙澄的《不一定》，以型格对比色彩重构暴力血腥镜头；导演黄精甫的《吓鬼》，Charlene（蔡卓妍饰）挑战鬼屋一夜游，遇上中国僵尸、长发贞子和辫子姑娘，过程又惊又笑！五个故事各自有着不同风格及不同戏味！",
+      "directors": [],
+      "cast": [],
+      "genres": [
+        "喜剧",
+        "剧情",
+        "恐怖"
+      ],
+      "country": [
+        "Hong Kong",
+        "Macao"
+      ],
+      "streaming": [],
+      "year": 2016,
+      "poster": "/posters/movie-lib-5df1b30e.jpg"
+    },
+    {
+      "id": "movie-lib-7ff2d2c5",
+      "title": "鬼灭之刃：无限城篇",
+      "synopsis": "为了让变成鬼的妹妹祢豆子重新变回人类，灶门炭治郎加入了猎鬼组织“鬼杀队”，与同伴我妻善逸、嘴平伊之助一同对抗各类恶鬼，在成长的过程中彼此间的友情与羁绊也日益加深。此后，炭治郎与“鬼杀队”中最高级别的剑士“柱”们数次并肩作战。为备战即将到来的决战，炭治郎正与队员们一同挑战由“柱”们主持的联合强化训练时，鬼舞辻无惨突然现身于产屋敷宅邸。炭治郎与众“柱”虽为解救身处危机的主公大人而火速赶到，却遭无惨之手打入了一个神秘空间。炭治郎等人坠落之处，正是鬼的大本营“无限城”——“鬼杀队”与“鬼”的决战，就此拉开序幕。",
+      "directors": [
+        "近藤光",
+        "外崎春雄"
+      ],
+      "cast": [
+        "花江夏树",
+        "鬼头明里",
+        "下野纮",
+        "松冈祯丞",
+        "上田丽奈",
+        "冈本信彦",
+        "樱井孝宏",
+        "小西克幸",
+        "河西健吾",
+        "早见沙织",
+        "花泽香菜",
+        "铃村健一",
+        "关智一",
+        "杉田智和",
+        "宫野真守",
+        "石田彰",
+        "细谷佳正"
+      ],
+      "genres": [
+        "动作",
+        "动画",
+        "奇幻",
+        "冒险"
+      ],
+      "country": [
+        "日本"
+      ],
+      "streaming": [],
+      "year": 2025,
+      "poster": "/posters/movie-lib-7ff2d2c5.jpg"
     }
   ],
   "ceremonies": []

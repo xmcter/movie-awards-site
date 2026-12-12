@@ -147,14 +147,248 @@ export function cleanReleaseTitle(title: string, directors: string[] = []): stri
   return t.replace(/[:：\s]+$/g, "").replace(/\s+/g, " ").trim();
 }
 
-/** 资源说明不是剧情：去掉「自压…最新」前缀；整段都是压制参数或演职员表时不展示。 */
+const CN_FEST_BULLET_RE =
+  /^(?:★\s*(?:第?\d+届|\d{4}年?|入选)[^★。！？“"《\n]{2,55}?(?:最佳\S+|(?:动画类短片\s*)?(?:评审?|评委)?团大?奖(?:\s+世界)?|剧作家和作曲家协会奖|银海豚奖|特别奖|提名|获奖|世界首映|首映)(?=\s|$|★)\s*)+/;
+
+/** 微博/资源站简介常混入字幕组署名、压制参数、随机荐片尾巴与演职员表；剥离包装保留真剧情，无剧情则清空。 */
 export function cleanReleaseSynopsis(text: string): string {
-  let s = (text || "").replace(/\uFFFC/g, "").trim();
+  const raw = (text || "").replace(/[\uFFFC\u200B]/g, "").trim();
+  if (!raw) return "";
+
+  if (
+    /本微博不发布任何电影资源|汉化[0-9一二三四五六七八九十百千万]+周年纪念日|作者\s*[:：].{0,40}垮\s*[:：]?$|^这是.{0,12}(?:翻译计划|合集).{0,80}(?:公众号|永久封禁|更新计划)|^(?:导演)?合集\s*\d+部(?=\s|$)|拿走点的赞|球球了|快来见识下反向爆火的电影|\bTC版\b|^客串\s*第.{1,4}集\s*献唱|^(?:方便下载传到网盘了|补发\s*[&＆]\s*新增[^：:]*|链接)[:：]?$|^.{1,40}电影节最新纪录\s*$/i.test(
+      raw,
+    )
+  ) {
+    return "";
+  }
+  if (/^[^。！？.!?]{1,40}\s+\S{2,20}主演(?:台剧|日剧|韩剧|美剧|港剧|英剧|电影)$/.test(raw)) {
+    return "";
+  }
+  if (raw.includes("推荐指数") && !/(?:剧情简介|剧情梗概)\s*[:：]/.test(raw)) {
+    return "";
+  }
+
+  let s = raw.replace(/\s+/g, " ").trim();
+  let hadShareWrapper = false;
+
+  const withoutEmojis = s.replace(/\[(?:doge|期待|捂嘴哭|努力|苦涩|偷笑|允悲|泪|awsl)\]/g, "").trim();
+  if (withoutEmojis !== s) {
+    s = withoutEmojis;
+    hadShareWrapper = true;
+  }
+
+  const mPlot = /(?:剧情简介|剧情梗概)\s*[:：]\s*/.exec(s);
+  if (mPlot) {
+    s = s.slice(mPlot.index + mPlot[0].length).trim();
+    hadShareWrapper = true;
+  } else {
+    const mBrief =
+      /^.{1,100}?(?:4K|HDR|杜比|蓝光|中英|中字|双字|内嵌|内封|外挂|主演\s*[:：]).{0,60}?\s简介\s*[:：]\s*/i.exec(
+        s,
+      );
+    if (mBrief) {
+      s = s.slice(mBrief[0].length).trim();
+      hadShareWrapper = true;
+    }
+  }
+
+  const beforePrefix = s;
+  s = s
+    .replace(/^[✈️🌊🔥🎬🔗*]+\s*/u, "")
+    .replace(/^【\s*🔗\s*[:：]?\s*/, "")
+    .replace(/^(?:【[^】]*】\s*)+/, (m) =>
+      m.includes("导言") || m.includes("\\") || m.includes("每日") ? "" : m,
+    )
+    .trim();
+  if (s !== beforePrefix) hadShareWrapper = true;
+
+  if (/^「自译[^」]*」/.test(s)) {
+    hadShareWrapper = true;
+    const mJp = /(?:丨|\|)\s*JP-\d+\s*[，,。.\s]*/.exec(s);
+    s = mJp ? s.slice(mJp.index + mJp[0].length).trim() : s.replace(/^「自译[^」]*」\s*/, "").trim();
+  }
+
+  for (;;) {
+    const next = s
+      .replace(
+        /^(?:本片)?(?:(?:翻译|校对|校队|后期|压制|时间轴|字幕)(?:\s*[&/&、]\s*)?)+\s*[:：]\s*\S+(?:[，,。.\s]+)?/,
+        "",
+      )
+      .trim();
+    if (next === s) break;
+    s = next;
+    hadShareWrapper = true;
+  }
+
+  if (hadShareWrapper) {
+    s = s
+      .replace(/^[^。！？]{0,60}(?:原创中(?:英双)?字|中英双字|中法双字|中德双字)[。，,\s]*/, "")
+      .trim();
+  }
+
+  const isMetaBlock =
+    /^洗版(?=\s|$)/.test(s) ||
+    /(?:^|\s)◎\s*(?:译\s*名|片\s*名)/.test(s) ||
+    /(?:^|\s)片名\s+\S+.*?(?:原名|又名|导演)/.test(s) ||
+    (/导演\s*[:：]/.test(s) && /(?:编剧|主演|类型|制片国家|上映日期)\s*[:：]/.test(s));
+  if (isMetaBlock) {
+    hadShareWrapper = true;
+    const mImdb = /IMDb\s*[:：]?\s*tt\d+\s*/i.exec(s);
+    if (mImdb && s.slice(mImdb.index + mImdb[0].length).trim().length >= 8) {
+      s = s.slice(mImdb.index + mImdb[0].length).trim();
+    } else if (s.includes("该字幕由") && /主要演员\s*[:：]/.test(s)) {
+      const mCast = /主要演员\s*[:：].*?(?=\s[\u4e00-\u9fff]{2,}[，,])/.exec(s);
+      if (!mCast) return "";
+      s = s.slice(mCast.index + mCast[0].length).trim();
+    } else {
+      return "";
+    }
+  }
+
+  if (/^.{1,80}?\s超清\s+(?:自压|中英)/.test(s)) return "";
+
+  const beforeRelease = s;
+  s = s
+    .replace(
+      /^.{1,90}?\s+(?:蓝光)?(?:自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字)|内封官中)(?=\s|$|[，,。.])(?:\s+(?:[\u4e00-\u9fffA-Za-z0-9·、]+?(?:主演|出品|最新[\u4e00-\u9fff]*|展映[\u4e00-\u9fff]*|剧情片|喜剧|惊悚|战争片|恐怖片|爱情喜剧|纪录片?))){0,6}(?:\s+(?:提名|获得)?第?\d+届[^。！？]{2,60}?(?:长片水晶奖|水晶奖|金摄影机奖|金熊奖|金狮奖|金棕榈|最佳\S+|大奖|奖|单元(?!\S*奖)))*\s*/,
+      "",
+    )
+    .trim()
+    .replace(/^.{1,150}?\s+(?:蓝光)?自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字)\s*/, "")
+    .trim();
+  if (s !== beforeRelease) hadShareWrapper = true;
+
+  for (;;) {
+    const prev = s;
+    s = s
+      .replace(
+        /^(?:19|20)\d{2}\s+\S{1,30}(?:\s+\S{1,20}){0,2}?\s+(?:(?:中[英法日德韩俄西葡意阿]?(?:双[语字]|字幕)|[\u4e00-\u9fff]{1,4}语(?:中英?双字|中字|双字|字幕)|法语听译|官方中字|内封中字|内嵌中字|中字|全面注释版|正式修订版|修订版|修复版)\s*)+(?:\s*[-—–]\s*[\u4e00-\u9fff]{2,12}(?:电影|童影|片|剧情|喜剧|惊悚|恐怖|爱情|动画))?\s*(?:（[^）]{1,40}）|\([^)]{1,40}\))?\s*/,
+        "",
+      )
+      .trim()
+      .replace(
+        /^[^\s。！？《]{1,25}\s+(?:19|20)\d{2}\s+(?:[^年，。！？\s][^年，。！？]{0,40}\s+)?(?:官方中字|中英双字|中英字幕|中文字幕|内封中字|内嵌中字|中字)(?=\s|$)\s*/,
+        "",
+      )
+      .trim()
+      .replace(
+        /^(?:19|20)\d{2}\s+[^年，。！？\s][^年，。！？]{0,28}?\s*(?:(?:（[^）]{1,40}）|\([^)]{1,40}\))\s*|(?=★))/,
+        "",
+      )
+      .trim()
+      .replace(
+        /^[^\s（(《。，！？]{1,30}(?:\s+[^\s（(《。，！？]{1,25}){0,4}\s*(?:\((?:19|20)\d{2}\)|（(?:19|20)\d{2}）)\s+(?:(?:\([^)]{1,50}\)|（[^）]{1,50}）)\s*)*/,
+        "",
+      )
+      .trim()
+      .replace(
+        /^[^\s（(《。，！？]{1,20}(?:\s+[^\s（(《。，！？]{1,15}){0,1}\s+[（(](?:美国|英国|法国|德国|日本|韩国|意大利|西班牙|苏联|俄罗斯|波兰|匈牙利|葡萄牙|比利时|瑞典|丹麦|荷兰|巴西|阿根廷|希腊|捷克|奥地利|瑞士|爱尔兰|澳大利亚|墨西哥|中国|伊朗|土耳其)[^）)]*[）)]\s*/,
+        "",
+      )
+      .trim()
+      .replace(/^(?:原创中(?:英双)?字|中英双字|中法双字|中德双字|中文字幕|内封中字|内嵌中字|外挂中字)[。，,\s]*/, "")
+      .trim()
+      .replace(CN_FEST_BULLET_RE, "")
+      .trim();
+    if (s === prev) break;
+    hadShareWrapper = true;
+  }
+
+  const beforeNotes = s;
+  s = s
+    .replace(/^本次翻译[，,]?\s*我组[^。！？.!?]*[。！？.!?]\s*/, "")
+    .trim()
+    .replace(/^感谢微博网友@\S+\s*的投稿[，,]?\s*带来他自译的这部《[^》]+》。\s*/, "")
+    .trim()
+    .replace(/^个人自译过的《[^》]+》\s*的?/, "")
+    .trim()
+    .replace(
+      /^《[^》]+》\s*(?:（(?:19|20)\d{2}）|\((?:19|20)\d{2}\))?\s*(?:中文字幕|中英字幕|中英双字|中字)(?=\s|$)/,
+      "",
+    )
+    .trim()
+    .replace(
+      /^《[^》]+》\s*(?:[\u4e00-\u9fffA-Za-z·/]+(?:主演|导演作品|执导)\s*|[^。！？]*?(?:提名|获奖|展映)作品\s*)+[\u4e00-\u9fff/]+(?:双字|字幕|中字)\s*$/,
+      "",
+    )
+    .trim()
+    .replace(/^《[^》]+》\s*(?:内嵌|内封|外挂)[^。！？]{0,40}$/, "")
+    .trim()
+    .replace(/^[^。！？\n]{2,40}电影节最新[\u4e00-\u9fff]{0,10}$/, "")
+    .trim()
+    .replace(/^(?:\d+K)?[\u4e00-\u9fff]{0,4}(?:中字|双字|字幕)$/, "")
+    .trim()
+    .replace(/^[^。！？\n]{1,60}(?:日语|国语|粤语|中[英法日德]?)(?:中字|双字|字幕)\s*(?:内含|附|带).*$/, "")
+    .trim();
+  if (s !== beforeNotes) hadShareWrapper = true;
+
+  const beforeTail = s;
+  s = s
+    .replace(/[，,。.\s]*根据随机荐片系统自动抽取.*$/, "")
+    .trim()
+    .replace(/[，,。.\s]*(?:这是)?[^\s，。]{1,12}提供的(?:高清)?重压制版.*$/, "")
+    .trim()
+    .replace(
+      /[，,。.\s]*(?:本片)?(?:(?:译者|翻译|校对|校队|后期|压制|字幕来源|字幕来自|时间轴)(?:\s*[/&、]\s*)?)+\s*[:：].*$/,
+      "",
+    )
+    .trim()
+    .replace(/[，,。.\s]*翻译不易[，,]?\s*转载请注明出处.*$/, "")
+    .trim()
+    .replace(/[，,。.\s]*中文字幕来自@\S+.*$/, "")
+    .trim()
+    .replace(/[，,。.\s]*如果被吞了.*$/, "")
+    .trim()
+    .replace(/[，,。.\s]*感谢\s*@.*$/, "")
+    .trim()
+    .replace(/[，,。.\s]+(?:已出[，,]?|内封[^，。]+|外挂[^，。]+|原创中(?:英双)?字)?[，,\s]*源\s*$/, "")
+    .trim()
+    .replace(/[，,\s]*已出\s*$/, "")
+    .trim()
+    .replace(/[，,\s]*（其他有剧透）\s*$/, "")
+    .trim()
+    .replace(/\s*[（(][^)）]{0,4}$/, "")
+    .trim()
+    .replace(/(?:^|\s+)(?:[\u4e00-\u9fff]{1,6}新片)?《[^》]+$/, "")
+    .trim()
+    .replace(/\s*。\s*《[^》]+》\s*$/, "。")
+    .trim()
+    .replace(
+      /^[^。！？]{1,30}\s+(?:19|20)\d{2}\s+(?:新版)?(?:(?:美|英|法|德|意|西|俄|港|台|日|韩|国)?版)?(?:蓝光|4K|REMUX|原盘|杜比|加长版).*$/i,
+      "",
+    )
+    .trim()
+    .replace(
+      /^.{1,60}(?:4KHDR|4K修复|杜比视界|4K国语中字|4K内封中字|4K中英字幕|高码率60帧|DTS环绕声|\d+(?:\.\d+)?GB\b).*$/i,
+      "",
+    )
+    .trim()
+    .replace(/^.{1,60}?(?:WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|]).*$/i, "")
+    .trim();
+  if (s !== beforeTail) hadShareWrapper = true;
+
   if (!s) return "";
-  s = s.replace(/^.*?自压(?:官方)?\S*双字\s*最新\s*/, "").trim();
-  if (/(WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|])/i.test(s)) return "";
-  if (/导演\s*[:：]/.test(s) && /主演\s*[:：]/.test(s)) return "";
-  return s;
+  if (/^《[^》]+》\s*(?:（[^）]*）)?$/.test(s)) return "";
+
+  if (hadShareWrapper) {
+    if (/^“[^”]{1,20}”$/.test(s) || s.length <= 4) return "";
+    if (s.startsWith("★") && !/[。！？]/.test(s)) return "";
+    s = s.replace(/[，,\s]*[导编主演也]$/, "").trim();
+    if (
+      /(?:执导|自编自导(?:自演)?|主演|导演)/.test(s) &&
+      !/讲述|故事|改编|聚焦|围绕|记录|描绘|构成|关于|生活|发现|面对|陷入|决定|重逢|逃|杀|爱|追寻|探索|展现|揭示|一名|一位|一对|一个|两个|三个|女孩|男孩|女人|男人|少女|少年|夫妇|兄弟|姐妹|父亲|母亲|拍过剧情片|《[^》]+》是|是[一-鿿]|首次|故意|采用|动画长片|画面|人物/.test(
+        s,
+      ) &&
+      s.length <= 85
+    ) {
+      return "";
+    }
+    return s.replace(/[，,、]\s*$/, "").trim();
+  }
+
+  // 未命中使用微博包装清洗规则时保留原空白（仅去首尾），避免无关条目产生无意 diff。
+  return raw;
 }
 
 function applyCopy(film: Film): Film {

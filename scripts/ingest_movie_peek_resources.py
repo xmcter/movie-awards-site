@@ -30,6 +30,7 @@ Merge behavior (2026-12-12):
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
@@ -40,8 +41,11 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import sys
 import time
 from urllib.parse import urlencode, urlsplit
+import urllib.error
+import urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +73,10 @@ BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570"}
 # Douban pages that describe a different film than the Weibo resource title.
 # Keep the Weibo film, but do not attach the mismatched Douban identity.
 MISMATCHED_DOUBAN_IDS = {"36011202", "34429795"}
+# Douban IDs already present on legacy catalog entries whose upstream row metadata
+# describes an unrelated film (2210031=仙剑 vs 宝拉X; 35240967=2018 US film vs 1986 大林宣彦;
+# 37242626=unrelated Douban synopsis vs 기리고). Never enrich synopsis/poster from these rows.
+MISMATCHED_ENRICH_DOUBAN_IDS = MISMATCHED_DOUBAN_IDS | {"2210031", "35240967", "37242626"}
 # 38197570 摩托出租车 is a short; the merge includes shorts, so it is not skipped.
 TITLE_ALIASES = {
     "克拉拉与太阳": "klara-and-the-sun",
@@ -86,8 +94,8 @@ SUBGROUP_TITLE_RE = re.compile(
 )
 GENERIC_LABELS = {
     "推荐", "见评", "展映", "主演", "联译", "手册", "夸", "我", "A4", "不错",
-    "电影手册", "分享", "链接", "佳片推荐", "🔗见评", "4KHDR 夸", "崭新之日",
-    "随机荐片", "电影评论", "花絮-全体点评",
+    "拍得不错", "电影手册", "分享", "链接", "佳片推荐", "🔗见评", "4KHDR 夸", "崭新之日",
+    "随机荐片", "电影评论", "花絮-全体点评", "GOOD TAKE",
 }
 DOUBAN_TITLE_OVERRIDES = {
     "36246195": "蜘蛛侠：崭新之日",
@@ -98,10 +106,13 @@ RESOURCE = re.compile(r"出资源|已出源|已上线|熟肉|网盘|可下|WEB-D
 ENGLISH_ONLY = re.compile(r"英字|英文字幕|无中字|无字幕|生肉", re.I)
 CHINESE_SUBS = re.compile(r"中字|中文字幕|官中|中英字幕|简繁|内封简|内嵌中", re.I)
 # Hosts film_from_meta may store, and the localization loop may download.
-REMOTE_POSTER_HOSTS = frozenset({
+# Prefer Douban / TMDB over Weibo CDN (sinaimg) fallback when both exist.
+PREFERRED_POSTER_HOSTS = frozenset({
     "img1.doubanio.com", "img2.doubanio.com", "img3.doubanio.com",
     "img9.doubanio.com", "image.tmdb.org",
 })
+SINAIMG_HOST_RE = re.compile(r"^(?:wx\d+|ww\d+|tvax?\d+)\.sinaimg\.cn$", re.I)
+REMOTE_POSTER_HOSTS = PREFERRED_POSTER_HOSTS
 ENV_SSH_HOST = "PEEK_SSH_HOST"
 ENV_SSH_IDENTITY = "PEEK_SSH_IDENTITY"
 ENV_API_BASE = "PEEK_API_BASE"
@@ -1042,8 +1053,15 @@ def recover_display_title(raw_title: str, meta_title: str, link_titles: list[str
 
     if chosen in {"手册"} and douban == "1307363":
         chosen = "十日拍拖手册"
-    if chosen == "不错" or ("拍得不错" in blob or "GOOD TAKE" in synopsis) and chosen in {"不错", "拍得不错", ""}:
-        chosen = "拍得不错"
+    if chosen in {"不错", "拍得不错"} or (
+        ("拍得不错" in blob or "GOOD TAKE" in synopsis)
+        and chosen in {"不错", "拍得不错", ""}
+    ):
+        recovered = _film_name_from_text(synopsis) or _title_from_year_prefix(synopsis)
+        if _usable(recovered) and recovered not in {"不错", "拍得不错", "GOOD TAKE"}:
+            chosen = recovered
+        else:
+            chosen = ""
     if chosen == "电影手册" and "美丽的自由" in synopsis:
         chosen = "美丽的自由"
     if (chosen == "A4" or raw_title.startswith("A4")) and douban == "30145677":
@@ -1097,16 +1115,225 @@ def clean_title(value):
     return _clean_title_tail(value)
 
 
+_CN_FEST_BULLET_RE = re.compile(
+    r"^(?:★\s*(?:第?\d+届|\d{4}年?|入选)[^★。！？“\"《\n]{2,55}?"
+    r"(?:最佳\S+|(?:动画类短片\s*)?(?:评审?|评委)?团大?奖(?:\s+世界)?|剧作家和作曲家协会奖|银海豚奖|特别奖|提名|获奖|世界首映|首映)"
+    r"(?=\s|$|★)\s*)+"
+)
+_WEIBO_EMOJI_RE = re.compile(r"\[(?:doge|期待|捂嘴哭|努力|苦涩|偷笑|允悲|泪|awsl)\]")
+_SHARE_JUNK_SYN_RE = re.compile(
+    r"本微博不发布任何电影资源"
+    r"|汉化[0-9一二三四五六七八九十百千万]+周年纪念日"
+    r"|作者\s*[:：].{0,40}垮\s*[:：]?$"
+    r"|^这是.{0,12}(?:翻译计划|合集).{0,80}(?:公众号|永久封禁|更新计划)"
+    r"|^(?:导演)?合集\s*\d+部\b"
+    r"|拿走点的赞|球球了|快来见识下反向爆火的电影|\bTC版\b"
+    r"|^客串\s*第.{1,4}集\s*献唱"
+    r"|^(?:方便下载传到网盘了|补发\s*[&＆]\s*新增[^：:]*|链接)[:：]?$"
+    r"|^.{1,40}电影节最新纪录\s*$",
+    re.I,
+)
+
+
 def clean_synopsis(value):
-    text = safe_text(value).replace("\uFFFC", "").strip()
-    if not text:
+    """Strip Weibo share-post packaging/credits from synopses while preserving real plot."""
+    raw = safe_text(value).replace("\uFFFC", "").replace("\u200b", "").strip()
+    if not raw:
         return ""
-    text = re.sub(r"^.*?自压(?:官方)?\S*双字\s*最新\s*", "", text).strip()
-    if re.search(r"WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|]", text, re.I):
+    if _SHARE_JUNK_SYN_RE.search(raw):
         return ""
-    if re.search(r"导演\s*[:：]", text) and re.search(r"主演\s*[:：]", text):
+    if re.fullmatch(r"[^。！？.!?]{1,40}\s+\S{2,20}主演(?:台剧|日剧|韩剧|美剧|港剧|英剧|电影)", raw):
         return ""
-    return text
+    if "推荐指数" in raw and not re.search(r"(?:剧情简介|剧情梗概)\s*[:：]", raw):
+        return ""
+
+    s = re.sub(r"\s+", " ", raw).strip()
+    had_share_wrapper = False
+
+    without_emojis = _WEIBO_EMOJI_RE.sub("", s).strip()
+    if without_emojis != s:
+        s = without_emojis
+        had_share_wrapper = True
+
+    m_plot = re.search(r"(?:剧情简介|剧情梗概)\s*[:：]\s*", s)
+    if m_plot:
+        s = s[m_plot.end():].strip()
+        had_share_wrapper = True
+    else:
+        m_brief = re.match(
+            r"^.{1,100}?(?:4K|HDR|杜比|蓝光|中英|中字|双字|内嵌|内封|外挂|主演\s*[:：]).{0,60}?\s简介\s*[:：]\s*",
+            s, re.I,
+        )
+        if m_brief:
+            s = s[m_brief.end():].strip()
+            had_share_wrapper = True
+
+    before = s
+    s = re.sub(r"^[✈️🌊🔥🎬🔗*]+\s*", "", s)
+    s = re.sub(r"^【\s*🔗\s*[:：]?\s*", "", s)
+    s = re.sub(
+        r"^(?:【[^】]*】\s*)+",
+        lambda m: "" if ("导言" in m.group(0) or "\\" in m.group(0) or "每日" in m.group(0)) else m.group(0),
+        s,
+    ).strip()
+    if s != before:
+        had_share_wrapper = True
+
+    if re.match(r"^「自译[^」]*」", s):
+        had_share_wrapper = True
+        m_jp = re.search(r"(?:丨|\|)\s*JP-\d+\s*[，,。.\s]*", s)
+        if m_jp:
+            s = s[m_jp.end():].strip()
+        else:
+            s = re.sub(r"^「自译[^」]*」\s*", "", s).strip()
+
+    while True:
+        nxt = re.sub(
+            r"^(?:本片)?(?:(?:翻译|校对|校队|后期|压制|时间轴|字幕)(?:\s*[&/&、]\s*)?)+\s*[:：]\s*\S+(?:[，,。.\s]+)?",
+            "", s,
+        ).strip()
+        if nxt == s:
+            break
+        s = nxt
+        had_share_wrapper = True
+
+    if had_share_wrapper:
+        s = re.sub(
+            r"^[^。！？]{0,60}(?:原创中(?:英双)?字|中英双字|中法双字|中德双字)[。，,\s]*",
+            "", s,
+        ).strip()
+
+    is_meta_block = bool(
+        re.match(r"^洗版\b", s)
+        or re.search(r"(?:^|\s)◎\s*(?:译\s*名|片\s*名)", s)
+        or re.search(r"(?:^|\s)片名\s+\S+.*?(?:原名|又名|导演)", s)
+        or (re.search(r"导演\s*[:：]", s) and re.search(r"(?:编剧|主演|类型|制片国家|上映日期)\s*[:：]", s))
+    )
+    if is_meta_block:
+        had_share_wrapper = True
+        m_imdb = re.search(r"IMDb\s*[:：]?\s*tt\d+\s*", s, re.I)
+        if m_imdb and len(s[m_imdb.end():].strip()) >= 8:
+            s = s[m_imdb.end():].strip()
+        elif "该字幕由" in s and re.search(r"主要演员\s*[:：]", s):
+            m_cast = re.search(r"主要演员\s*[:：].*?(?=\s[\u4e00-\u9fff]{2,}[，,])", s)
+            if not m_cast:
+                return ""
+            s = s[m_cast.end():].strip()
+        else:
+            return ""
+
+    if re.match(r"^.{1,80}?\s超清\s+(?:自压|中英)", s):
+        return ""
+    before = s
+    s = re.sub(
+        r"^.{1,90}?\s+(?:蓝光)?(?:自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字)|内封官中)\b"
+        r"(?:\s+(?:[\u4e00-\u9fffA-Za-z0-9·、]+?(?:主演|出品|最新[\u4e00-\u9fff]*|展映[\u4e00-\u9fff]*|剧情片|喜剧|惊悚|战争片|恐怖片|爱情喜剧|纪录片?))){0,6}"
+        r"(?:\s+(?:提名|获得)?第?\d+届[^。！？]{2,60}?(?:长片水晶奖|水晶奖|金摄影机奖|金熊奖|金狮奖|金棕榈|最佳\S+|大奖|奖|单元(?!\S*奖)))*\s*",
+        "", s,
+    ).strip()
+    s = re.sub(
+        r"^.{1,150}?\s+(?:蓝光)?自压(?:官方|人工)?(?:中英双字|中英字幕|官中|中字)\s*",
+        "", s,
+    ).strip()
+    if s != before:
+        had_share_wrapper = True
+
+    while True:
+        prev = s
+        s = re.sub(
+            r"^(?:19|20)\d{2}\s+\S{1,30}(?:\s+\S{1,20}){0,2}?\s+"
+            r"(?:(?:中[英法日德韩俄西葡意阿]?(?:双[语字]|字幕)|[\u4e00-\u9fff]{1,4}语(?:中英?双字|中字|双字|字幕)|法语听译|官方中字|内封中字|内嵌中字|中字|全面注释版|正式修订版|修订版|修复版)\s*)+"
+            r"(?:\s*[-—–]\s*[\u4e00-\u9fff]{2,12}(?:电影|童影|片|剧情|喜剧|惊悚|恐怖|爱情|动画))?\s*"
+            r"(?:（[^）]{1,40}）|\([^)]{1,40}\))?\s*",
+            "", s,
+        ).strip()
+        s = re.sub(
+            r"^[^\s。！？《]{1,25}\s+(?:19|20)\d{2}\s+(?:[^年，。！？\s][^年，。！？]{0,40}\s+)?"
+            r"(?:官方中字|中英双字|中英字幕|中文字幕|内封中字|内嵌中字|中字)(?=\s|$)\s*",
+            "", s,
+        ).strip()
+        s = re.sub(
+            r"^(?:19|20)\d{2}\s+[^年，。！？\s][^年，。！？]{0,28}?\s*(?:(?:（[^）]{1,40}）|\([^)]{1,40}\))\s*|(?=★))",
+            "", s,
+        ).strip()
+        s = re.sub(
+            r"^[^\s（(《。，！？]{1,30}(?:\s+[^\s（(《。，！？]{1,25}){0,4}\s*"
+            r"(?:\((?:19|20)\d{2}\)|（(?:19|20)\d{2}）)\s+"
+            r"(?:(?:\([^)]{1,50}\)|（[^）]{1,50}）)\s*)*",
+            "", s,
+        ).strip()
+        s = re.sub(
+            r"^[^\s（(《。，！？]{1,20}(?:\s+[^\s（(《。，！？]{1,15}){0,1}\s+"
+            r"[（(](?:美国|英国|法国|德国|日本|韩国|意大利|西班牙|苏联|俄罗斯|波兰|匈牙利|葡萄牙|比利时|瑞典|丹麦|荷兰|巴西|阿根廷|希腊|捷克|奥地利|瑞士|爱尔兰|澳大利亚|墨西哥|中国|伊朗|土耳其)[^）)]*[）)]\s*",
+            "", s,
+        ).strip()
+        s = re.sub(r"^(?:原创中(?:英双)?字|中英双字|中法双字|中德双字|中文字幕|内封中字|内嵌中字|外挂中字)[。，,\s]*", "", s).strip()
+        s = _CN_FEST_BULLET_RE.sub("", s).strip()
+        if s == prev:
+            break
+        had_share_wrapper = True
+
+    before = s
+    s = re.sub(r"^本次翻译[，,]?\s*我组[^。！？.!?]*[。！？.!?]\s*", "", s).strip()
+    s = re.sub(r"^感谢微博网友@\S+\s*的投稿[，,]?\s*带来他自译的这部《[^》]+》。\s*", "", s).strip()
+    s = re.sub(r"^个人自译过的《[^》]+》\s*的?", "", s).strip()
+    s = re.sub(r"^《[^》]+》\s*(?:（(?:19|20)\d{2}）|\((?:19|20)\d{2}\))?\s*(?:中文字幕|中英字幕|中英双字|中字)(?=\s|$)", "", s).strip()
+    s = re.sub(
+        r"^《[^》]+》\s*(?:[\u4e00-\u9fffA-Za-z·/]+(?:主演|导演作品|执导)\s*|[^。！？]*?(?:提名|获奖|展映)作品\s*)+"
+        r"[\u4e00-\u9fff/]+(?:双字|字幕|中字)\s*$",
+        "", s,
+    ).strip()
+    s = re.sub(r"^《[^》]+》\s*(?:内嵌|内封|外挂)[^。！？]{0,40}$", "", s).strip()
+    s = re.sub(r"^[^。！？\n]{2,40}电影节最新[\u4e00-\u9fff]{0,10}$", "", s).strip()
+    s = re.sub(r"^(?:\d+K)?[\u4e00-\u9fff]{0,4}(?:中字|双字|字幕)$", "", s).strip()
+    s = re.sub(r"^[^。！？\n]{1,60}(?:日语|国语|粤语|中[英法日德]?)(?:中字|双字|字幕)\s*(?:内含|附|带).*$", "", s).strip()
+    if s != before:
+        had_share_wrapper = True
+
+    before = s
+    s = re.sub(r"[，,。.\s]*根据随机荐片系统自动抽取.*$", "", s).strip()
+    s = re.sub(r"[，,。.\s]*(?:这是)?[^\s，。]{1,12}提供的(?:高清)?重压制版.*$", "", s).strip()
+    s = re.sub(
+        r"[，,。.\s]*(?:本片)?(?:(?:译者|翻译|校对|校队|后期|压制|字幕来源|字幕来自|时间轴)(?:\s*[/&、]\s*)?)+\s*[:：].*$",
+        "", s,
+    ).strip()
+    s = re.sub(r"[，,。.\s]*翻译不易[，,]?\s*转载请注明出处.*$", "", s).strip()
+    s = re.sub(r"[，,。.\s]*中文字幕来自@\S+.*$", "", s).strip()
+    s = re.sub(r"[，,。.\s]*如果被吞了.*$", "", s).strip()
+    s = re.sub(r"[，,。.\s]*感谢\s*@.*$", "", s).strip()
+    s = re.sub(r"[，,。.\s]+(?:已出[，,]?|内封[^，。]+|外挂[^，。]+|原创中(?:英双)?字)?[，,\s]*源\s*$", "", s).strip()
+    s = re.sub(r"[，,\s]*已出\s*$", "", s).strip()
+    s = re.sub(r"[，,\s]*（其他有剧透）\s*$", "", s).strip()
+    s = re.sub(r"\s*[（(][^)）]{0,4}$", "", s).strip()
+    s = re.sub(r"(?:^|\s+)(?:[\u4e00-\u9fff]{1,6}新片)?《[^》]+$", "", s).strip()
+    s = re.sub(r"\s*。\s*《[^》]+》\s*$", "。", s).strip()
+    s = re.sub(r"^[^。！？]{1,30}\s+(?:19|20)\d{2}\s+(?:新版)?(?:(?:美|英|法|德|意|西|俄|港|台|日|韩|国)?版)?(?:蓝光|4K|REMUX|原盘|杜比|加长版).*$", "", s, flags=re.I).strip()
+    s = re.sub(r"^.{1,60}(?:4KHDR|4K修复|杜比视界|4K国语中字|4K内封中字|4K中英字幕|高码率60帧|DTS环绕声|\d+(?:\.\d+)?GB\b).*$", "", s, flags=re.I).strip()
+    s = re.sub(r"^.{1,60}?(?:WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|]).*$", "", s, flags=re.I).strip()
+    if s != before:
+        had_share_wrapper = True
+
+    if not s:
+        return ""
+    if re.fullmatch(r"《[^》]+》\s*(?:（[^）]*）)?", s):
+        return ""
+    if had_share_wrapper:
+        if re.fullmatch(r"“[^”]{1,20}”", s) or len(s) <= 4:
+            return ""
+        if s.startswith("★") and not re.search(r"[。！？]", s):
+            return ""
+        s = re.sub(r"[，,\s]*[导编主演也]$", "", s).strip()
+        if (
+            re.search(r"(?:执导|自编自导(?:自演)?|主演|导演)", s)
+            and not re.search(
+                r"讲述|故事|改编|聚焦|围绕|记录|描绘|构成|关于|生活|发现|面对|陷入|决定|重逢|逃|杀|爱|追寻|探索|展现|揭示|一名|一位|一对|一个|两个|三个|女孩|男孩|女人|男人|少女|少年|夫妇|兄弟|姐妹|父亲|母亲|拍过剧情片|《[^》]+》是|是[一-鿿]|首次|故意|采用|动画长片|画面|人物",
+                s,
+            )
+            and len(s) <= 85
+        ):
+            return ""
+        return re.sub(r"[，,、]\s*$", "", s).strip()
+    return raw
 
 
 def normalized(value):
@@ -1190,19 +1417,50 @@ def is_http_url(value):
     return url.scheme in {"http", "https"} and bool(url.hostname)
 
 
-def is_allowed_remote_poster(value):
-    """Douban image hosts and image.tmdb.org only."""
+def is_preferred_remote_poster(value):
+    """True for Douban and TMDB poster URLs (preferred over Weibo CDN fallbacks)."""
     if not isinstance(value, str):
         return False
     try:
         url = urlsplit(value.strip())
     except ValueError:
         return False
-    return url.scheme == "https" and url.hostname in REMOTE_POSTER_HOSTS
+    return url.scheme == "https" and (url.hostname or "").lower() in PREFERRED_POSTER_HOSTS
+
+
+def is_sinaimg_poster(value):
+    """True for Weibo sinaimg CDN poster URLs."""
+    if not isinstance(value, str):
+        return False
+    try:
+        url = urlsplit(value.strip())
+    except ValueError:
+        return False
+    return url.scheme == "https" and bool(SINAIMG_HOST_RE.fullmatch(url.hostname or ""))
+
+
+def is_allowed_remote_poster(value):
+    """Douban/TMDB image hosts, plus Weibo sinaimg CDN as fallback."""
+    return is_preferred_remote_poster(value) or is_sinaimg_poster(value)
+
+
+def find_existing_local_poster(film_id: str) -> str | None:
+    """Return existing /posters/<film_id>.<ext> path on disk if non-empty."""
+    if not film_id:
+        return None
+    posters_dir = ROOT / "public" / "posters"
+    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+        path = posters_dir / f"{film_id}{ext}"
+        try:
+            if path.is_file() and path.stat().st_size > 2000:
+                return f"/posters/{path.name}"
+        except OSError:
+            continue
+    return None
 
 
 def localize_poster_plan(films):
-    """Films whose poster is still a Douban or TMDB URL, plus the local target."""
+    """Films whose poster is still a remote allowlisted URL, plus the local target."""
     plan = []
     for film in films:
         remote = film.get("poster")
@@ -1268,61 +1526,250 @@ def _is_cleaner_title(candidate: str, existing: str) -> bool:
     return False
 
 
+def _extract_img_bytes_ext(data: bytes) -> str | None:
+    """Return image file extension when bytes have a valid JPEG/PNG/WebP signature."""
+    if len(data) <= 2000:
+        return None
+    if data[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    return None
+
+
+def _row_looks_mismatched(row, raw_title: str, title: str, meta) -> bool:
+    """True when grouped API row metadata contradicts the film's title or post year."""
+    if not isinstance(row, dict):
+        return False
+    douban = str((meta or {}).get("douban_id") or row.get("douban_id") or "").strip()
+    if douban in MISMATCHED_ENRICH_DOUBAN_IDS:
+        return True
+    row_intro = (row.get("intro") or "").strip()
+    meta_intro = ((meta or {}).get("intro") or "").strip()
+
+    # Year contradiction check (for unverified rows where backend fuzzy-matched an unrelated film)
+    row_year = _extract_year(row)
+    if not douban and row_year is not None:
+        title_years = [int(y) for y in re.findall(r"(?:^|[\s(（])((?:19|20)\d{2})(?=[\s)）]|$)", f"{raw_title} {meta_intro[:80]}")]
+        if title_years and all(abs(row_year - ty) >= 2 for ty in title_years):
+            return True
+        imdb_m = re.search(r"tt(\d{7,8})", raw_title)
+        if imdb_m and int(imdb_m.group(1)) >= 20000000 and row_year <= 2018:
+            return True
+
+    # Opening 《OtherTitle》 contradiction check
+    m_open = re.match(r"^《([^》]{1,40})》", row_intro)
+    if m_open and not douban:
+        embedded = normalized(m_open.group(1))
+        hay = normalized(f"{title} {raw_title}")
+        if embedded and hay and embedded not in hay and hay not in embedded:
+            # Allow references like "《沙丘》编剧..." or "《僵尸肖恩》...主演..."
+            if not re.match(r"^《[^》]+》\s*(?:[与和]|编剧|导演|主演|的)", row_intro):
+                return True
+    return False
+
+
+def _row_stats(peek) -> dict:
+    """Frequency counters across grouped rows to spot backend shared-match collisions."""
+    poster_counts = Counter(r.get("poster") for r in peek if isinstance(r, dict) and r.get("poster"))
+    intro_counts = Counter(
+        (r.get("intro") or "").strip()
+        for r in peek
+        if isinstance(r, dict) and (r.get("intro") or "").strip()
+    )
+    return {"poster_counts": poster_counts, "intro_counts": intro_counts}
+
+
+def poster_candidates_from_sources(meta, row=None, raw_title="", title="", row_stats=None, mismatched=False) -> list[str]:
+    """Ordered allowlisted poster URLs: Douban/TMDB preferred, sinaimg as fallback."""
+    if mismatched:
+        row_fb = ((row or {}).get("poster_fallback") or "").strip()
+        row_p = ((row or {}).get("poster") or "").strip()
+        return list(dict.fromkeys(u for u in (row_p, row_fb) if is_sinaimg_poster(u)))
+
+    meta = meta or {}
+    row = row or {}
+    stats = row_stats or {}
+    p_counts = stats.get("poster_counts") or {}
+    i_counts = stats.get("intro_counts") or {}
+
+    douban = str(meta.get("douban_id") or row.get("douban_id") or "").strip()
+    row_poster = (row.get("poster") or "").strip()
+    row_intro = (row.get("intro") or "").strip()
+    row_bad = _row_looks_mismatched(row, raw_title, title, meta)
+    row_preferred_safe = bool(
+        is_preferred_remote_poster(row_poster)
+        and not row_bad
+        and (
+            douban.isdigit()
+            or (p_counts.get(row_poster, 1) <= 1 and i_counts.get(row_intro, 1) <= 1)
+        )
+    )
+
+    preferred: list[str] = []
+    fallbacks: list[str] = []
+    for url, trusted in (
+        (meta.get("poster"), True),
+        (row_poster, row_preferred_safe or is_sinaimg_poster(row_poster)),
+        (meta.get("poster_fallback"), True),
+        (row.get("poster_fallback"), True),
+    ):
+        u = (url or "").strip()
+        if not u or not trusted or not is_allowed_remote_poster(u):
+            continue
+        if is_preferred_remote_poster(u):
+            if u not in preferred:
+                preferred.append(u)
+        elif is_sinaimg_poster(u):
+            if u not in fallbacks:
+                fallbacks.append(u)
+    return preferred + fallbacks
+
+
+def synopsis_from_sources(meta, row=None, raw_title="", title="", row_stats=None, mismatched=False) -> str:
+    """Pick cleanest non-fabricated synopsis; prefer clean Douban intro over Weibo share text."""
+    meta = meta or {}
+    row = row or {}
+    if mismatched:
+        return ""
+    stats = row_stats or {}
+    p_counts = stats.get("poster_counts") or {}
+    i_counts = stats.get("intro_counts") or {}
+    douban = str(meta.get("douban_id") or row.get("douban_id") or "").strip()
+
+    meta_intro = clean_synopsis(meta.get("intro"))
+    if meta.get("intro_from") == "douban" and meta_intro:
+        return meta_intro
+
+    row_raw_intro = (row.get("intro") or "").strip()
+    row_poster = (row.get("poster") or "").strip()
+    if row.get("intro_from") == "douban" and row_raw_intro:
+        row_bad = _row_looks_mismatched(row, raw_title, title, meta)
+        row_intro_safe = (
+            not row_bad
+            and (
+                douban.isdigit()
+                or (i_counts.get(row_raw_intro, 1) <= 1 and p_counts.get(row_poster, 1) <= 1)
+            )
+        )
+        if row_intro_safe:
+            cleaned_row = clean_synopsis(row_raw_intro)
+            if cleaned_row:
+                return cleaned_row
+
+    return meta_intro
+
+
 def merge_film(imported, new_film):
-    """Overlay non-empty incoming fields. A remote poster must not replace /posters/."""
+    """Overlay non-empty incoming fields; re-clean synopsis and keep /posters/."""
+    base = dict(imported)
+    original_syn = base.get("synopsis") or ""
+    cleaned_base = clean_synopsis(original_syn) if original_syn else ""
     updates = {k: v for k, v in new_film.items() if v and k != "streaming"}
-    if is_local_poster_path(imported.get("poster")) and is_http_url(updates.get("poster")):
+    incoming_syn = (new_film.get("synopsis") or "").strip()
+    # Prefer a real incoming synopsis; else keep cleaned existing; only blank when both empty.
+    if incoming_syn:
+        updates["synopsis"] = incoming_syn
+    elif cleaned_base:
+        updates["synopsis"] = cleaned_base
+    elif "synopsis" in base:
+        updates["synopsis"] = ""
+    if is_local_poster_path(base.get("poster")) and is_http_url(updates.get("poster")):
         updates.pop("poster", None)
-    existing_title = imported.get("title") or ""
+    elif is_preferred_remote_poster(base.get("poster")) and is_sinaimg_poster(updates.get("poster")):
+        updates.pop("poster", None)
+    existing_title = base.get("title") or ""
     incoming_title = updates.get("title") or ""
     if existing_title and incoming_title and not _is_cleaner_title(incoming_title, existing_title):
         updates.pop("title", None)
     cleaned_existing = clean_title(existing_title)
     if existing_title and cleaned_existing and cleaned_existing != existing_title and "title" not in updates:
         updates["title"] = cleaned_existing
-    return {**imported, **updates}
+    # Drop share-label titles like 拍得不错 when we cannot recover a film name.
+    merged_title = updates.get("title", existing_title)
+    if merged_title in GENERIC_LABELS or merged_title in {"拍得不错", "GOOD TAKE"}:
+        updates["title"] = "" if not existing_title or existing_title in GENERIC_LABELS else existing_title
+        if updates.get("title") in GENERIC_LABELS or updates.get("title") in {"拍得不错", "GOOD TAKE"}:
+            updates["title"] = existing_title if existing_title not in GENERIC_LABELS else cleaned_existing
+    return {**base, **updates}
 
 
-def localize_douban_poster(film_id: str, poster_url: str, identity: str, ssh_host: str) -> str | None:
-    """Download a Douban or TMDB poster via SSH (this box often gets 418)."""
-    if not is_allowed_remote_poster(poster_url):
-        return None
-    out = ROOT / "public" / "posters" / f"{film_id}.jpg"
-    if out.exists() and out.stat().st_size > 2000:
-        return f"/posters/{film_id}.jpg"
-    remote = f"/tmp/news-poster-{film_id}.jpg"
-    referer = (
-        "https://www.themoviedb.org/"
-        if urlsplit(poster_url).hostname == "image.tmdb.org"
-        else "https://movie.douban.com/"
+def _download_poster_direct(poster_url: str, referer: str) -> bytes | None:
+    req = urllib.request.Request(
+        poster_url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Referer": referer,
+        },
     )
-    cmd = [
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            if getattr(resp, "status", 200) != 200:
+                return None
+            return resp.read()
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return None
+
+
+def _ssh_cmd(identity: str, ssh_host: str, remote_cmd: str) -> list[str]:
+    return [
         "ssh", "-i", str(Path(identity).expanduser()), "-o", "BatchMode=yes",
-        "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=yes", ssh_host,
+        "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=yes",
+        "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/pmux-%C", "-o", "ControlPersist=120",
+        ssh_host, remote_cmd,
+    ]
+
+
+def _download_poster_ssh(poster_url: str, referer: str, identity: str, ssh_host: str) -> bytes | None:
+    cmd = _ssh_cmd(
+        identity,
+        ssh_host,
         (
             "curl -fsS --max-time 30 -A "
             + shlex.quote("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
             + " -H "
             + shlex.quote(f"Referer: {referer}")
-            + " -o "
-            + shlex.quote(remote)
             + " "
             + shlex.quote(poster_url)
         ),
-    ]
+    )
     try:
-        subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=60)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        pull = [
-            "scp", "-i", str(Path(identity).expanduser()), "-o", "BatchMode=yes",
-            "-o", "StrictHostKeyChecking=yes", f"{ssh_host}:{remote}", str(out),
-        ]
-        subprocess.run(pull, check=True, capture_output=True, text=True, timeout=60)
-        if out.exists() and out.stat().st_size > 2000:
-            return f"/posters/{film_id}.jpg"
+        res = subprocess.run(cmd, check=True, capture_output=True, text=False, timeout=50)
+        return res.stdout
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError):
         return None
-    return None
+
+
+def localize_douban_poster(film_id: str, poster_url: str, identity: str, ssh_host: str) -> str | None:
+    """Download a Douban, TMDB, or Weibo sinaimg poster into public/posters/."""
+    if not is_allowed_remote_poster(poster_url):
+        return None
+    existing = find_existing_local_poster(film_id)
+    if existing:
+        return existing
+    host = (urlsplit(poster_url).hostname or "").lower()
+    if host == "image.tmdb.org":
+        referer = "https://www.themoviedb.org/"
+        data = _download_poster_direct(poster_url, referer)
+        if not data or not _extract_img_bytes_ext(data):
+            data = _download_poster_ssh(poster_url, referer, identity, ssh_host)
+    elif is_sinaimg_poster(poster_url):
+        referer = "https://weibo.com/"
+        data = _download_poster_ssh(poster_url, referer, identity, ssh_host)
+    else:
+        referer = "https://movie.douban.com/"
+        data = _download_poster_ssh(poster_url, referer, identity, ssh_host)
+    if not data:
+        return None
+    ext = _extract_img_bytes_ext(data)
+    if not ext:
+        return None
+    out = ROOT / "public" / "posters" / f"{film_id}{ext}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    return f"/posters/{out.name}"
 
 
 def _extract_year(meta) -> int | None:
@@ -1340,26 +1787,59 @@ def _extract_year(meta) -> int | None:
     return None
 
 
-def film_from_meta(meta, film_id, title, year):
+def film_from_meta(meta, film_id, title, year, row=None, raw_title="", row_stats=None, mismatched=False):
+    meta_safe = {} if mismatched else (meta or {})
+    effective_year = None if mismatched else year
+    synopsis = synopsis_from_sources(
+        meta_safe, row=row, raw_title=raw_title, title=title, row_stats=row_stats, mismatched=mismatched,
+    )
     film = {
         "id": film_id, "title": title,
-        "synopsis": clean_synopsis(meta.get("intro")),
-        "directors": strings(meta.get("directors")),
-        "cast": strings(meta.get("actors")), "genres": strings(meta.get("genres")),
-        "country": strings(meta.get("countries")), "streaming": [],
+        "synopsis": synopsis,
+        "directors": strings(meta_safe.get("directors")),
+        "cast": strings(meta_safe.get("actors")), "genres": strings(meta_safe.get("genres")),
+        "country": strings(meta_safe.get("countries")), "streaming": [],
     }
-    if year is not None:
-        film["year"] = year
-    original = safe_text(meta.get("original_title"))
+    if effective_year is not None:
+        film["year"] = effective_year
+    original = safe_text(meta_safe.get("original_title"))
     if original and original != title:
         film["titleEn"] = original
-    poster = meta.get("poster", "")
-    if is_allowed_remote_poster(poster):
-        film["poster"] = poster
-    runtime = re.search(r"\d+", " ".join(strings(meta.get("durations"))))
+    candidates = poster_candidates_from_sources(
+        meta_safe, row=row, raw_title=raw_title, title=title, row_stats=row_stats, mismatched=mismatched,
+    )
+    if candidates:
+        film["poster"] = candidates[0]
+    runtime = re.search(r"\d+", " ".join(strings(meta_safe.get("durations"))))
     if runtime:
         film["runtime"] = int(runtime.group())
     return film
+
+
+_CATALOG_JUNK_CHECK_RE = re.compile(
+    r"自译推荐|根据?随机荐片|字幕组|翻译[&＆]|校对[&＆]|压制[：:]|内封简?中|内嵌简?中|自压|夸克|百度网盘|\bJP-\d{2,4}\b"
+)
+
+
+def catalog_counts(films: list[dict]) -> dict[str, int]:
+    """Count missing posters, missing synopses, and remaining share-junk synopses."""
+    no_poster = 0
+    no_synopsis = 0
+    junk_synopsis = 0
+    for film in films:
+        if not film.get("poster"):
+            no_poster += 1
+        syn = str(film.get("synopsis") or "").strip()
+        if not syn:
+            no_synopsis += 1
+        elif clean_synopsis(syn) != syn or _SHARE_JUNK_SYN_RE.search(syn) or _CATALOG_JUNK_CHECK_RE.search(syn):
+            junk_synopsis += 1
+    return {
+        "total": len(films),
+        "no_poster": no_poster,
+        "no_synopsis": no_synopsis,
+        "junk_synopsis_remaining": junk_synopsis,
+    }
 
 
 def _resolve_film_id(douban: str, title: str, year: int | None, by_id: dict) -> str:
@@ -1450,6 +1930,9 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
     for item in news:
         if RESOURCE.search(f'{item.get("summary", "")} {item.get("detail", "")}'):
             first_resource.setdefault(item["filmId"], item)
+    row_stats = _row_stats(peek)
+    poster_fallbacks: dict[str, list[str]] = {}
+    updated_film_ids: set[str] = set()
     report = {
         "date": day,
         "timezone": "Asia/Shanghai",
@@ -1547,16 +2030,39 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
             src_iso = datetime.now(SHANGHAI).isoformat(timespec="seconds")
         src_ts = parse_ts(src_iso)
 
+        mismatched_enrich = mismatched or (douban in MISMATCHED_ENRICH_DOUBAN_IDS)
         film_id = TITLE_ALIASES.get(title) or _resolve_film_id(douban, title, year, by_id)
         old_film_title = (by_id.get(film_id) or {}).get("title") or ""
-        new_film = film_from_meta(meta, film_id, title, year)
+        new_film = film_from_meta(
+            meta,
+            film_id,
+            title,
+            year,
+            row=row,
+            raw_title=raw_title,
+            row_stats=row_stats,
+            mismatched=mismatched_enrich,
+        )
+        candidates_urls = poster_candidates_from_sources(
+            {} if mismatched_enrich else meta,
+            row=row,
+            raw_title=raw_title,
+            title=title,
+            row_stats=row_stats,
+            mismatched=mismatched_enrich,
+        )
+        if len(candidates_urls) > 1:
+            existing_fb = poster_fallbacks.setdefault(film_id, [])
+            for extra_url in candidates_urls[1:]:
+                if extra_url not in existing_fb:
+                    existing_fb.append(extra_url)
         imported = next((f for f in catalog["films"] if f["id"] == film_id), None)
         if imported is not None:
             old_film_title = imported.get("title") or ""
             merged = merge_film(imported, new_film)
             if merged != imported:
                 imported.update(merged)
-                report["films_updated"] += 1
+                updated_film_ids.add(film_id)
         elif film_id not in by_id:
             catalog["films"].append(new_film)
             by_id[film_id] = new_film
@@ -1641,6 +2147,77 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
         first_resource[film_id] = notice
         report["news_added"] += 1
         report["added"].append({"filmId": film_id, "title": film_title, "weiboUrl": notice["weiboUrl"]})
+
+    # Re-clean existing synopses and match already-local or row posters on all
+    # catalog entries (including films skipped or absent from the active peek loop).
+    rows_by_title: dict[str, dict] = {}
+    for row in peek:
+        rt = str(row.get("title") or "").strip()
+        for key in (rt, clean_title(rt)):
+            if key and key not in rows_by_title:
+                rows_by_title[key] = row
+
+    for film in catalog.get("films", []):
+        fid = str(film.get("id") or "")
+        touched_film = False
+        if "synopsis" in film:
+            original_syn = film.get("synopsis") or ""
+            cleaned_syn = clean_synopsis(original_syn)
+            if cleaned_syn:
+                if cleaned_syn != original_syn:
+                    film["synopsis"] = cleaned_syn
+                    touched_film = True
+            else:
+                ftitle = str(film.get("title") or "")
+                fallback_row = rows_by_title.get(ftitle) or rows_by_title.get(clean_title(ftitle))
+                filled = ""
+                if fallback_row is not None:
+                    fb_douban = str(fallback_row.get("douban_id") or "").strip()
+                    filled = synopsis_from_sources(
+                        {"intro": fallback_row.get("intro"), "intro_from": fallback_row.get("intro_from"), "douban_id": fb_douban},
+                        row=fallback_row,
+                        raw_title=str(fallback_row.get("title") or ""),
+                        title=ftitle,
+                        row_stats=row_stats,
+                        mismatched=(fb_douban in MISMATCHED_ENRICH_DOUBAN_IDS),
+                    )
+                if filled:
+                    film["synopsis"] = filled
+                    touched_film = True
+                elif original_syn:
+                    film["synopsis"] = ""
+                    touched_film = True
+        if not film.get("poster") and fid:
+            existing_local = find_existing_local_poster(fid)
+            if existing_local:
+                film["poster"] = existing_local
+                touched_film = True
+            else:
+                ftitle = str(film.get("title") or "")
+                fallback_row = rows_by_title.get(ftitle) or rows_by_title.get(clean_title(ftitle))
+                if fallback_row is not None:
+                    fb_douban = str(fallback_row.get("douban_id") or "").strip()
+                    cands = poster_candidates_from_sources(
+                        {},
+                        row=fallback_row,
+                        raw_title=str(fallback_row.get("title") or ""),
+                        title=ftitle,
+                        row_stats=row_stats,
+                        mismatched=(fb_douban in MISMATCHED_ENRICH_DOUBAN_IDS),
+                    )
+                    if cands:
+                        film["poster"] = cands[0]
+                        if len(cands) > 1:
+                            existing_fb = poster_fallbacks.setdefault(fid, [])
+                            for extra_url in cands[1:]:
+                                if extra_url not in existing_fb:
+                                    existing_fb.append(extra_url)
+                        touched_film = True
+        if touched_film and fid:
+            updated_film_ids.add(fid)
+    report["films_updated"] = len(updated_film_ids)
+    if poster_fallbacks:
+        report["poster_fallbacks"] = poster_fallbacks
     return catalog, news, report
 
 
@@ -1677,9 +2254,7 @@ def call_with_retries(fn, retries=FETCH_RETRIES, pause_seconds=0):
 
 def fetch_api(path, args):
     url = args.api_base.rstrip("/") + path
-    cmd = ["ssh", "-i", str(Path(args.identity).expanduser()), "-o", "BatchMode=yes",
-           "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=yes", args.ssh_host,
-           "curl -fsS --max-time 30 " + shlex.quote(url)]
+    cmd = _ssh_cmd(args.identity, args.ssh_host, "curl -fsS --max-time 30 " + shlex.quote(url))
 
     def once():
         result = subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=50)
@@ -1701,12 +2276,15 @@ def load_details(titles, fetch_one, max_workers=3):
 
     details = {}
     failures = []
+    total = len(titles)
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        for title, payload, error in pool.map(wrapped, titles):
+        for idx, (title, payload, error) in enumerate(pool.map(wrapped, titles), 1):
             if error:
                 failures.append(error)
             else:
                 details[title] = payload
+            if idx % 100 == 0 or idx == total:
+                print(f"[detail] {idx}/{total} (failures={len(failures)})", file=sys.stderr, flush=True)
     return details, failures
 
 
@@ -1783,28 +2361,60 @@ def main():
 
     details, detail_failures = load_details(titles, fetch_detail, max_workers=max(1, int(args.workers)))
     data_dir = ROOT / "src" / "data"
+    catalog_path = data_dir / "movie-peek-catalog.json"
+    existing_catalog = read_json(catalog_path) if catalog_path.exists() else {"films": []}
+    counts_before = catalog_counts(existing_catalog.get("films", []))
     catalog, news, report = plan_ingest(
         rows, details, data_dir, args.date, args.min_year,
         failed_detail_titles={item["title"] for item in detail_failures},
     )
+    poster_fallbacks = report.pop("poster_fallbacks", {})
     report["detail_failures"] = detail_failures
-    # Douban and TMDB hotlinks are both downloaded. Dry-run only lists them.
+    report["counts_before"] = counts_before
+    # Douban, TMDB, and fallback sinaimg hotlinks are all localized; dry-run only lists them.
     pending = localize_poster_plan(catalog.get("films", []))
     report["posters_localized"] = 0
+    report["posters_failed"] = []
     if args.dry_run:
         report["posters_to_localize"] = pending
     else:
-        by_id = {item["filmId"]: item["remote"] for item in pending}
+        (ROOT / "public" / "posters").mkdir(parents=True, exist_ok=True)
+        by_id_remote = {item["filmId"]: item["remote"] for item in pending}
+        targets = []
         for film in catalog.get("films", []):
-            remote = by_id.get(film.get("id"))
+            fid = film.get("id")
+            remote = by_id_remote.get(fid)
             if not remote:
                 continue
-            local = localize_douban_poster(film["id"], remote, args.identity, args.ssh_host)
-            if local:
-                film["poster"] = local
-                report["posters_localized"] += 1
-            else:
-                film.pop("poster", None)
+            urls = list(dict.fromkeys([remote, *(poster_fallbacks.get(fid) or [])]))
+            targets.append((film, urls))
+
+        def _localize_one(pair):
+            film, urls = pair
+            fid = film["id"]
+            for url in urls:
+                local = localize_douban_poster(fid, url, args.identity, args.ssh_host)
+                if local:
+                    return film, local
+            return film, None
+
+        max_workers = max(1, min(8, int(args.workers)))
+        total_targets = len(targets)
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            for idx, (film, local) in enumerate(pool.map(_localize_one, targets), 1):
+                if local:
+                    film["poster"] = local
+                    report["posters_localized"] += 1
+                else:
+                    film.pop("poster", None)
+                    report["posters_failed"].append({"filmId": film.get("id"), "title": film.get("title", "")})
+                if idx % 100 == 0 or idx == total_targets:
+                    print(
+                        f"[poster] {idx}/{total_targets} (ok={report['posters_localized']} failed={len(report['posters_failed'])})",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+    report["counts_after"] = catalog_counts(catalog.get("films", []))
     if not args.dry_run:
         # Only explicit allowlisted metadata and Weibo URLs reach these files.
         for filename, data in [("movie-peek-catalog.json", catalog), ("auteur-news.json", news)]:

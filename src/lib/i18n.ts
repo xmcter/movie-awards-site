@@ -638,9 +638,15 @@ export function splitFilmCopyEn(film: Film): { plot: string; background: string 
     return { plot: rawEn, background: backgroundEn };
   }
   if (!rawEn) return { plot: "", background: "" };
-  // Award-only Chinese synopsis (no background) -> English goes to background too.
+  // Mirror Chinese: only pure award/schedule copy goes to background.
   const zhSynopsis = (film.synopsis || "").trim();
-  if (zhSynopsis && /第\d+届|荣誉金狮|评委主席|日程公布|长片报名/.test(zhSynopsis)) {
+  const awardScheduleOnly =
+    Boolean(zhSynopsis) &&
+    /第\d+届|荣誉金狮|评委主席|日程公布|长片报名/.test(zhSynopsis) &&
+    !/执导|自编自导|导演[：:]|导演作品|主演|讲述|故事|改编|聚焦|围绕|记录|描绘|关于|生活|发现|面对|一名|一位|一个|少年|少女|女孩|男孩|入围|提名作品|获奖作品|剧情片|纪录片|动画/.test(
+      zhSynopsis,
+    );
+  if (awardScheduleOnly) {
     return { plot: "", background: rawEn };
   }
   return { plot: rawEn, background: "" };

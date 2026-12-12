@@ -1483,7 +1483,8 @@
         "votes": 182,
         "tmdbId": 1281331,
         "updatedAt": "2026-11-27T02:07:42.925Z"
-      }
+      },
+      "poster": "/posters/the-social-reckoning.jpg"
     },
     {
       "id": "the-mongoose",
@@ -1523,7 +1524,8 @@
         "votes": 271,
         "tmdbId": 1294189,
         "updatedAt": "2026-11-27T02:07:42.925Z"
-      }
+      },
+      "poster": "/posters/the-mongoose.jpg"
     },
     {
       "id": "by-any-means",

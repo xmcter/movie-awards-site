@@ -653,7 +653,14 @@ export function splitFilmCopy(film: Film, locale: Locale = "zh"): {
   if (background) {
     return { plot: raw, background };
   }
-  if (raw && AWARD_ONLY.test(raw)) {
+  // 纯奖项/日程才挪到创作背景；含导演/剧情/改编等影片信息的简介（即使带「第N届」）仍作列表 plot。
+  const awardScheduleOnly =
+    Boolean(raw) &&
+    AWARD_ONLY.test(raw) &&
+    !/执导|自编自导|导演[：:]|导演作品|主演|讲述|故事|改编|聚焦|围绕|记录|描绘|关于|生活|发现|面对|一名|一位|一个|少年|少女|女孩|男孩|入围|提名作品|获奖作品|剧情片|纪录片|动画/.test(
+      raw,
+    );
+  if (awardScheduleOnly) {
     return { plot: "", background: raw };
   }
   return { plot: raw, background: "" };

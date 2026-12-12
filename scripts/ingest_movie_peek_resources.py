@@ -1467,6 +1467,44 @@ def clean_synopsis(value):
     s = re.sub(r"[，,、]\s*$", "", s).strip()
     s = re.sub(r"\s+", " ", s).strip(" ，,")
 
+
+    # Strip trailing bluray / size / subtitle-library packaging; keep preceding film copy.
+
+    s = re.sub(r"(（(?:19|20)?\d{2}\)|\((?:19|20)?\d{2}\))\s*中文字幕\s*", r"\1 ", s).strip()
+
+    before = s
+    s = re.sub(
+        r"[，,。.\s]*蓝光\s*1080P?[，,]?\s*\d+(?:\.\d+)?G[Bb]?.*$",
+        "",
+        s,
+        flags=re.I,
+    ).strip()
+    s = re.sub(
+        r"[，,。.\s]*(?:外挂|内封|内嵌)?中文字幕(?:取自|来自|来自于)?\S.*$",
+        "",
+        s,
+    ).strip()
+    s = re.sub(
+        r"[，,。.\s]*外挂中文字幕取自\S.*$",
+        "",
+        s,
+    ).strip()
+    s = re.sub(
+        r"[，,。.\s]*感谢微博网友@\S+\s*的投稿[，,]?\s*带来他自译的这部《[^》]+》。\s*",
+        " ",
+        s,
+    ).strip()
+    s = re.sub(
+        r"[，,。.\s]*该字幕由\S+根据英文字幕自译\s*",
+        " ",
+        s,
+    ).strip()
+    s = re.sub(r"[，,。.\s]*官方中字\s*$", "", s).strip()
+    s = re.sub(r"\s+", " ", s).strip(" ，,")
+    if s != before:
+        had_share_wrapper = True
+
+    # Drop leftover translator-only crumbs.
     if re.fullmatch(r"(?:翻译|校对|后期|压制)[:：].*", s):
         return ""
     # Title + (year) + (country director) only — prefer salvaged director credit.

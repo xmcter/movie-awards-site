@@ -184,6 +184,19 @@ function compactMetaBlock(text: string): string {
     name = name.replace(/\s+[A-Z][a-z].*$/, "").trim();
     if (name.length >= 2 && name.length <= 30) parts.push("导演：" + name);
   }
+  m = /编剧\s*[:：]?\s*([^类型制片国家语言上映片长IMDb又名原名主演年代产地]{2,60})/.exec(s);
+  if (m) {
+    let w = m[1].trim().split(/\s{2,}|\s(?=主演|类型)/)[0].trim();
+    w = w.replace(/\s+[A-Z][a-z].*$/, "").trim();
+    if (w.length >= 2 && w.length <= 40) parts.push("编剧：" + w);
+  }
+  m = /主演\s*[:：]?\s*([^类型制片国家语言上映片长IMDb又名原名年代产地]{2,80})/.exec(s);
+  if (m) {
+    let c = m[1].trim().split(/\s{2,}|\s(?=类型)/)[0].trim();
+    // keep up to 3 names
+    c = c.split(/\s*\/\s*|\s*、\s*/).slice(0, 3).join(" / ");
+    if (c.length >= 2 && c.length <= 60) parts.push("主演：" + c);
+  }
   const awards = s.match(/(?:★\s*)?(?:第?\d+届[^★。，]{2,48}?(?:最佳\S+|提名|大奖|金豹奖|金熊奖|金狮奖|金棕榈|审团大奖))/g) || [];
   for (const a0 of awards.slice(0, 4)) {
     const a = a0.replace(/\s+/g, " ").replace(/^[★\s]+/, "").trim();
@@ -275,11 +288,14 @@ export function cleanReleaseSynopsis(text: string): string {
       .trim();
   }
 
+  const looksLikeCleanCredits =
+    /^《[^》]+》\s*导演\s*[:：]/.test(s) && !/[◎洗版IMDb]/.test(s) && s.length <= 220;
   const isMetaBlock =
-    /^洗版(?=\s|$)/.test(s) ||
-    /(?:^|\s)◎\s*(?:译\s*名|片\s*名)/.test(s) ||
-    /(?:^|\s)片名\s+\S+.*?(?:原名|又名|导演)/.test(s) ||
-    (/导演\s*[:：]/.test(s) && /(?:编剧|主演|类型|制片国家|上映日期)\s*[:：]/.test(s));
+    !looksLikeCleanCredits &&
+    (/^洗版(?=\s|$)/.test(s) ||
+      /(?:^|\s)◎\s*(?:译\s*名|片\s*名)/.test(s) ||
+      /(?:^|\s)片名\s+\S+.*?(?:原名|又名|导演)/.test(s) ||
+      (/导演\s*[:：]/.test(s) && /(?:编剧|主演|类型|制片国家|上映日期)\s*[:：]/.test(s)));
   if (isMetaBlock) {
     hadShareWrapper = true;
     const mImdb = /IMDb\s*[:：]?\s*tt\d+\s*/i.exec(s);

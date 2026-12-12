@@ -121,12 +121,14 @@ _CHANNEL_HEADER_BODY_RE = re.compile(
     r"[vV]\d+(?:\.\d+)*\s*版?\s*(?:更新|升级|发布|说明|通知)|"
     r"[vV]\d+(?:\.\d+)*\s*版|"
     r"版本更新|更新(?:公告|日志|说明|通知)|"
-    r"(?:资源|片单|补档|置顶|寻片)?(?:公告|通知|汇总|合集)"
+    r"(?:资源|片单|补档|置顶|寻片)?(?:公告|通知|汇总|合集)|"
+    r"复[一二三四五六七八九十壹贰叁肆伍陆柒捌玖拾\d]+(?:\s*(?:PLUS|Plus|plus|PRO|Pro|MAX|Max|VIP|版|号))?"
     r")$"
 )
 _COLLECTION_PROMO_RE = re.compile(
     r"(?:"
     r"\d+\s*部\s*(?:影片|电影|佳片|新片|短片|片单|合集)|"
+    r"合集[】\])）]?\s*[:：(\[（【]?\s*[0-9一二三四五六七八九十百千]+\s*部|"
     r"(?:影片|电影|新片|佳片|资源|补档|全套|翻译)\s*合集|"
     r"翻译计划\s*\d+\s*部|"
     r"(?:这是|本[号博人]).{0,24}(?:合集|片单|汇总|计划|自取|找片)|"
@@ -141,6 +143,8 @@ _BADGE_BRACKET_RE = re.compile(
     rf"^(?:\d{{4}}(?:[^\s]{{0,6}}(?:新片|电影|佳作|推荐|高分))?|豆瓣\s*[\d.]+分?|IMDb\s*[\d.]+|"
     r"高清|超清|蓝光|自压|自译|首发|补档|新片|推荐|高分推荐|高分|经典|纪录片|短片|动画|获奖|入围|提名|"
     r"(?:高分|年度|必看|冷门|小众|经典|获奖)?(?:新片|佳作|推荐)|"
+    r"(?:[\u4e00-\u9fff·]{0,6}\s*)?推荐(?:指数|度)(?:[:：\s].*)?|"
+    r"肥猫(?:推荐|评分|打分|影评|精选|片单).*|"
     rf"(?:{_COUNTRIES_PATTERN})(?:[\s/·,，、:：].*)?|"
     r"(?:导演|主演|编剧|制片|国家|地区|语言|类型|片长|年份|豆瓣|IMDb)\s*[:：].*)$",
     re.I,
@@ -178,7 +182,8 @@ _TAG_SPLIT_RE = re.compile(
 )
 _LEADING_TAG_RE = re.compile(rf"^(?:{_CN_TAG_BODY}|{_LATIN_TAG_BODY})\s+(?=\S)")
 _LEADING_HEADER_RE = re.compile(
-    r"^(?:每日|每天|每周|今日)(?:一部|一影|精选|推荐|佳片|好片|电影)\s*(?:[｜|:：/]\s*|\s+)(?=\S)"
+    r"^(?:(?:每日|每天|每周|今日)(?:一部|一影|精选|推荐|佳片|好片|电影)\s*(?:[｜|:：/]\s*|\s+)"
+    r"|(?:肥猫\s*推荐\s*[:：]\s*(?=[^0-9.])|肥猫推荐指数\s*[:：]\s*[\d.★☆/]+\s+))(?=\S)"
 )
 _LEADING_BLURB_RE = re.compile(
     rf"^(?:"
@@ -215,8 +220,36 @@ _TAIL_BLURB_RE = re.compile(
     r"\s+(?:聚焦|讲述|围绕|改编自|灵感(?:源自|来自)|故事(?:讲述|发生|围绕|聚焦)|"
     r"本片(?:讲述|聚焦|围绕)|影片(?:讲述|聚焦|围绕)).*$"
 )
+_FATCAT_TAIL_BODY = r"肥猫(?:推荐(?:指数|度)?|评分|打分|影评|精选|片单|推(?:荐|$)|[:：\s].*|$)"
+_RECOMMEND_TAIL_BODY = r"(?:肥猫\s*|[\u4e00-\u9fff]{0,4})?推荐(?:指数|度)(?:[:：\s].*)?"
+_TAIL_RATING_RE = re.compile(
+    rf"(?:^|\s+|[，,：:]\s*)(?:豆瓣|IMDb)\s*[:：]?\s*[\d.]+分?.*$"
+    rf"|^(?:(?:肥猫\s*)?推荐(?:指数|度)(?:[:：\s].*)?|{_FATCAT_TAIL_BODY}).*$"
+    rf"|(?:\s+|[，,：:]\s*)(?:{_RECOMMEND_TAIL_BODY}|{_FATCAT_TAIL_BODY}).*$",
+    re.I,
+)
+_PASTE_COUNTRY_TOKEN_RE = re.compile(rf"^(?:{_COUNTRIES_PATTERN})(?:地区|电影|片)?$")
+_PASTE_YEAR_TOKEN_RE = re.compile(r"^(?:19|20)\d{2}年?$")
+_PASTE_MODIFIER_PATTERN = (
+    r"(?:高分|超高分|豆瓣高分|经典|冷门|小众|必看|热门|最新|新片|年度|宝藏|硬核|烧脑|"
+    r"治愈|催泪|震撼|暗黑|唯美|重口|大尺度|尺度|限制级|R级|禁片|院线|口碑|获奖|优质)"
+)
+_PASTE_GENRE_PATTERN = (
+    r"(?:剧情|喜剧|动作|爱情|科幻|动画|悬疑|惊悚|恐怖|犯罪|奇幻|冒险|灾难|战争|历史|"
+    r"传记|音乐|歌舞|西部|武侠|古装|家庭|儿童|青春|文艺|伦理|同性|纪录|实验|黑色|"
+    r"心理|运动|体育|校园|职场|宫廷|魔幻|丧尸|推理|谍战|警匪|黑帮|公路|乡村|都市|"
+    r"女性|励志|短片)"
+)
+_PASTE_BARE_GENRE_RE = re.compile(rf"^{_PASTE_GENRE_PATTERN}$")
+_PASTE_GENRE_TOKEN_RE = re.compile(
+    rf"^(?:{_PASTE_MODIFIER_PATTERN}*(?:{_PASTE_GENRE_PATTERN}){{1,2}}(?:片|电影|长片|动画|剧|佳作|佳片|好片|神作)?|"
+    rf"{_PASTE_MODIFIER_PATTERN}+(?:电影|影片|佳片|好片|新片|佳作|神作|推荐)?|"
+    r"(?:豆瓣\s*[\d.]+分?|IMDb\s*[\d.]+|[\d.]+分|推荐|精选|电影|影片|佳片|好片|新片|大片|佳作|神作|力作))$",
+    re.I,
+)
+_CHANNEL_SUFFIX_RE = re.compile(r"\s*[丨｜|]\s*[A-Za-z0-9_\u4e00-\u9fff·-]{1,12}\s*$")
 _COMMA_BLURB_TAIL_RE = re.compile(
-    rf"^(?:灵感(?:源自|来自|来源于)?|推荐|力荐|强烈推荐|必看|豆瓣|说明|改编|执导|"
+    rf"^(?:灵感(?:源自|来自|来源于)?|推荐|力荐|强烈推荐|必看|豆瓣|说明|改编|执导|肥猫|"
     r"讲述|聚焦|围绕|故事(?:讲述|发生|围绕|聚焦)|本片|影片|一部|年度(?:十佳|最佳|必看|黑马|神作|佳作)|"
     r"根据.{0,20}改编|由.{0,20}(?:执导|主演|导演)|(?:导演|主演|编剧)\s*[:：]?|"
     rf"评分|高分|IMDb(?:\s*[:：]?\s*[\d.]|\b)|烂番茄|提示|简介|附\s*[:：]|注\s*[:：]|"
@@ -254,6 +287,35 @@ def weibo_url(value):
     return None
 
 
+def _is_genre_tag_paste(stripped: str) -> bool:
+    """True when the string is solely a country/genre/tag channel paste without a film title."""
+    body = _CHANNEL_SUFFIX_RE.sub("", stripped).strip()
+    has_channel_suffix = body != stripped.strip()
+    if not body:
+        return False
+    tokens = [tok.strip("()（）[]【】") for tok in re.split(r"[\s/·,，、]+", body) if tok.strip("()（）[]【】")]
+    if not tokens:
+        return False
+    substantive_count = 0
+    has_genre_or_tag = False
+    has_explicit_paste_tag = False
+    for tok in tokens:
+        if _PASTE_GENRE_TOKEN_RE.match(tok):
+            substantive_count += 1
+            has_genre_or_tag = True
+            if not _PASTE_BARE_GENRE_RE.match(tok):
+                has_explicit_paste_tag = True
+        elif _PASTE_COUNTRY_TOKEN_RE.match(tok) or _PASTE_YEAR_TOKEN_RE.match(tok):
+            substantive_count += 1
+        elif _STANDALONE_TAG_RE.match(tok):
+            continue
+        else:
+            return False
+    if not has_genre_or_tag:
+        return False
+    return substantive_count >= 2 or (has_channel_suffix and has_explicit_paste_tag)
+
+
 def non_film_post_reason(value: str) -> str | None:
     """Return a skip reason when the whole string is clearly a non-film share post."""
     raw = str(value or "").strip()
@@ -266,6 +328,8 @@ def non_film_post_reason(value: str) -> str | None:
         return None
     if _CHANNEL_HEADER_BODY_RE.match(stripped):
         return "non-film share post (channel header or update notice)"
+    if _is_genre_tag_paste(stripped):
+        return "non-film share post (genre or tag channel paste)"
     without_link = re.sub(r"\s+(?:资源|网盘|分享|补档)?链接\s*$", "", stripped)
     if not re.search(r"《[^《》]+》", raw) and _OBITUARY_POST_RE.match(without_link):
         return "non-film share post (tribute or memorial)"
@@ -303,11 +367,14 @@ def _strip_closed_meta_parens(value: str) -> str:
 
 def _strip_trailing_foreign_title(value: str) -> str:
     """Drop appended or truncated foreign-script original title after a Chinese title."""
-    match = re.match(r"^([\u4e00-\u9fff].*?[^\s:：,，、])\s+([^\u4e00-\u9fff]+)$", value)
+    match = re.match(
+        r"^([\u4e00-\u9fff].*?[^\s,，、/])(?:\s+[/\-–—]?\s*|(?<=[\u4e00-\u9fff])/)([^\u4e00-\u9fff]+)$",
+        value,
+    )
     if not match:
         return value
     cn_head, foreign_tail = match.group(1).strip(), match.group(2).strip()
-    if not cn_head or not re.search(r"[\u4e00-\u9fff]", cn_head):
+    if not cn_head or cn_head.endswith((":", "：")) or not re.search(r"[\u4e00-\u9fff]", cn_head):
         return value
     # Keep short all-caps acronyms/numbers/Roman numerals that belong to the Chinese title (e.g. 再见 UFO, 流浪地球 2).
     if re.fullmatch(r"[A-Z0-9.+/-]{1,5}", foreign_tail):
@@ -352,6 +419,7 @@ def _clean_title_tail(value: str) -> str:
             if _clean_title_tail(candidate):
                 value = candidate
     value = _strip_unclosed_trailing_parens(value)
+    value = value.rstrip(" :：、,，")
     value = _strip_closed_meta_parens(value)
     parts = _TAG_SPLIT_RE.split(value, maxsplit=1)
     had_tag = len(parts) > 1
@@ -373,8 +441,8 @@ def _clean_title_tail(value: str) -> str:
     value = _TAIL_AWARD_RE.sub("", value)
     value = _TAIL_CREW_RE.sub("", value)
     value = _TAIL_BLURB_RE.sub("", value)
-    value = re.sub(r"\s+(?:豆瓣|IMDb)\s*[:：]?\s*[\d.]+分?.*$", "", value, flags=re.I)
-    value = value.rstrip("，,、 ")
+    value = _TAIL_RATING_RE.sub("", value)
+    value = value.rstrip("，,、:： ")
     value = _GENRE_TAIL_RE.sub("", value)
     value = _strip_closed_meta_parens(value)
     trailing_stripped = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片|(?:资源|网盘|分享|补档)?链接)\s*$", "", value)
@@ -398,6 +466,7 @@ def _clean_title_tail(value: str) -> str:
         "",
         value,
     )  # split at " 4K" or truncated "+ 官" leaves residue
+    value = value.rstrip("，,、:： ")
     value = _strip_trailing_foreign_title(value)
     value = _strip_trailing_cjk_residue(value)
     cleaned = re.sub(r"\s+", " ", value).strip(" :：、,，《》「」『』")

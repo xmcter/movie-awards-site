@@ -214,6 +214,25 @@ class ImporterTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(clean_title(raw), expected)
 
+    def test_clean_title_third_pass_dry_run_garbage_titles(self):
+        cases = [
+            ("爱情是狗娘 Amores Perros 肥猫推荐指数：4", "爱情是狗娘"),
+            ("爱情是狗娘 推荐指数：4", "爱情是狗娘"),
+            ("爱情是狗娘，肥猫推荐指数：4", "爱情是狗娘"),
+            ("向往的冒险 Das geträumte Abenteuer :", "向往的冒险"),
+            ("向往的冒险 (德国) :", "向往的冒险"),
+            ("向往的冒险：", "向往的冒险"),
+            ("青春共体 The Body +", "青春共体"),
+            ("The Body + :", "The Body"),
+            ("青春共体 巴希尔·达·库尼亚 :", "青春共体"),
+            ("肥猫流浪记", "肥猫流浪记"),
+            ("法国中尉的女人", "法国中尉的女人"),
+            ("爱情 中字", "爱情"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(clean_title(raw), expected)
+
     def test_clean_title_returns_empty_for_non_film_share_posts(self):
         cases = [
             "这是嗯嗯翻译计划 74 部影片合集，大家自取。找片可以加图三，🛰号是 enenf",
@@ -223,6 +242,9 @@ class ImporterTests(unittest.TestCase):
             "【每日一部",
             "【每日推荐】",
             "每日佳片推荐",
+            "合集 4部",
+            "法国 高分奇幻 丨J",
+            "复肆PLUS",
         ]
         for raw in cases:
             with self.subTest(raw=raw):
@@ -236,6 +258,9 @@ class ImporterTests(unittest.TestCase):
             "悼念迈克尔·凯恩老爷子 链接",
             "每日一部",
             "【每日一部",
+            "合集 4部",
+            "法国 高分奇幻 丨J",
+            "复肆PLUS",
         ]
         real_unverified = [
             ("地姆 张吉安执导 金MA封后片", "地姆"),

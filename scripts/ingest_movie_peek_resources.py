@@ -77,12 +77,18 @@ TITLE_ALIASES = {
 WEIBO_BID_TITLE_OVERRIDES = {
     "R5ijtfmzS": "水与茴香",  # Acqua e anice / Corrado Ceron
     "RhJFqdOlB": "冬城猎凶",  # Cold Hunt poster on 夸+度 share
+    "RvDbVboRP": "朦胧的欲望",
+    "Rvheo3lMm": "防弹灵魂",
+    "P5ahRt8yk": "珍妮特星球",
 }
+SUBGROUP_TITLE_RE = re.compile(
+    r"(?:乱耳飞舞|影世绘|浪夙铭|千千又又)字幕组"
+)
 GENERIC_LABELS = {
     "推荐", "见评", "展映", "主演", "联译", "手册", "夸", "我", "A4", "不错",
     "电影手册", "分享", "链接", "佳片推荐", "🔗见评", "4KHDR 夸", "崭新之日",
+    "随机荐片", "电影评论", "花絮-全体点评",
 }
-# Prefer the full film name when Douban/meta truncates or Weibo uses a suffix.
 DOUBAN_TITLE_OVERRIDES = {
     "36246195": "蜘蛛侠：崭新之日",
     "37247814": "神探之痕迹",
@@ -934,6 +940,33 @@ def _film_name_from_text(text: str) -> str:
     return ""
 
 
+def _title_from_year_prefix(text: str) -> str:
+    """Extract film names from year-prefixed or Title (YYYY) share text."""
+    text = safe_text(text)
+    if not text:
+        return ""
+    text = re.sub(r"【[^】]*字幕组[^】]*】", " ", text)
+    text = re.sub(r"【随机荐片】", " ", text)
+    text = re.sub(r"随机荐片", " ", text)
+    m = re.match(r"^(?:19|20)\d{2}\s+([^（(【\n★]{1,40}?)\s*(?:[（(【★]|$)", text.strip())
+    if m:
+        cand = m.group(1).strip(" 《》「」")
+        if cand and cand not in GENERIC_LABELS and "字幕组" not in cand:
+            return cand
+    m = re.match(r"^([^（(【\n]{1,40}?)\s*\((?:19|20)\d{2}\)", text.strip())
+    if m:
+        cand = m.group(1).strip(" 《》「」")
+        if cand and cand not in GENERIC_LABELS and "字幕组" not in cand:
+            return cand
+    m = re.search(r"《([^》]{1,40})》", text)
+    if m:
+        cand = m.group(1).strip()
+        cand = re.split(r"\s+[A-Za-z]", cand, maxsplit=1)[0].strip()
+        if cand and cand not in GENERIC_LABELS and "字幕组" not in cand:
+            return cand
+    return ""
+
+
 def recover_display_title(raw_title: str, meta_title: str, link_titles: list[str], douban: str, synopsis: str = "", weibo_bids: list[str] | None = None) -> str:
     """Choose a film name, not a share-post label."""
     raw_title = safe_text(raw_title)
@@ -945,6 +978,22 @@ def recover_display_title(raw_title: str, meta_title: str, link_titles: list[str
             return override
     if douban in DOUBAN_TITLE_OVERRIDES:
         return DOUBAN_TITLE_OVERRIDES[douban]
+    if "花絮" in raw_title and "点评" in raw_title:
+        return ""
+    if (
+        SUBGROUP_TITLE_RE.search(raw_title)
+        or SUBGROUP_TITLE_RE.search(meta_title)
+        or "随机荐片" in raw_title
+        or "随机荐片" in meta_title
+        or ("灵感源自" in raw_title and "》" in raw_title)
+        or raw_title in {"电影评论", "随机荐片"}
+    ):
+        for text in [raw_title, meta_title, synopsis, *link_titles]:
+            recovered = _title_from_year_prefix(text) or _film_name_from_text(text)
+            if recovered and recovered not in GENERIC_LABELS and "字幕组" not in recovered and "随机荐片" not in recovered:
+                return recovered
+        return ""
+
     if re.search(r"夸\s*\+\s*度", blob) or re.fullmatch(r"(?:4K)?HDR\s*夸", clean_title(raw_title) or raw_title):
         return ""
     if "补联译武磐" in raw_title or "补联译武磐" in meta_title:

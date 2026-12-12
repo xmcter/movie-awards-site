@@ -12,7 +12,6 @@ export interface FilmIndexItem {
   douban?: string;
   thumb?: string;
   color: string;
-  initials: string;
   seen: string;
   search: string;
 }
@@ -36,11 +35,7 @@ function RowPoster({ item }: { item: FilmIndexItem }) {
           className="h-full w-full object-cover"
           onError={() => setFailed(true)}
         />
-      ) : (
-        <span className="flex h-full w-full items-center justify-center font-display text-[11px] text-white/85">
-          {item.initials}
-        </span>
-      )}
+      ) : null}
     </span>
   );
 }

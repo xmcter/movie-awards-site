@@ -12,16 +12,6 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-static";
 
-function initials(title: string): string {
-  const trimmed = title.trim();
-  if (!trimmed) return "?";
-  const latin = trimmed.match(/[A-Za-z]+/g);
-  if (latin && latin.length > 0) {
-    return latin.slice(0, 2).map((word) => word[0]!.toUpperCase()).join("");
-  }
-  return trimmed.slice(0, 1);
-}
-
 function thumbFor(poster?: string): string | undefined {
   if (!poster || /^https?:\/\//i.test(poster)) return undefined;
   const file = poster.split("/").pop()?.split(/[?#]/)[0] ?? "";
@@ -53,7 +43,6 @@ export default function FilmsPage() {
       douban: douban ? douban.score.toFixed(1) : undefined,
       thumb: thumbFor(film.poster),
       color: film.posterColors?.[0] || "#1a1a2e",
-      initials: initials(film.titleEn || film.title),
       seen: seenTokens({
         id: film.id,
         title: film.title,

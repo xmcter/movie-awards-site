@@ -9,15 +9,24 @@ import unittest
 from ingest_movie_peek_resources import (
     FETCH_RETRIES,
     FetchFailed,
-    call_with_retries,
-    clean_title,
-    recover_display_title,
+    MISMATCHED_ENRICH_DOUBAN_IDS,
     _is_cleaner_title,
+    _row_stats,
+    call_with_retries,
+    clean_synopsis,
+    clean_title,
+    is_allowed_remote_poster,
+    is_preferred_remote_poster,
+    is_sinaimg_poster,
     load_details,
     localize_poster_plan,
+    merge_film,
     non_film_post_reason,
     plan_ingest,
+    poster_candidates_from_sources,
+    recover_display_title,
     stable_lib_film_id,
+    synopsis_from_sources,
     weibo_url,
 )
 
@@ -705,6 +714,205 @@ class ImporterTests(unittest.TestCase):
         details, failures = load_details(["好", "坏", "也好"], fetch)
         self.assertEqual(set(details), {"好", "也好"})
         self.assertEqual(failures, [{"title": "坏", "error": "ssh/curl timed out", "attempts": FETCH_RETRIES + 1}])
+
+    def test_clean_synopsis_strips_share_junk_and_preserves_plots(self):
+        cases = [
+            (
+                "「自译推荐」第60届美国国家影 人协会奖最佳实验电影【晨间集会 (Morgenkreis)】(2025) 丨JP-390，翻译&校对&后期&压制：華堅馮力士， 科威特女导演巴斯玛·阿尔沙里夫执导，本片还入围第39届 最佳 ，",
+                "",
+            ),
+            (
+                "2026 错觉而已 中法双语 全面注释版（法国 埃里克·托莱达诺 / 奥利维埃·纳卡什） 本次翻译，我组为片中大量八十年代的流行梗和细节补充了注释，帮助大家更好地理解这部佳片。 法国新片《错觉而已",
+                "",
+            ),
+            (
+                "2026 错觉而已 中法双语 全面注释版（法国 埃里克·托莱达诺） 本次翻译，我组为片中大量注释。 一名教师回到巴黎郊区中学重拾旧日理想。",
+                "一名教师回到巴黎郊区中学重拾旧日理想。",
+            ),
+            (
+                "2025 防弹灵魂 瑞典语字幕 北欧现实主义剧情片，片名灵感源自瑞典摇滚乐队Kent的同名歌曲，致郁又动人的北欧少年物语。 根据随机荐片系统自动抽取，源",
+                "北欧现实主义剧情片，片名灵感源自瑞典摇滚乐队Kent的同名歌曲，致郁又动人的北欧少年物语",
+            ),
+            (
+                "「自译 」斯派克·李执行制片 第50届 审团奖最佳国际 【与我对话 (Talk Me)】(2025) 丨JP-380，翻译&校对&后期&压制：華堅馮力士， 何塞·汉纳自编自导自演，本片还提名第78届 酷儿棕榈奖短片酷儿棕榈奖、青年电",
+                "",
+            ),
+            (
+                "「自译 」2026年 “明日之豹” 单元国际竞赛特别提及奖获奖影片【初火 (Premier Feu)】(2026) 丨JP-379，翻译&校对&后期&压制：華堅馮力士，原创中英双字。 克拉拉生下了她的第一个孩子，可是产后的",
+                "克拉拉生下了她的第一个孩子，可是产后的",
+            ),
+            (
+                "监护人 (1973) (南斯拉夫 焦尔杰·卡迪耶维奇) 这是牛仔提供的高清重压制版 感谢他的压制 🐮",
+                "",
+            ),
+            (
+                "莱奥·卡拉克斯 最后一部蓝光化的电影 宝拉X Pola X 4K修复 24.8GB 中文字幕来自@白石春子 仅调轴",
+                "",
+            ),
+            (
+                "在浪中 In Waves 2026 内封官中 最新爱情传记动画剧情片 提名第79届 金摄影机奖 第39届 最佳影片、最佳动画片 第50届安纳西国际动画电影节长篇动画单元长片水晶奖 洛杉矶少年AJ痴迷滑板与绘画，邂逅热爱冲浪的女孩克里斯汀，两人迅速坠入爱河",
+                "洛杉矶少年AJ痴迷滑板与绘画，邂逅热爱冲浪的女孩克里斯汀，两人迅速坠入爱河",
+            ),
+            (
+                "爱情是狗娘 Amores Perros 2000 肥猫推荐指数：4.4/5 推荐理由： 惊艳的导演首作。 剧情简介： 三个与狗有关的故事，三段令人唏嘘的人生。 （其他有剧透） 字幕来源：R3DVD 西语字幕：",
+                "三个与狗有关的故事，三段令人唏嘘的人生。",
+            ),
+            (
+                "物质主义者 Materialists 2025 蓝光自压官方中英双字 达科塔·约翰逊 克里斯·埃文斯主演 A24出品 最新爱情喜剧 年轻且企图心旺盛的纽约恋爱顾问Lucy发现自己在完美的另一半和不完美的前任之间犹豫不决。",
+                "达科塔·约翰逊 克里斯·埃文斯主演 A24出品 最新爱情喜剧 年轻且企图心旺盛的纽约恋爱顾问Lucy发现自己在完美的另一半和不完美的前任之间犹豫不决。",
+            ),
+            (
+                "地姆 2025 张吉安执导 金MA封后片 中字 在马来西亚跟泰国边境，一个名叫凤音的农民使用黑魔法帮助村民。",
+                "在马来西亚跟泰国边境，一个名叫凤音的农民使用黑魔法帮助村民。",
+            ),
+            (
+                "2026 持守此山 中英双语（黑山 佩塔尔·格洛马济奇 / 比利亚娜·图托罗夫） ★ 第39届欧洲电影奖 最佳影片提名 ★ 第42届圣丹斯电影节 审团大奖 世界",
+                "",
+            ),
+            (
+                "2026 与一位幻想家生活 ★ 第42届圣丹斯电影节 动画类短片 审团奖 相伴五十年的约翰和黛安娜步入晚年，生活也悄然发生变化。",
+                "相伴五十年的约翰和黛安娜步入晚年，生活也悄然发生变化。",
+            ),
+            (
+                "《唯一的家园》 拉谢尔·瑟尔/尤瓦尔·亚伯拉罕导演作品 奥斯卡最佳纪录长片获奖作品 阿拉伯/希伯来/英语中字",
+                "",
+            ),
+            (
+                "九岁女孩在战乱的伊拉克受命制作总统生日蛋糕。首有伊拉克电影进军戛纳，获戛纳电影节金摄像机最佳首作。",
+                "九岁女孩在战乱的伊拉克受命制作总统生日蛋糕。首有伊拉克电影进军戛纳，获戛纳电影节金摄像机最佳首作。",
+            ),
+            ("第79届戛纳电影节最佳导演。", "第79届戛纳电影节最佳导演。"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw[:32]):
+                self.assertEqual(clean_synopsis(raw), expected)
+
+    def test_poster_allowlist_and_candidates_prefer_douban_tmdb_over_sinaimg(self):
+        douban = "https://img1.doubanio.com/view/photo/l_ratio_poster/public/p123456.jpg"
+        tmdb = "https://image.tmdb.org/t/p/w500/abc.jpg"
+        sina = "https://wx3.sinaimg.cn/large/abc123.jpg"
+        self.assertTrue(is_preferred_remote_poster(douban))
+        self.assertTrue(is_preferred_remote_poster(tmdb))
+        self.assertFalse(is_preferred_remote_poster(sina))
+        self.assertTrue(is_sinaimg_poster(sina))
+        self.assertTrue(is_allowed_remote_poster(sina))
+
+        candidates = poster_candidates_from_sources(
+            {"douban_id": "", "poster": None},
+            row={"poster": tmdb, "poster_fallback": sina},
+            raw_title="独立短片 2025",
+            title="独立短片",
+            row_stats=_row_stats([{"poster": tmdb, "intro": ""}]),
+        )
+        self.assertEqual(candidates, [tmdb, sina])
+
+        # Shared duplicate TMDB poster on unverified row must be rejected, keeping unique sinaimg.
+        stats_dup = _row_stats([
+            {"poster": tmdb, "intro": "A"},
+            {"poster": tmdb, "intro": "B"},
+        ])
+        filtered = poster_candidates_from_sources(
+            {"douban_id": ""},
+            row={"poster": tmdb, "poster_fallback": sina},
+            raw_title="独立短片 2025",
+            title="独立短片",
+            row_stats=stats_dup,
+        )
+        self.assertEqual(filtered, [sina])
+
+        # Mismatched Douban entry uses sinaimg only, never Douban/TMDB.
+        mismatched_urls = poster_candidates_from_sources(
+            {"douban_id": "2210031", "poster": douban},
+            row={"poster": douban, "poster_fallback": sina},
+            raw_title="宝拉X",
+            title="宝拉X",
+            mismatched=True,
+        )
+        self.assertEqual(mismatched_urls, [sina])
+
+    def test_synopsis_from_sources_uses_douban_intro_and_skips_mismatched(self):
+        real_intro = "故事围绕一位年轻音乐人在冬日维也纳的漫游展开。"
+        self.assertEqual(
+            synopsis_from_sources(
+                {"douban_id": "", "intro_from": "douban", "intro": ""},
+                row={"intro_from": "douban", "intro": real_intro, "poster": "https://image.tmdb.org/t/p/w500/x.jpg"},
+                raw_title="维也纳冬日 2025",
+                title="维也纳冬日",
+                row_stats=_row_stats([{"intro": real_intro, "poster": "https://image.tmdb.org/t/p/w500/x.jpg"}]),
+            ),
+            real_intro,
+        )
+        # Opening 《OtherTitle》 contradiction on unverified row is rejected.
+        self.assertEqual(
+            synopsis_from_sources(
+                {"douban_id": "", "intro_from": "weibo", "intro": ""},
+                row={"intro_from": "douban", "intro": "《阿基米德王子历险记》是1926年的经典剪影动画。", "poster": ""},
+                raw_title="苏姆苏姆，星辰之夜 2025",
+                title="苏姆苏姆，星辰之夜",
+            ),
+            "",
+        )
+        self.assertIn("2210031", MISMATCHED_ENRICH_DOUBAN_IDS)
+        self.assertEqual(
+            synopsis_from_sources({"douban_id": "2210031", "intro_from": "douban", "intro": real_intro}, mismatched=True),
+            "",
+        )
+
+    def test_merge_film_and_plan_ingest_reclean_and_poster_precedence(self):
+        douban = "https://img1.doubanio.com/view/photo/l_ratio_poster/public/p1.jpg"
+        sina = "https://wx2.sinaimg.cn/large/s1.jpg"
+        merged = merge_film(
+            {"id": "movie-douban-1", "title": "测试", "synopsis": "2026 测试 中英双字 （法国 导演）", "poster": douban},
+            {"id": "movie-douban-1", "title": "测试", "synopsis": "", "poster": sina},
+        )
+        self.assertEqual(merged["poster"], douban)
+        self.assertEqual(merged["synopsis"], "")
+
+        with TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / "src" / "data"
+            data_dir.mkdir(parents=True)
+            (data_dir / "movie-peek-catalog.json").write_text(
+                json.dumps({
+                    "films": [{
+                        "id": "movie-douban-2210031",
+                        "title": "宝拉X",
+                        "synopsis": "宝拉X Pola X 4K修复 24.8GB 中文字幕来自@白石春子 仅调轴",
+                        "directors": [], "cast": [], "genres": [], "country": [], "streaming": [],
+                    }],
+                    "ceremonies": [],
+                }),
+                encoding="utf-8",
+            )
+            (data_dir / "auteur-news.json").write_text("[]", encoding="utf-8")
+            peek = [{
+                "title": "宝拉X 1999",
+                "douban_id": "2210031",
+                "poster": "https://img1.doubanio.com/view/photo/l_ratio_poster/public/wrong.jpg",
+                "poster_fallback": sina,
+                "posted_at": DAY + " 12:00:00",
+            }]
+            details = {
+                "宝拉X 1999": {
+                    "success": True,
+                    "meta": {
+                        "douban_id": "2210031",
+                        "title": "仙剑奇侠传",
+                        "year": "2005",
+                        "directors": ["李国立"],
+                        "intro": "李逍遥是渔村店小二。",
+                        "intro_from": "douban",
+                    },
+                    "links": [{"source": "BloggerA", "weibo_url": "https://weibo.com/1/AbCdEf", "status": "valid"}],
+                }
+            }
+            catalog, _, report = plan_ingest(peek, details, data_dir, DAY)
+            film = catalog["films"][0]
+            self.assertEqual(film["title"], "宝拉X")
+            self.assertEqual(film["synopsis"], "")
+            self.assertEqual(film["directors"], [])
+            self.assertNotIn("year", film)
+            self.assertEqual(film.get("poster"), sina)
+            self.assertEqual(report["films_updated"], 1)
 
 
 if __name__ == "__main__":

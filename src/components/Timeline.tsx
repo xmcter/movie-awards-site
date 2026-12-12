@@ -104,16 +104,6 @@ interface GroupedTimelineItem {
   priorEvents: TimelineEvent[];
 }
 
-function initials(title: string): string {
-  const trimmed = title.trim();
-  if (!trimmed) return "?";
-  const latin = trimmed.match(/[A-Za-z]+/g);
-  if (latin && latin.length > 0) {
-    return latin.slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
-  }
-  return trimmed.slice(0, 2);
-}
-
 function EventPoster({
   event,
   className,
@@ -148,11 +138,7 @@ function EventPoster({
           className="h-full w-full object-cover object-center"
           onError={() => setFailed(true)}
         />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center px-1 text-center font-display text-xl tracking-wide text-white/80">
-          {initials(event.filmTitleEn || event.filmTitle)}
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -535,8 +521,6 @@ export default function Timeline({
         e.summary,
         e.detail,
         e.badge,
-        e.weiboLabel,
-        ...(e.resourceSources ?? []),
         ...(e.directors ?? []),
         ...(e.awards ?? []),
       ]
@@ -679,7 +663,7 @@ export default function Timeline({
                         <TypeBadge type={event.type} label={displayBadge(event.badge)} headline={event.headline} locale={locale} />
                         <SourceTag label={event.sourceLabel} href={event.sourceUrl} publishedLabel={event.sourcePublishedLabel} locale={locale} />
                         {(() => {
-                          const weiboMeta = formatWeiboResourceMeta(event, locale);
+                          const weiboMeta = formatWeiboResourceMeta(event, locale, { includeBloggers: false });
                           return weiboMeta ? (
                             <span
                               data-weibo-resource-meta
@@ -795,7 +779,7 @@ export default function Timeline({
                             <span>{en ? "🎞️ Guide" : "🎞️ 导赏"}</span>
                             <span className="text-[11px] opacity-70">↗</span>
                           </a>
-                          <WeiboLink href={event.weiboUrl} label={event.weiboLabel} locale={locale} />
+                          <WeiboLink href={event.weiboUrl} locale={locale} />
                         </div>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -877,7 +861,7 @@ export default function Timeline({
                                       <TypeBadge type={p.type} label={displayBadge(p.badge)} headline={p.headline} locale={locale} />
                                       <SourceTag label={p.sourceLabel} href={p.sourceUrl} publishedLabel={p.sourcePublishedLabel} locale={locale} />
                                       {(() => {
-                                        const priorMeta = formatWeiboResourceMeta(p, locale);
+                                        const priorMeta = formatWeiboResourceMeta(p, locale, { includeBloggers: false });
                                         return priorMeta ? (
                                           <span
                                             data-weibo-resource-meta
@@ -887,7 +871,7 @@ export default function Timeline({
                                           </span>
                                         ) : null;
                                       })()}
-                                      <WeiboLink href={p.weiboUrl} label={p.weiboLabel} locale={locale} />
+                                      <WeiboLink href={p.weiboUrl} locale={locale} />
                                     </div>
                                     <Link
                                       href={pLink}

@@ -209,6 +209,7 @@ export function formatWeiboResourceMeta(
     date?: string;
   },
   locale: "zh" | "en" = "zh",
+  opts?: { includeBloggers?: boolean },
 ): { updateTime?: string; bloggers?: string; text: string } | undefined {
   const isWeiboResource = Boolean(
     item.id?.startsWith("auteur-movie-peek-") ||
@@ -216,8 +217,11 @@ export function formatWeiboResourceMeta(
       (item.weiboUrl && (item.resourceSources?.length || item.weiboLabel)),
   );
   if (!isWeiboResource) return undefined;
+  const includeBloggers = opts?.includeBloggers ?? true;
   const updateTime = formatUpdateTimeLabel(item.sourcePublishedAt || item.publishedAt || item.date, locale);
-  const bloggers = formatWeiboBloggerNames(item.resourceSources, item.weiboLabel, locale);
+  const bloggers = includeBloggers
+    ? formatWeiboBloggerNames(item.resourceSources, item.weiboLabel, locale)
+    : undefined;
   const text = [updateTime, bloggers].filter(Boolean).join(" · ");
   if (!text) return undefined;
   return { updateTime, bloggers, text };

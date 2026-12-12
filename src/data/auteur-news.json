@@ -367,7 +367,7 @@
     "sourcePublishedAt": "2026-11-09T20:36:52+08:00",
     "date": "2026-11-09",
     "kind": "release",
-    "summary": "《生化危机》已上线",
+    "summary": "《生化危机：爆发夜》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RqCqFyCRS",
@@ -1807,7 +1807,8 @@
     "weiboLabel": "微博·华坚冯力士v",
     "summaryEn": "Klara and the Sun is now available",
     "resourceSources": [
-      "微博·华坚冯力士v"
+      "微博·找片大师伊万",
+      "微博·不爱吃饭的大马猴"
     ]
   },
   {
@@ -11363,7 +11364,7 @@
     "sourcePublishedAt": "2025-08-06T16:32:17+08:00",
     "date": "2025-08-06",
     "kind": "release",
-    "summary": "《无赦之仇 광장 广场 / Mercy For None》已上线",
+    "summary": "《无赦之仇 광장 广场》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/PEz9D3c6u",
@@ -13292,7 +13293,7 @@
     "sourcePublishedAt": "2026-10-22T11:39:16+08:00",
     "date": "2026-10-22",
     "kind": "release",
-    "summary": "《结局 Upshot)》已上线",
+    "summary": "《结局》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
     "source": "https://m.weibo.cn/detail/RnPdwtwzn",
@@ -13388,23 +13389,6 @@
     "weiboLabel": "微博·找片大师伊万",
     "resourceSources": [
       "微博·找片大师伊万"
-    ]
-  },
-  {
-    "id": "movie-peek-movie-lib-f4c8ac50-first-resource",
-    "filmId": "movie-lib-f4c8ac50",
-    "publishedAt": "2026-08-19T17:30:43+08:00",
-    "sourcePublishedAt": "2026-08-19T17:30:43+08:00",
-    "date": "2026-08-19",
-    "kind": "release",
-    "summary": "《拍得不错》已上线",
-    "detail": "",
-    "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/Re8aosFkK",
-    "weiboUrl": "https://m.weibo.cn/detail/Re8aosFkK",
-    "weiboLabel": "微博·kkyy",
-    "resourceSources": [
-      "微博·kkyy"
     ]
   },
   {
@@ -13728,6 +13712,57 @@
     "weiboLabel": "微博·夙月悠棠i",
     "resourceSources": [
       "微博·夙月悠棠i"
+    ]
+  },
+  {
+    "id": "movie-peek-movie-lib-303b851a-first-resource",
+    "filmId": "movie-lib-303b851a",
+    "publishedAt": "2026-11-10T19:14:33+08:00",
+    "sourcePublishedAt": "2026-11-10T19:14:33+08:00",
+    "date": "2026-11-10",
+    "kind": "release",
+    "summary": "《夜王 剪辑加长版》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RqLjL9BbD",
+    "weiboUrl": "https://m.weibo.cn/detail/RqLjL9BbD",
+    "weiboLabel": "微博·便民影音馆",
+    "resourceSources": [
+      "微博·便民影音馆"
+    ]
+  },
+  {
+    "id": "movie-peek-movie-lib-5df1b30e-first-resource",
+    "filmId": "movie-lib-5df1b30e",
+    "publishedAt": "2026-08-19T17:30:43+08:00",
+    "sourcePublishedAt": "2026-08-19T17:30:43+08:00",
+    "date": "2026-08-19",
+    "kind": "release",
+    "summary": "《水泥》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Re8aosFkK",
+    "weiboUrl": "https://m.weibo.cn/detail/Re8aosFkK",
+    "weiboLabel": "微博·kkyy",
+    "resourceSources": [
+      "微博·kkyy"
+    ]
+  },
+  {
+    "id": "movie-peek-movie-lib-7ff2d2c5-first-resource",
+    "filmId": "movie-lib-7ff2d2c5",
+    "publishedAt": "2025-12-29T19:26:06+08:00",
+    "sourcePublishedAt": "2025-12-29T19:26:06+08:00",
+    "date": "2025-12-29",
+    "kind": "release",
+    "summary": "《鬼灭之刃：无限城篇》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/QkFNRdcbg",
+    "weiboUrl": "https://m.weibo.cn/detail/QkFNRdcbg",
+    "weiboLabel": "微博·果氦123",
+    "resourceSources": [
+      "微博·果氦123"
     ]
   }
 ]

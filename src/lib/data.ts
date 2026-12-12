@@ -150,6 +150,54 @@ export function cleanReleaseTitle(title: string, directors: string[] = []): stri
 const CN_FEST_BULLET_RE =
   /^(?:★\s*(?:第?\d+届|\d{4}年?|入选)[^★。！？“"《\n]{2,55}?(?:最佳\S+|(?:动画类短片\s*)?(?:评审?|评委)?团大?奖(?:\s+世界)?|剧作家和作曲家协会奖|银海豚奖|特别奖|提名|获奖|世界首映|首映)(?=\s|$|★)\s*)+/;
 
+
+function hasFilmInfo(text: string): boolean {
+  return /执导|自编自导|导演|主演|编剧|获奖|提名|入围|奥斯卡|电影节|金熊|金狮|金棕榈|金豹|圣丹斯|戛纳|柏林|威尼斯|欧洲电影奖|洛迦诺|审团|评审团|最佳|讲述|故事|改编|纪录长片|纪录片|短片|动画|剧情片|喜剧|惊悚|关于|生活|发现|面对|导演作品/.test(
+    text,
+  );
+}
+
+function compactMetaBlock(text: string): string {
+  let s = text
+    .replace(/◎\s*译\s*名/g, "译名")
+    .replace(/◎\s*片\s*名/g, "片名")
+    .replace(/◎\s*类\s*别/g, "类型")
+    .replace(/◎\s*导\s*演/g, "导演")
+    .replace(/◎\s*编\s*剧/g, "编剧")
+    .replace(/◎\s*主\s*演/g, "主演")
+    .replace(/\s+/g, " ")
+    .trim();
+  s = s.replace(/\btt\d{5,}\b/g, " ").replace(/(?:WEB[-_ ]?DL|1080p|2160p|无字|夸克|百度|迅雷)\S*/gi, " ");
+  s = s.replace(/\s+/g, " ").trim();
+  const parts: string[] = [];
+  let m = /(?:《[^》]+》)/.exec(s) || /(?:译名|片名)\s*[:：]?\s*([^\s/]{1,40})/.exec(s);
+  if (m) {
+    let t = (m[1] || m[0]).trim().split("/")[0].trim();
+    if (!t.startsWith("《") && /[\u4e00-\u9fff]/.test(t)) t = "《" + t + "》";
+    if (t) parts.push(t);
+  }
+  m = /导演\s*[:：]?\s*([^类型制片国家语言上映片长IMDb又名原名编剧主演年代产地]{2,40})/.exec(s);
+  if (m) {
+    let name = m[1].trim().split(/\s{2,}|\s(?=编剧|主演|类型)/)[0].trim();
+    const cm = /^([\u4e00-\u9fff·•.]{2,20})/.exec(name);
+    if (cm) name = cm[1];
+    name = name.replace(/\s+[A-Z][a-z].*$/, "").trim();
+    if (name.length >= 2 && name.length <= 30) parts.push("导演：" + name);
+  }
+  const awards = s.match(/(?:★\s*)?(?:第?\d+届[^★。，]{2,48}?(?:最佳\S+|提名|大奖|金豹奖|金熊奖|金狮奖|金棕榈|审团大奖))/g) || [];
+  for (const a0 of awards.slice(0, 4)) {
+    const a = a0.replace(/\s+/g, " ").replace(/^[★\s]+/, "").trim();
+    if (a && !parts.join("").includes(a)) parts.push(a);
+  }
+  m = /(?:类型|类别)\s*[:：]?\s*(.+?)(?=\s*(?:导演|编剧|主演|产地|语言|上映|片长|IMDb|制片)|$)/.exec(s);
+  if (m && !/(纪录|剧情|短片|动画|喜剧|惊悚)/.test(parts.join(""))) {
+    const g = m[1].replace(/\s+/g, "").trim();
+    if (g && g.length <= 24) parts.push(g);
+  }
+  const out = [...new Set(parts.filter(Boolean))].join(" ").trim();
+  return hasFilmInfo(out) || (out.length >= 8 && out.includes("导演")) ? out : "";
+}
+
 /** 微博/资源站简介常混入字幕组署名、压制参数、随机荐片尾巴与演职员表；剥离包装保留真剧情，无剧情则清空。 */
 export function cleanReleaseSynopsis(text: string): string {
   const raw = (text || "").replace(/[\uFFFC\u200B]/g, "").trim();
@@ -158,7 +206,7 @@ export function cleanReleaseSynopsis(text: string): string {
   if (
     /本微博不发布任何电影资源|汉化[0-9一二三四五六七八九十百千万]+周年纪念日|作者\s*[:：].{0,40}垮\s*[:：]?$|^这是.{0,12}(?:翻译计划|合集).{0,80}(?:公众号|永久封禁|更新计划)|^(?:导演)?合集\s*\d+部(?=\s|$)|拿走点的赞|球球了|快来见识下反向爆火的电影|\bTC版\b|^客串\s*第.{1,4}集\s*献唱|^(?:方便下载传到网盘了|补发\s*[&＆]\s*新增[^：:]*|链接)[:：]?$|^.{1,40}电影节最新纪录\s*$/i.test(
       raw,
-    )
+    ) && !hasFilmInfo(raw)
   ) {
     return "";
   }
@@ -242,11 +290,11 @@ export function cleanReleaseSynopsis(text: string): string {
       if (!mCast) return "";
       s = s.slice(mCast.index + mCast[0].length).trim();
     } else {
-      return "";
+      return compactMetaBlock(s);
     }
   }
 
-  if (/^.{1,80}?\s超清\s+(?:自压|中英)/.test(s)) return "";
+  if (/^.{1,80}?\s超清\s+(?:自压|中英)/.test(s) && !hasFilmInfo(s)) return "";
 
   const beforeRelease = s;
   s = s
@@ -289,7 +337,7 @@ export function cleanReleaseSynopsis(text: string): string {
       .trim()
       .replace(/^(?:原创中(?:英双)?字|中英双字|中法双字|中德双字|中文字幕|内封中字|内嵌中字|外挂中字)[。，,\s]*/, "")
       .trim()
-      .replace(CN_FEST_BULLET_RE, "")
+      // Keep festival/award bullet lines (导演/奖项信息)
       .trim();
     if (s === prev) break;
     hadShareWrapper = true;
@@ -309,8 +357,8 @@ export function cleanReleaseSynopsis(text: string): string {
     )
     .trim()
     .replace(
-      /^《[^》]+》\s*(?:[\u4e00-\u9fffA-Za-z·/]+(?:主演|导演作品|执导)\s*|[^。！？]*?(?:提名|获奖|展映)作品\s*)+[\u4e00-\u9fff/]+(?:双字|字幕|中字)\s*$/,
-      "",
+      /^(《[^》]+》\s*(?:[\u4e00-\u9fffA-Za-z·/]+(?:主演|导演作品|执导)\s*|[^。！？]*?(?:提名|获奖|展映)作品\s*)+)[\u4e00-\u9fff/]+(?:双字|字幕|中字)\s*$/,
+      "$1",
     )
     .trim()
     .replace(/^《[^》]+》\s*(?:内嵌|内封|外挂)[^。！？]{0,40}$/, "")
@@ -372,18 +420,10 @@ export function cleanReleaseSynopsis(text: string): string {
   if (/^《[^》]+》\s*(?:（[^）]*）)?$/.test(s)) return "";
 
   if (hadShareWrapper) {
-    if (/^“[^”]{1,20}”$/.test(s) || s.length <= 4) return "";
-    if (s.startsWith("★") && !/[。！？]/.test(s)) return "";
+    if ((/^“[^”]{1,20}”$/.test(s) || s.length <= 4) && !hasFilmInfo(s)) return "";
+    if (s.startsWith("★") && !/[。！？]/.test(s) && !hasFilmInfo(s)) return "";
     s = s.replace(/[，,\s]*[导编主演也]$/, "").trim();
-    if (
-      /(?:执导|自编自导(?:自演)?|主演|导演)/.test(s) &&
-      !/讲述|故事|改编|聚焦|围绕|记录|描绘|构成|关于|生活|发现|面对|陷入|决定|重逢|逃|杀|爱|追寻|探索|展现|揭示|一名|一位|一对|一个|两个|三个|女孩|男孩|女人|男人|少女|少年|夫妇|兄弟|姐妹|父亲|母亲|拍过剧情片|《[^》]+》是|是[一-鿿]|首次|故意|采用|动画长片|画面|人物/.test(
-        s,
-      ) &&
-      s.length <= 85
-    ) {
-      return "";
-    }
+    // Keep director / award lines — only strip share packaging, never wipe film credits.
     return s.replace(/[，,、]\s*$/, "").trim();
   }
 

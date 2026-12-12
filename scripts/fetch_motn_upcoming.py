@@ -237,6 +237,8 @@ MANUAL_REJECT_IDS = {
     "gabriel-iglesias-legend-of-fluffy": "wrong MotN data: 2026-12-24 date belongs to Lone Star Fluffy; Legend of Fluffy premiered Jan 2025 and already streams",
     "love-is-blind-the-reunion": "reality TV reunion special, not a film (2026-12-01)",
     "the-gift-fantaisie-impromptu": "wrong MotN data: title 83132023 is the Korean series Gift (Dec 5); film's Netflix date unverified (2026-12-01)",
+    "hard-truths": "user reversed release approval and ordered removal from news site (2026-12-10); do not re-add (MotN re-added 2026-12-12)",
+    "nfl-netflix-gameday-thanksgiving-eve-packers-vs-rams": "live sports event (NFL game), not a film (2026-12-12)",
 }
 
 

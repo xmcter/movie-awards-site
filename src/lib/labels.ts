@@ -128,15 +128,13 @@ export function streamingSourceLabel(release: {
   }
 }
 
-/** 列表展示用：原文/收录短日期（不用定档日）。 */
-export function formatSourcePublishedLabel(
+/** Parse an ISO timestamp into Asia/Shanghai calendar/time parts. */
+export function shanghaiDateTimeParts(
   iso?: string,
-  opts?: { isOriginal?: boolean; now?: Date },
-): string | undefined {
-  if (!iso) return undefined;
-  const now = opts?.now || new Date();
+): { y: string; mo: string; d: string; hh?: string; mm?: string } | null {
+  if (!iso) return null;
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
-  if (!m) return undefined;
+  if (!m) return null;
   let [, y, mo, d, hh, mm] = m;
   // 有明确时区的原文时间统一转换为 Asia/Shanghai；纯日期保持日历日期。
   if (/[T ].*(?:Z|[+-]\d{2}:?\d{2})$/.test(iso)) {
@@ -150,10 +148,79 @@ export function formatSourcePublishedLabel(
       y = get("year"); mo = get("month"); d = get("day"); hh = get("hour"); mm = get("minute");
     }
   }
+  return { y, mo, d, hh, mm };
+}
+
+/** 列表展示用：原文/收录短日期（不用定档日）。 */
+export function formatSourcePublishedLabel(
+  iso?: string,
+  opts?: { isOriginal?: boolean; now?: Date },
+): string | undefined {
+  const parts = shanghaiDateTimeParts(iso);
+  if (!parts) return undefined;
+  const { y, mo, d, hh, mm } = parts;
+  const now = opts?.now || new Date();
   const day = `${Number(y) === shanghaiYear(now) ? "" : `${y}年`}${Number(mo)}月${Number(d)}日`;
   const prefix = opts?.isOriginal === false ? "收录" : "原文";
   if (hh && mm && !(hh === "00" && mm === "00")) return `${prefix} ${day} ${hh}:${mm}`;
   return `${prefix} ${day}`;
+}
+
+/** 可见更新时间戳（用于微博采集片源卡片）：「更新 MM-DD HH:MM」。 */
+export function formatUpdateTimeLabel(iso?: string, locale: "zh" | "en" = "zh"): string | undefined {
+  const parts = shanghaiDateTimeParts(iso);
+  if (!parts) return undefined;
+  const { mo, d, hh, mm } = parts;
+  const prefix = locale === "en" ? "Updated" : "更新";
+  if (hh && mm && !(hh === "00" && mm === "00")) return `${prefix} ${mo}-${d} ${hh}:${mm}`;
+  return `${prefix} ${mo}-${d}`;
+}
+
+/** 格式化微博博主名列表（保留账户名，仅在英文站将「微博·」译为 Weibo ·）。 */
+export function formatWeiboBloggerNames(
+  sources?: string[],
+  fallbackLabel?: string,
+  locale: "zh" | "en" = "zh",
+): string | undefined {
+  const raw = sources && sources.length > 0 ? sources : fallbackLabel ? [fallbackLabel] : [];
+  const unique: string[] = [];
+  for (const item of raw) {
+    const clean = (item || "").trim();
+    if (!clean) continue;
+    let formatted = clean;
+    if (locale === "en") {
+      const rest = clean.replace(/^微博\s*[·・•.]?\s*/, "");
+      if (rest !== clean) formatted = rest ? `Weibo · ${rest}` : "Weibo";
+    }
+    if (!unique.includes(formatted)) unique.push(formatted);
+  }
+  return unique.length > 0 ? unique.join(" / ") : undefined;
+}
+
+/** Weibo 资源动态的公开可见时间戳与博主信息（不依赖 ShowSources 门控）。 */
+export function formatWeiboResourceMeta(
+  item: {
+    id?: string;
+    weiboUrl?: string;
+    weiboLabel?: string;
+    resourceSources?: string[];
+    sourcePublishedAt?: string;
+    publishedAt?: string;
+    date?: string;
+  },
+  locale: "zh" | "en" = "zh",
+): { updateTime?: string; bloggers?: string; text: string } | undefined {
+  const isWeiboResource = Boolean(
+    item.id?.startsWith("auteur-movie-peek-") ||
+      item.id?.startsWith("movie-peek-") ||
+      (item.weiboUrl && (item.resourceSources?.length || item.weiboLabel)),
+  );
+  if (!isWeiboResource) return undefined;
+  const updateTime = formatUpdateTimeLabel(item.sourcePublishedAt || item.publishedAt || item.date, locale);
+  const bloggers = formatWeiboBloggerNames(item.resourceSources, item.weiboLabel, locale);
+  const text = [updateTime, bloggers].filter(Boolean).join(" · ");
+  if (!text) return undefined;
+  return { updateTime, bloggers, text };
 }
 
 /** 只格式化正文中的完整日期；保留电影制作年份、历史年份与新闻事实。 */

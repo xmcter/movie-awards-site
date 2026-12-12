@@ -8,7 +8,7 @@ export interface FilmIndexItem {
   href: string;
   title: string;
   subtitle?: string;
-  year: number;
+  year?: number;
   douban?: string;
   thumb?: string;
   color: string;
@@ -102,14 +102,16 @@ export default function FilmIndex({
                   {item.subtitle ? (
                     <span className="mt-0.5 block truncate text-xs text-cinema-muted">{item.subtitle}</span>
                   ) : null}
-                  <span className="mt-1 block text-xs text-cinema-muted">
-                    {item.year}
-                    {item.douban ? (
-                      <span className="ml-2 tabular-nums" data-douban-rating={item.douban}>
-                        ⭐ {item.douban} {en ? "Douban" : "豆瓣"}
-                      </span>
-                    ) : null}
-                  </span>
+                  {item.year || item.douban ? (
+                    <span className="mt-1 block text-xs text-cinema-muted">
+                      {item.year ?? null}
+                      {item.douban ? (
+                        <span className={`${item.year ? "ml-2 " : ""}tabular-nums`} data-douban-rating={item.douban}>
+                          ⭐ {item.douban} {en ? "Douban" : "豆瓣"}
+                        </span>
+                      ) : null}
+                    </span>
+                  ) : null}
                 </span>
               </Link>
             </li>

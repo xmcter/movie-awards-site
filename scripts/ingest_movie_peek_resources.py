@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import new movie-library resource notices without persisting download secrets.
+"""Import Weibo-collected movie-library resource notices without persisting download secrets.
 
 SSH reaches an on-host HTTP API because the public API requires OAuth. The
 script never opens the key file itself; OpenSSH does. --dry-run fetches and
@@ -15,14 +15,25 @@ placeholders for the docs, not a deployment:
 
 --ssh-host, --identity, and --api-base override the environment and
 PEEK_CONFIG. PEEK_CONFIG fills a variable only when that variable is unset.
-Unknown/mismatched metadata, old titles, series, docs and English-only
-releases are held for editorial review rather than inventing a film/year/subtitle claim.
+
+Merge behavior (2026-12-12):
+- Reads the full grouped Weibo library (/api/movies?group=1&limit=...) rather
+  than only /api/peek's latest 8, without 7-day, year-window, documentary, or
+  unverified-identity exclusions.
+- Tracks latest valid Weibo post timestamp and unique bloggers per film,
+  moving existing notices up when a newer post arrives.
+- Unverified identities receive stable movie-lib-<slug> IDs using the
+  resource site's cleaned title (no fake Douban IDs or fabricated years).
+- Still enforces BLOCKED_DOUBAN_IDS, English-only without Chinese subs,
+  valid eligible resources, and zero pan URL / passcode persistence.
 """
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,6 +45,7 @@ from urllib.parse import urlencode, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+SHANGHAI = ZoneInfo("Asia/Shanghai")
 CATALOGS = [
     "films.json", "major-awards.json", "more-catalog.json", "extra-catalog.json",
     "density-pack.json", "wts-streaming-catalog.json", "won-streaming-catalog.json",
@@ -53,12 +65,10 @@ KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168
 # 34429795 is 《米奇17号》 (Mickey 17, 2025) but the detail page pairs it
 # with a 《编号24》 (Nr. 24, 2024) resource; title and metadata point to two
 # different films. Skip until the detail page is corrected. (2026-11-21)
-BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570"}  # 38197570: Taxi Moto (2026 short, Berlinale Shorts Teddy winner) — shorts have no ingest precedent, held out
+BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570"}
 RESOURCE = re.compile(r"出资源|已出源|已上线|熟肉|网盘|可下|WEB-DL|BDRip|压制|数字版流出", re.I)
-EXCLUDED = re.compile(r"纪录|documentary|docuseries|剧集|电视剧|连续剧|迷你剧|限定剧|TV\s*series|miniseries", re.I)
 ENGLISH_ONLY = re.compile(r"英字|英文字幕|无中字|无字幕|生肉", re.I)
 CHINESE_SUBS = re.compile(r"中字|中文字幕|官中|中英字幕|简繁|内封简|内嵌中", re.I)
-PROVIDERS = {"quark": "夸克", "baidu": "百度", "xunlei": "迅雷", "aliyun": "阿里云盘"}
 # Hosts film_from_meta may store, and the localization loop may download.
 REMOTE_POSTER_HOSTS = frozenset({
     "img1.doubanio.com", "img2.doubanio.com", "img3.doubanio.com",
@@ -72,6 +82,8 @@ CONFIG_KEYS = frozenset({ENV_SSH_HOST, ENV_SSH_IDENTITY, ENV_API_BASE})
 # Extra attempts after the first SSH/curl failure. One film then stops;
 # the rest of the batch continues.
 FETCH_RETRIES = 2
+DEFAULT_GROUP_LIMIT = 5000
+_TIME_PREFIX_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?")
 
 
 class FetchFailed(Exception):
@@ -107,10 +119,14 @@ def clean_title(value):
     value = re.split(r"\s+(?:英字|内嵌|内封|外挂|手慢无|HDR|4K|1080\+|1080[pP])", value, maxsplit=1)[0]
     value = re.sub(r"\s*tt\d{5,}\d*", "", value, flags=re.I)
     value = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片)\s*$", "", value)
-    # 「片名 : 导演」是资源站粘贴，不是片名词。英文冒号副标题（含拉丁字母）保留。
-    value = re.sub(r"\s+[:：]\s*(?!.*[A-Za-z])[^:：]{1,12}\s*[:：]?\s*$", "", value)
+    # 「片名 : 导演」是资源站粘贴，不是片名词。英文冒号副标题（含拉丁字母）保留；重复出现时剥干净。
+    while True:
+        stripped = re.sub(r"\s+[:：]\s*(?!.*[A-Za-z])[^:：]{1,12}\s*[:：]?\s*$", "", value)
+        if stripped == value:
+            break
+        value = stripped
     value = re.sub(r"\s*\+\s*$", "", value)  # split at " 4K" leaves "片名 +" residue
-    return re.sub(r"\s+", " ", value).strip(" :：")
+    return re.sub(r"\s+", " ", value).strip(" :：《》")
 
 
 def clean_synopsis(value):
@@ -140,6 +156,55 @@ def safe_text(value):
     if re.search(r"https?://|提取码|提取密码|passcode", value, re.I):
         return ""
     return value.strip()
+
+
+def stable_lib_film_id(title: str) -> str:
+    """Deterministic lowercase ASCII film slug for unverified library entries."""
+    clean = re.sub(r"\s+", " ", str(title or "").strip(" 《》"))
+    ascii_part = re.sub(r"[^a-z0-9]+", "-", clean.lower()).strip("-")[:32].strip("-")
+    digest = hashlib.sha1(clean.encode("utf-8")).hexdigest()[:8]
+    return f"movie-lib-{ascii_part}-{digest}" if ascii_part else f"movie-lib-{digest}"
+
+
+def parse_ts(value) -> float | None:
+    s = value.strip() if isinstance(value, str) else ""
+    if not s:
+        return None
+    if re.search(r"[T ].*(?:Z|[+-]\d{2}:?\d{2})$", s):
+        try:
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=SHANGHAI)
+            return dt.timestamp()
+        except ValueError:
+            pass
+    m = _TIME_PREFIX_RE.match(s)
+    if m:
+        try:
+            dt = datetime(
+                int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                int(m.group(4) or 0), int(m.group(5) or 0), int(m.group(6) or 0),
+                tzinfo=SHANGHAI,
+            )
+            return dt.timestamp()
+        except ValueError:
+            return None
+    try:
+        dt = parsedate_to_datetime(s)
+        if dt is None:
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=SHANGHAI)
+        return dt.timestamp()
+    except Exception:
+        return None
+
+
+def to_shanghai_iso(value) -> str:
+    ts = parse_ts(value)
+    if ts is None:
+        return ""
+    return datetime.fromtimestamp(ts, tz=SHANGHAI).isoformat(timespec="seconds")
 
 
 def is_local_poster_path(value):
@@ -235,14 +300,31 @@ def localize_douban_poster(film_id: str, poster_url: str, identity: str, ssh_hos
     return None
 
 
+def _extract_year(meta) -> int | None:
+    year_string = str((meta or {}).get("year") or "").strip()
+    if re.fullmatch(r"\d{4}", year_string):
+        y = int(year_string)
+        if 1888 <= y <= 2100:
+            return y
+    for pub in (meta or {}).get("pubdate") or []:
+        m = re.match(r"^(\d{4})\b", str(pub or "").strip())
+        if m:
+            y = int(m.group(1))
+            if 1888 <= y <= 2100:
+                return y
+    return None
+
+
 def film_from_meta(meta, film_id, title, year):
     film = {
-        "id": film_id, "title": title, "year": year,
+        "id": film_id, "title": title,
         "synopsis": clean_synopsis(meta.get("intro")),
         "directors": strings(meta.get("directors")),
         "cast": strings(meta.get("actors")), "genres": strings(meta.get("genres")),
         "country": strings(meta.get("countries")), "streaming": [],
     }
+    if year is not None:
+        film["year"] = year
     original = safe_text(meta.get("original_title"))
     if original and original != title:
         film["titleEn"] = original
@@ -255,7 +337,46 @@ def film_from_meta(meta, film_id, title, year):
     return film
 
 
-def plan_ingest(peek, details, data_dir, day, min_year, *, failed_detail_titles=None):
+def _resolve_film_id(douban: str, title: str, year: int | None, by_id: dict) -> str:
+    if douban.isdigit():
+        known = KNOWN_FILM_IDS.get(douban)
+        if known:
+            return known
+        douban_fid = f"movie-douban-{douban}"
+        if douban_fid in by_id:
+            return douban_fid
+        if year is not None:
+            match = next(
+                (f for f in by_id.values()
+                 if f.get("year") == year and normalized(f.get("title", "")) == normalized(title)),
+                None,
+            )
+            if match:
+                return match["id"]
+        return douban_fid
+    if year is not None:
+        match = next(
+            (f for f in by_id.values()
+             if f.get("year") == year and normalized(f.get("title", "")) == normalized(title)),
+            None,
+        )
+        if match:
+            return match["id"]
+    lib_match = next(
+        (f for f in by_id.values()
+         if str(f.get("id", "")).startswith("movie-lib-")
+         and normalized(f.get("title", "")) == normalized(title)),
+        None,
+    )
+    if lib_match:
+        return lib_match["id"]
+    return stable_lib_film_id(title)
+
+
+def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_titles=None):
+    # min_year is kept as an optional parameter for caller compatibility; the
+    # Weibo merge path admits all years, documentaries/shorts, and unverified titles.
+    del min_year
     failed_detail_titles = set(failed_detail_titles or ())
     catalog_path = data_dir / "movie-peek-catalog.json"
     catalog = read_json(catalog_path) if catalog_path.exists() else {"films": [], "ceremonies": []}
@@ -271,27 +392,25 @@ def plan_ingest(peek, details, data_dir, day, min_year, *, failed_detail_titles=
     for item in news:
         if RESOURCE.search(f'{item.get("summary", "")} {item.get("detail", "")}'):
             first_resource.setdefault(item["filmId"], item)
-    report = {"date": day, "timezone": "Asia/Shanghai", "peek_count": len(peek),
-              "films_added": 0, "films_updated": 0, "news_added": 0,
-              "weibo_backfilled": 0, "added": [], "skipped": []}
+    report = {
+        "date": day,
+        "timezone": "Asia/Shanghai",
+        "peek_count": len(peek),
+        "films_added": 0,
+        "films_updated": 0,
+        "news_added": 0,
+        "news_updated": 0,
+        "weibo_backfilled": 0,
+        "added": [],
+        "updated": [],
+        "skipped": [],
+    }
     for row in peek:
         raw_title = row.get("title", "")
+
         def skip(reason):
             report["skipped"].append({"title": raw_title, "reason": reason})
-        posted = str(row.get("posted_at", ""))
-        # 时效窗：接受最近 7 天内（含当天）出源的片子，不要因只差一天就漏掉。
-        # 2026-11-12 用户定：下载站抓取的时效性放宽；年份门槛（min_year）不变。
-        # 2026-11-23：min_year 默认为消息年份及前一年（近两年）。已在片库不是跳过理由，
-        # 片库正是稿源；更早年份的老片仍走下面的 year window skip。
-        try:
-            posted_day = date.fromisoformat(posted[:10])
-            run_day = date.fromisoformat(day)
-        except ValueError:
-            skip("not in requested posting date")
-            continue
-        if not 0 <= (run_day - posted_day).days < 7:
-            skip("not in requested posting date")
-            continue
+
         if raw_title in failed_detail_titles:
             skip("detail fetch failed")
             continue
@@ -300,23 +419,19 @@ def plan_ingest(peek, details, data_dir, day, min_year, *, failed_detail_titles=
         if detail.get("success") is not True:
             skip("detail lookup unsuccessful")
             continue
-        title = clean_title(safe_text(meta.get("title")))
-        douban = str(meta.get("douban_id") or "")
+        douban = str(meta.get("douban_id") or row.get("douban_id") or "").strip()
         if douban in BLOCKED_DOUBAN_IDS:
             skip("known detail-page Douban mismatch; held for editorial review")
             continue
-        year_string = str(meta.get("year") or "")
-        if not title or not douban.isdigit() or not re.fullmatch(r"\d{4}", year_string) or not meta.get("genres"):
-            skip("unverified film identity/year/type; needs editorial review")
+        title = clean_title(safe_text(meta.get("title"))) or clean_title(safe_text(raw_title))
+        if not title:
+            fallback = safe_text(raw_title).strip(" 《》")
+            title = fallback if fallback else ""
+        if not title:
+            skip("empty title after cleanup")
             continue
-        year = int(year_string)
-        if not min_year <= year <= int(day[:4]):
-            skip("outside new-film year window; no verified restoration/upgrade")
-            continue
-        if EXCLUDED.search(" ".join(strings(meta.get("genres")))):
-            skip("documentary/series excluded by editorial policy")
-            continue
-        links = [link for link in detail.get("links", []) if link.get("status") == "valid"]
+        year = _extract_year(meta)
+        links = [link for link in detail.get("links", []) if (link.get("status") or "valid") == "valid"]
         # Do not promise Chinese subtitles where the source explicitly says otherwise.
         if ENGLISH_ONLY.search(raw_title):
             links = [link for link in links if CHINESE_SUBS.search(link.get("title") or "")]
@@ -327,12 +442,34 @@ def plan_ingest(peek, details, data_dir, day, min_year, *, failed_detail_titles=
         if not candidates:
             skip("no verified Weibo original post")
             continue
+
+        # Sort eligible Weibo links newest-first by original post time so the
+        # latest blogger and timestamp always win.
+        indexed = list(enumerate(candidates))
+        indexed.sort(key=lambda pair: (
+            parse_ts(pair[1].get("created_at") or "") is None,
+            -(parse_ts(pair[1].get("created_at") or "") or 0.0),
+            pair[0],
+        ))
+        candidates = [pair[1] for pair in indexed]
         source = candidates[0]
-        film_id = KNOWN_FILM_IDS.get(douban)
-        if film_id not in by_id:
-            match = next((f for f in by_id.values() if f.get("year") == year and
-                          normalized(f.get("title", "")) == normalized(title)), None)
-            film_id = match["id"] if match else f"movie-douban-{douban}"
+        latest_weibo = weibo_url(source["weibo_url"])
+        resource_sources = []
+        for link in candidates:
+            lbl = safe_text(link.get("source"))
+            if lbl and lbl not in resource_sources:
+                resource_sources.append(lbl)
+        latest_blogger = resource_sources[0] if resource_sources else "微博原帖"
+
+        posted_raw = str(source.get("created_at") or row.get("posted_at") or row.get("updated_at") or "").strip()
+        src_iso = to_shanghai_iso(posted_raw)
+        if not src_iso:
+            src_iso = to_shanghai_iso(str(row.get("posted_at") or row.get("updated_at") or ""))
+        if not src_iso:
+            src_iso = datetime.now(SHANGHAI).isoformat(timespec="seconds")
+        src_ts = parse_ts(src_iso)
+
+        film_id = _resolve_film_id(douban, title, year, by_id)
         new_film = film_from_meta(meta, film_id, title, year)
         imported = next((f for f in catalog["films"] if f["id"] == film_id), None)
         if imported is not None:
@@ -344,12 +481,39 @@ def plan_ingest(peek, details, data_dir, day, min_year, *, failed_detail_titles=
             catalog["films"].append(new_film)
             by_id[film_id] = new_film
             report["films_added"] += 1
+
+        film_title = by_id[film_id]["title"]
         existing_news = first_resource.get(film_id)
         if existing_news is not None:
+            old_iso = existing_news.get("sourcePublishedAt") or existing_news.get("publishedAt") or ""
+            old_ts = parse_ts(old_iso)
+            is_newer = src_ts is not None and old_ts is not None and src_ts > old_ts
+            if is_newer:
+                existing_news["sourcePublishedAt"] = src_iso
+                existing_news["publishedAt"] = src_iso
+                existing_news["date"] = src_iso[:10]
+                existing_news["weiboUrl"] = latest_weibo
+                existing_news["weiboLabel"] = latest_blogger
+                existing_news["source"] = latest_weibo
+                existing_news["sourceLabel"] = "片库·微博"
+                if str(existing_news.get("id", "")).startswith("movie-peek-"):
+                    existing_news["summary"] = f"《{film_title}》已上线"
+                    existing_news["detail"] = ""
+                if resource_sources:
+                    existing_news["resourceSources"] = resource_sources
+                report["news_updated"] += 1
+                report["updated"].append({
+                    "filmId": film_id,
+                    "title": film_title,
+                    "weiboUrl": latest_weibo,
+                    "sourcePublishedAt": src_iso,
+                })
+                continue
+
             touched = False
             if not existing_news.get("weiboUrl"):
-                existing_news["weiboUrl"] = weibo_url(source["weibo_url"])
-                existing_news["weiboLabel"] = safe_text(source.get("source")) or "微博原帖"
+                existing_news["weiboUrl"] = latest_weibo
+                existing_news["weiboLabel"] = latest_blogger
                 touched = True
             if not existing_news.get("sourceLabel"):
                 existing_news["sourceLabel"] = "片库·微博"
@@ -357,38 +521,35 @@ def plan_ingest(peek, details, data_dir, day, min_year, *, failed_detail_titles=
             if not existing_news.get("source") and existing_news.get("weiboUrl"):
                 existing_news["source"] = existing_news["weiboUrl"]
                 touched = True
-            # Prefer library posted_at as original publish time
-            if posted and not existing_news.get("sourcePublishedAt"):
-                iso = posted.replace(" ", "T", 1)
-                if "+" not in iso and "Z" not in iso:
-                    iso = iso + "+08:00"
-                existing_news["sourcePublishedAt"] = iso
-                existing_news["publishedAt"] = iso
+            if not existing_news.get("sourcePublishedAt"):
+                existing_news["sourcePublishedAt"] = src_iso
+                existing_news["publishedAt"] = src_iso
+                touched = True
+            if resource_sources and existing_news.get("resourceSources") != resource_sources:
+                existing_news["resourceSources"] = resource_sources
                 touched = True
             if touched:
                 report["weibo_backfilled"] += 1
-            skip("first-resource notice already exists for filmId")
+            else:
+                skip("resource notice already up to date")
             continue
-        film_title = by_id[film_id]["title"]
-        providers = list(dict.fromkeys(PROVIDERS[link["provider"]] for link in links if link.get("provider") in PROVIDERS))
-        shape = "、".join(providers) + "网盘资源" if providers else "网盘资源"
-        # Use library posted_at as source publish time (not ingest clock).
-        src_iso = posted.replace(" ", "T", 1) if posted else ""
-        if src_iso and "+" not in src_iso and "Z" not in src_iso:
-            src_iso = src_iso + "+08:00"
-        if not src_iso:
-            src_iso = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
+
         notice = {
-            "id": f"movie-peek-{film_id}-first-resource", "filmId": film_id,
+            "id": f"movie-peek-{film_id}-first-resource",
+            "filmId": film_id,
             "publishedAt": src_iso,
             "sourcePublishedAt": src_iso,
-            "date": day, "kind": "release", "summary": f"《{film_title}》已上线",
+            "date": src_iso[:10],
+            "kind": "release",
+            "summary": f"《{film_title}》已上线",
             "detail": "",  # 不生成网盘类型、入口指南或可用性免责声明
             "sourceLabel": "片库·微博",
-            "source": weibo_url(source["weibo_url"]),
-            "weiboUrl": weibo_url(source["weibo_url"]),
-            "weiboLabel": safe_text(source.get("source")) or "微博原帖",
+            "source": latest_weibo,
+            "weiboUrl": latest_weibo,
+            "weiboLabel": latest_blogger,
         }
+        if resource_sources:
+            notice["resourceSources"] = resource_sources
         news.append(notice)
         first_resource[film_id] = notice
         report["news_added"] += 1
@@ -505,8 +666,10 @@ def normalize_api_base(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--date", default=datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat())
-    parser.add_argument("--min-year", type=int, help="default: posting year minus one")
+    parser.add_argument("--date", default=datetime.now(SHANGHAI).date().isoformat())
+    parser.add_argument("--min-year", type=int, help="deprecated; kept for CLI compatibility")
+    parser.add_argument("--limit", type=int, default=DEFAULT_GROUP_LIMIT, help="grouped movies limit (default: 5000)")
+    parser.add_argument("--workers", type=int, default=3, help="concurrent detail fetches over SSH (default: 3)")
     parser.add_argument("--ssh-host", default=None, help=f"Overrides {ENV_SSH_HOST}.")
     parser.add_argument("--identity", default=None, help=f"Overrides {ENV_SSH_IDENTITY}.")
     parser.add_argument("--api-base", default=None, help=f"Overrides {ENV_API_BASE}.")
@@ -517,36 +680,24 @@ def main():
     args.identity = require_setting(args.identity, ENV_SSH_IDENTITY)
     args.api_base = normalize_api_base(require_setting(args.api_base, ENV_API_BASE))
     try:
-        peek = fetch_api("/api/peek", args)
+        grouped = fetch_api(f"/api/movies?group=1&limit={max(1, int(args.limit))}", args)
     except FetchFailed as exc:
-        raise SystemExit(f"peek fetch failed after {exc.attempts} attempts: {exc.message}") from exc
-    if peek.get("success") is not True or not isinstance(peek.get("data"), list):
-        raise RuntimeError("peek returned an unsuccessful response")
-    rows = peek["data"]
-    # Detail fetch must cover the same 7-day timeliness window as plan_ingest,
-    # otherwise films posted a few days ago pass the window check but fail the
-    # detail lookup and are skipped. (2026-11-12 fix.)
-    run_day = date.fromisoformat(args.date)
-    window_start = run_day - timedelta(days=6)
-
-    def _in_window(value):
-        try:
-            day = date.fromisoformat(str(value)[:10])
-        except ValueError:
-            return False
-        return window_start <= day <= run_day
-
+        raise SystemExit(f"grouped movies fetch failed after {exc.attempts} attempts: {exc.message}") from exc
+    if grouped.get("success") is not True or not isinstance(grouped.get("data"), list):
+        raise RuntimeError("grouped movies endpoint returned an unsuccessful response")
+    rows = grouped["data"]
     titles = list(dict.fromkeys(
-        row["title"] for row in rows if _in_window(row.get("posted_at", ""))
+        row["title"] for row in rows
+        if row.get("title") and str(row.get("douban_id") or "") not in BLOCKED_DOUBAN_IDS
     ))
 
     def fetch_detail(title):
         return fetch_api("/api/movie_detail?" + urlencode({"title": title}), args)
 
-    details, detail_failures = load_details(titles, fetch_detail)
+    details, detail_failures = load_details(titles, fetch_detail, max_workers=max(1, int(args.workers)))
     data_dir = ROOT / "src" / "data"
     catalog, news, report = plan_ingest(
-        rows, details, data_dir, args.date, args.min_year or int(args.date[:4]) - 1,
+        rows, details, data_dir, args.date, args.min_year,
         failed_detail_titles={item["title"] for item in detail_failures},
     )
     report["detail_failures"] = detail_failures
@@ -565,6 +716,8 @@ def main():
             if local:
                 film["poster"] = local
                 report["posters_localized"] += 1
+            else:
+                film.pop("poster", None)
     if not args.dry_run:
         # Only explicit allowlisted metadata and Weibo URLs reach these files.
         for filename, data in [("movie-peek-catalog.json", catalog), ("auteur-news.json", news)]:

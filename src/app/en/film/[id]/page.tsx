@@ -7,6 +7,7 @@ import { SeenMark } from "@/components/CrossSeen";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
 import WeiboLink from "@/components/WeiboLink";
+import OwnerResourceLinks from "@/components/OwnerResourceLinks";
 import { notFound } from "next/navigation";
 import { TypeBadge } from "@/components/Badge";
 import FilmPoster from "@/app/film/[id]/FilmPoster";
@@ -31,6 +32,7 @@ import {
   bilingualAlternatesEn,
   UI_EN,
 } from "@/lib/i18n";
+import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
 
@@ -58,7 +60,7 @@ export async function generateMetadata({
       ? truncateDescription(
           splitFilmCopy(targetFilm, "en").plot ||
             splitFilmCopy(targetFilm, "en").background ||
-            `${filmTitleEn(targetFilm)} (${targetFilm.year}) — streaming dates and film page.`,
+            `${filmTitleEn(targetFilm)}${targetFilm.year ? ` (${targetFilm.year})` : ""} — streaming dates and film page.`,
           150,
         )
       : "This film entry has been merged into the main page.";
@@ -79,7 +81,7 @@ export async function generateMetadata({
   const { plot, background } = splitFilmCopy(film, "en");
   const rawDescription =
     [plot, background].filter(Boolean).join(" ") ||
-    `${title} (${film.year}) — streaming dates and film page.`;
+    `${title}${film.year ? ` (${film.year})` : ""} — streaming dates and film page.`;
   const description = truncateDescription(rawDescription, 150);
   return {
     title,
@@ -172,7 +174,10 @@ export default async function FilmPageEn({
   if (!film) notFound();
 
   const events = getFilmEvents(film.id, "en");
-  const weiboEvent = events.find((event) => event.weiboUrl);
+  const weiboEvent = events.find((event) =>
+    Boolean(event.weiboUrl || event.id.startsWith("auteur-movie-peek-") || event.resourceSources?.length),
+  );
+  const weiboMeta = weiboEvent ? formatWeiboResourceMeta(weiboEvent, "en") : undefined;
   const colors = film.posterColors || ["#1a1a2e", "#334155"];
   const { plot, background } = splitFilmCopy(film, "en");
   const verifiedAwards = getVerifiedFilmAwards(film.id);
@@ -206,8 +211,8 @@ export default async function FilmPageEn({
     "@type": "Movie",
     name: filmTitleEn(film),
     ...(alternateName ? { alternateName } : {}),
-    dateCreated: String(film.year),
-    description: plot || background || `${filmTitleEn(film)} (${film.year})`,
+    ...(film.year ? { dateCreated: String(film.year) } : {}),
+    description: plot || background || `${filmTitleEn(film)}${film.year ? ` (${film.year})` : ""}`,
     director: directorsEn.map((name) => ({ "@type": "Person", name })),
     inLanguage: "en",
   };
@@ -254,9 +259,16 @@ export default async function FilmPageEn({
                 {film.runtime} min
               </p>
             ) : null}
+            {weiboMeta ? (
+              <p data-weibo-resource-meta className="mt-2 text-xs text-cinema-muted tabular-nums">
+                {weiboMeta.text}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
+
+      <OwnerResourceLinks filmId={film.id} locale="en" />
 
       {castEn.length > 0 || (directorsEn.length > 0 && !plot) ? (
         <Section title={directorsEn.length > 0 && !plot && castEn.length > 0 ? "Director & cast" : directorsEn.length > 0 && !plot ? "Director" : peopleLabel !== "Director" ? peopleLabel : "Cast"}>
@@ -373,6 +385,14 @@ export default async function FilmPageEn({
                 <div className="flex flex-wrap items-center gap-2 text-xs text-cinema-muted">
                   {event.type !== "streaming" ? <time dateTime={event.date || undefined}>{event.dateLabel}</time> : null}
                   <TypeBadge type={event.type} label={event.badge} headline={event.headline} locale="en" />
+                  {(() => {
+                    const meta = formatWeiboResourceMeta(event, "en");
+                    return meta ? (
+                      <span data-weibo-resource-meta className="tabular-nums">
+                        {meta.text}
+                      </span>
+                    ) : null;
+                  })()}
                 </div>
                 <Link
                   href={`/en/event/${encodeURIComponent(event.id)}`}

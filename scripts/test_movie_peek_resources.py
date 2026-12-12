@@ -10,9 +10,11 @@ from ingest_movie_peek_resources import (
     FETCH_RETRIES,
     FetchFailed,
     call_with_retries,
+    clean_title,
     load_details,
     localize_poster_plan,
     plan_ingest,
+    stable_lib_film_id,
     weibo_url,
 )
 
@@ -24,6 +26,7 @@ DETAIL = {
              "genres": ["剧情"], "directors": ["测试导演"], "actors": ["演员"],
              "intro": "剧情简介", "durations": ["110分钟"]},
     "links": [{"status": "valid", "provider": "quark", "title": "测试电影 官中",
+               "source": "微博·测试博主", "created_at": DAY + " 18:00:00",
                "weibo_url": "https://m.weibo.cn/detail/ABC123?from=feed",
                "url": "https://pan.quark.cn/s/SHOULD_NOT_EXPORT", "passcode": "SECRET-CODE-ZXY9"}],
 }
@@ -51,6 +54,8 @@ class ImporterTests(unittest.TestCase):
         self.assertEqual(catalog["films"][0]["runtime"], 110)
         self.assertEqual(news[0]["date"], DAY)
         self.assertEqual(news[0]["weiboUrl"], "https://m.weibo.cn/detail/ABC123")
+        self.assertEqual(news[0]["weiboLabel"], "微博·测试博主")
+        self.assertEqual(news[0]["resourceSources"], ["微博·测试博主"])
         self.assertEqual(news[0]["sourceLabel"], "片库·微博")
         self.assertEqual(news[0]["source"], "https://m.weibo.cn/detail/ABC123")
         self.assertEqual(news[0]["sourcePublishedAt"], DAY + "T18:00:00+08:00")
@@ -65,6 +70,104 @@ class ImporterTests(unittest.TestCase):
         exported = json.dumps([catalog, news], ensure_ascii=False)
         for secret in ["pan.quark", "SHOULD_NOT_EXPORT", "passcode", "SECRET-CODE-ZXY9"]:
             self.assertNotIn(secret, exported)
+
+    def test_admits_non_quark_providers(self):
+        self.detail["links"] = [{
+            "status": "valid",
+            "provider": "baidu",
+            "title": "测试电影 简中",
+            "source": "微博·百度博主",
+            "created_at": DAY + " 18:00:00",
+            "weibo_url": "https://m.weibo.cn/detail/BD123",
+            "url": "https://pan.baidu.com/s/1SHOULD_NOT_EXPORT",
+            "passcode": "abcd",
+        }]
+        catalog, news, report = self.plan()
+        self.assertEqual((report["films_added"], report["news_added"]), (1, 1))
+        self.assertEqual(news[0]["weiboLabel"], "微博·百度博主")
+        self.assertNotIn("pan.baidu", json.dumps([catalog, news], ensure_ascii=False))
+
+    def test_admits_old_years_older_posts_docs_shorts_and_series(self):
+        cases = [
+            ("old_year", {"year": "1968"}, DAY + " 18:00:00"),
+            ("old_post", {"year": "2026"}, "2021-04-02 09:30:00"),
+            ("documentary", {"genres": ["纪录片"]}, DAY + " 18:00:00"),
+            ("short", {"genres": ["短片"]}, DAY + " 18:00:00"),
+            ("series", {"genres": ["TV series"]}, DAY + " 18:00:00"),
+        ]
+        for label, meta_patch, posted in cases:
+            with self.subTest(label=label):
+                self.setUp()
+                self.detail["meta"].update(meta_patch)
+                self.detail["links"][0]["created_at"] = posted
+                row = {**ROW, "posted_at": posted}
+                catalog, news, report = self.plan([row], {row["title"]: self.detail})
+                self.assertEqual((report["films_added"], report["news_added"]), (1, 1))
+                self.assertEqual(news[0]["date"], posted[:10])
+
+    def test_unverified_identity_uses_stable_lib_id_without_fake_douban_or_year(self):
+        row = {"title": "《未核验老短片》 1080P 中字", "posted_at": DAY + " 19:00:00"}
+        detail = copy.deepcopy(DETAIL)
+        detail["meta"] = {"title": "", "douban_id": "", "year": "", "genres": ["短片"], "directors": [], "actors": []}
+        detail["links"][0]["created_at"] = DAY + " 19:00:00"
+        catalog, news, report = self.plan([row], {row["title"]: detail})
+        self.assertEqual((report["films_added"], report["news_added"]), (1, 1))
+        film = catalog["films"][0]
+        self.assertTrue(film["id"].startswith("movie-lib-"))
+        self.assertEqual(film["id"], stable_lib_film_id("未核验老短片"))
+        self.assertEqual(film["title"], "未核验老短片")
+        self.assertNotIn("year", film)
+        self.assertNotIn("douban", json.dumps(film))
+
+        self.persist(catalog, news)
+        catalog2, news2, report2 = self.plan([row], {row["title"]: detail})
+        self.assertEqual(report2["films_added"], 0)
+        self.assertEqual(report2["news_added"], 0)
+        self.assertEqual(catalog2["films"][0]["id"], film["id"])
+        self.assertEqual(news2[0]["filmId"], film["id"])
+
+    def test_newer_post_updates_notice_and_older_post_does_not_regress(self):
+        catalog, news, _ = self.plan()
+        self.persist(catalog, news)
+
+        # Newer post from another blogger arrives later
+        newer_detail = copy.deepcopy(DETAIL)
+        newer_detail["links"] = [
+            copy.deepcopy(DETAIL["links"][0]),
+            {
+                "status": "valid",
+                "provider": "xunlei",
+                "title": "测试电影 新版",
+                "source": "微博·新博主",
+                "created_at": "2026-11-08 09:15:00",
+                "weibo_url": "https://m.weibo.cn/detail/NEW999",
+                "url": "https://pan.xunlei.com/s/XYZ",
+            },
+        ]
+        newer_row = {**ROW, "posted_at": "2026-11-08 09:15:00"}
+        catalog2, news2, report2 = self.plan([newer_row], {newer_row["title"]: newer_detail})
+        self.assertEqual(report2["news_added"], 0)
+        self.assertEqual(report2["news_updated"], 1)
+        self.assertEqual(news2[0]["date"], "2026-11-08")
+        self.assertEqual(news2[0]["sourcePublishedAt"], "2026-11-08T09:15:00+08:00")
+        self.assertEqual(news2[0]["publishedAt"], "2026-11-08T09:15:00+08:00")
+        self.assertEqual(news2[0]["weiboUrl"], "https://m.weibo.cn/detail/NEW999")
+        self.assertEqual(news2[0]["weiboLabel"], "微博·新博主")
+        self.assertEqual(news2[0]["resourceSources"], ["微博·新博主", "微博·测试博主"])
+
+        # An older post must not regress timestamps or latest blogger
+        self.persist(catalog2, news2)
+        older_detail = copy.deepcopy(DETAIL)
+        older_detail["links"][0]["created_at"] = "2026-11-01 10:00:00"
+        older_row = {**ROW, "posted_at": "2026-11-01 10:00:00"}
+        _, news3, report3 = self.plan([older_row], {older_row["title"]: older_detail})
+        self.assertEqual(report3["news_updated"], 0)
+        self.assertEqual(news3[0]["sourcePublishedAt"], "2026-11-08T09:15:00+08:00")
+        self.assertEqual(news3[0]["weiboLabel"], "微博·新博主")
+
+    def test_clean_title_strips_repeated_director_colon(self):
+        self.assertEqual(clean_title("《测试片》 : 张三 : 李四 4K +"), "测试片")
+        self.assertEqual(clean_title("Mission: Impossible: Dead Reckoning 中字"), "Mission: Impossible: Dead Reckoning")
 
     def test_idempotent_across_runs_and_source_aliases(self):
         catalog, news, _ = self.plan()
@@ -87,19 +190,14 @@ class ImporterTests(unittest.TestCase):
         self.assertEqual(report["news_added"], 0)
         self.assertEqual(report["weibo_backfilled"], 1)
         self.assertIn("weiboUrl", news[0])
+        self.assertEqual(news[0]["resourceSources"], ["微博·测试博主"])
 
-    def test_skip_unknown_metadata_old_doc_series_invalid_links(self):
-        cases = [
-            ("douban_id", ""), ("year", ""), ("year", "1999"),
-            ("genres", ["纪录片"]), ("genres", ["TV series"]),
-        ]
-        for key, value in cases:
-            with self.subTest(key=key, value=value):
-                self.detail = copy.deepcopy(DETAIL)
-                self.detail["meta"][key] = value
-                catalog, news, report = self.plan()
-                self.assertEqual((catalog["films"], news), ([], []))
-                self.assertEqual(len(report["skipped"]), 1)
+    def test_skip_blocked_douban_and_invalid_links(self):
+        self.detail["meta"]["douban_id"] = "36011202"
+        catalog, news, report = self.plan()
+        self.assertEqual((catalog["films"], news), ([], []))
+        self.assertEqual(len(report["skipped"]), 1)
+
         self.detail = copy.deepcopy(DETAIL)
         self.detail["links"][0]["status"] = "invalid"
         self.assertEqual(self.plan()[2]["news_added"], 0)
@@ -111,13 +209,6 @@ class ImporterTests(unittest.TestCase):
         self.assertEqual(self.plan([row], {row["title"]: detail})[2]["news_added"], 0)
         detail["links"][0]["title"] = "测试电影 内封简繁"
         self.assertEqual(self.plan([row], {row["title"]: detail})[2]["news_added"], 1)
-
-    def test_skip_other_posting_date(self):
-        # Window is the 7 days ending on DAY (2026-11-06); 11-05 is still in range.
-        row = {**ROW, "posted_at": "2026-10-29 18:00:00"}
-        self.assertEqual(self.plan([row])[2]["news_added"], 0)
-        in_window = {**ROW, "posted_at": "2026-11-05 18:00:00"}
-        self.assertEqual(self.plan([in_window])[2]["news_added"], 1)
 
     def test_weibo_allowlist(self):
         for url in [None, "javascript:alert(1)", "https://evil.com/", "https://weibo.com.evil.com/x", "https://a:b@m.weibo.cn/detail/x", "https://m.weibo.cn:444/x", "https://m.weibo.cn/"]:

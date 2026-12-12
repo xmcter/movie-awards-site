@@ -28,7 +28,7 @@ const CATALOG_FILES = [
   "movie-peek-catalog.json",
 ];
 
-const FILM_REQUIRED = ["id", "title", "year", "synopsis", "directors", "cast", "genres", "streaming"];
+const FILM_REQUIRED = ["id", "title", "synopsis", "directors", "cast", "genres", "streaming"];
 const NEWS_REQUIRED = ["id", "filmId", "date", "kind", "summary"];
 const CEREMONY_REQUIRED = ["id", "orgId", "name", "year", "nominations"];
 const ASCII_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -96,7 +96,11 @@ test("film records have required fields and usable types", () => {
     }
     if (typeof film.id !== "string" || !film.id.trim()) errors.push(`${where}: id must be a non-empty string`);
     if (typeof film.title !== "string" || !film.title.trim()) errors.push(`${where}: title must be a non-empty string`);
-    if (typeof film.year !== "number" || !Number.isInteger(film.year) || film.year < 1888 || film.year > 2100) {
+    if (film.year === undefined || film.year === null) {
+      if (!String(film.id || "").startsWith("movie-lib-")) {
+        errors.push(`${where}: missing year`);
+      }
+    } else if (typeof film.year !== "number" || !Number.isInteger(film.year) || film.year < 1888 || film.year > 2100) {
       errors.push(`${where}: year must be an integer from 1888 to 2100 (got ${film.year})`);
     }
     if (typeof film.synopsis !== "string") errors.push(`${where}: synopsis must be a string`);

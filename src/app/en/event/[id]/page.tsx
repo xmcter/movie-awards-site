@@ -19,6 +19,7 @@ import {
 import { dedupeSubtitleAgainstTitleEn } from "@/lib/headlines-en";
 import LazyPoster from "@/components/LazyPoster";
 import { bilingualAlternatesEn, cleanGuideDirector, directorNamesEn, filmTitleEn, UI_EN } from "@/lib/i18n";
+import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
 
@@ -190,6 +191,17 @@ export default async function EventPageEn({
           <div className="min-w-0 flex-1 p-3 pl-3 sm:p-4 sm:pl-4">
             <div className="flex flex-wrap items-center gap-2 text-xs text-cinema-muted">
               <TypeBadge type={event.type} label={badge} headline={event.headline} locale="en" />
+              {(() => {
+                const weiboMeta = formatWeiboResourceMeta(event, "en");
+                return weiboMeta ? (
+                  <span
+                    data-weibo-resource-meta
+                    className="rounded-full border border-cinema-border/60 bg-cinema-elevated/60 px-2 py-0.5 text-[11px] text-cinema-muted tabular-nums"
+                  >
+                    {weiboMeta.text}
+                  </span>
+                ) : null;
+              })()}
               <ShowSources>
               {event.sourceLabel || event.sourcePublishedLabel ? (
                 event.sourceUrl && event.sourceLabel ? (
@@ -225,7 +237,7 @@ export default async function EventPageEn({
               if (!titleInHl && event.filmTitle) bits.push(event.filmTitle);
               if (!bits.length && !event.filmYear) return null;
               return (
-                <p className="mt-1 text-xs text-cinema-muted"><FilmMeta year={!hl.includes(String(event.filmYear)) ? event.filmYear : undefined} parts={bits} /></p>
+                <p className="mt-1 text-xs text-cinema-muted"><FilmMeta year={event.filmYear && !hl.includes(String(event.filmYear)) ? event.filmYear : undefined} parts={bits} /></p>
               );
             })()}
             {directors.length > 0 ? (

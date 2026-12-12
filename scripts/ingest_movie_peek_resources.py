@@ -122,17 +122,37 @@ _CHANNEL_HEADER_BODY_RE = re.compile(
     r"[vV]\d+(?:\.\d+)*\s*版|"
     r"版本更新|更新(?:公告|日志|说明|通知)|"
     r"(?:资源|片单|补档|置顶|寻片)?(?:公告|通知|汇总|合集)|"
+    r"(?:资源|网盘|分享|补档|下载|夸克|百度)?链接|"
     r"复[一二三四五六七八九十壹贰叁肆伍陆柒捌玖拾\d]+(?:\s*(?:PLUS|Plus|plus|PRO|Pro|MAX|Max|VIP|版|号))?"
     r")$"
 )
 _COLLECTION_PROMO_RE = re.compile(
     r"(?:"
-    r"\d+\s*部\s*(?:影片|电影|佳片|新片|短片|片单|合集)|"
-    r"合集[】\])）]?\s*[:：(\[（【]?\s*[0-9一二三四五六七八九十百千]+\s*部|"
-    r"(?:影片|电影|新片|佳片|资源|补档|全套|翻译)\s*合集|"
-    r"翻译计划\s*\d+\s*部|"
-    r"(?:这是|本[号博人]).{0,24}(?:合集|片单|汇总|计划|自取|找片)|"
+    r"合集|"
+    r"\d+\s*部\s*(?:影片|电影|佳片|新片|短片|片单)|"
+    r"(?:这是|本[号博人]).{0,24}(?:片单|汇总|计划|自取|找片)|"
     r"找片(?:可以|请|加)|加图[一二三四五六七八九\d]|🛰\s*号|微信号|公众号"
+    r")"
+)
+_GAME_BLURB_RE = re.compile(
+    r"是一款.{0,40}(?:回合制|战斗|冒险|养成|策略|角色扮演|RPG|动作|射击|卡牌|沙盒|模拟|益智|休闲)?(?:手|网|端|单机)?游戏"
+    r"|回合制(?:战斗)?游戏"
+    r"|在地图收服"
+)
+_OPS_NOTE_RE = re.compile(
+    r"(?:"
+    r"(?:几|多|部分|有)?部(?:影片|电影|作品|片子|短片|资源).{0,16}(?:无法找到|找不到|缺失|缺少|暂缺)"
+    r"|(?:以后|后续|之后).{0,12}(?:陆续)?(?:补全|补档|补发|补齐)"
+    r"|(?:艰难|终于|顺利)?完结\s*[，,。！!].{0,40}(?:无法找到|找不到|补全|缺少|缺失|补档|小问题)"
+    r"|(?:发现|存在|有个)\s*的?\s*(?:一个)?小问题\s*[，,]\s*(?:缺少|缺失|漏)"
+    r"|显示为?\s*\d+\s*部"
+    r")"
+)
+_CHANNEL_EPISODE_RE = re.compile(
+    r"(?:"
+    r"(?:盲盒电影|电影盲盒|光影盲盒).{0,24}第[0-9一二三四五六七八九十百千]+期"
+    r"|第[0-9一二三四五六七八九十百千]+期\s+\d{1,2}月\d{1,2}日"
+    r"|(?:今日|本期)?主荐人\s*[:：]"
     r")"
 )
 _OBITUARY_POST_RE = re.compile(
@@ -204,21 +224,36 @@ _GENRE_TAIL_WORDS = (
 )
 _GENRE_TAIL_RE = re.compile(rf"\s+[\u4e00-\u9fff]+{_GENRE_TAIL_WORDS}$")
 _TAIL_AWARD_RE = re.compile(
-    rf"\s+(?:(?:入围|提名|获|荣获|斩获|角逐|献映|首映|展映)\s*)?"
+    rf"\s+(?:(?:三部曲\s+)?(?:第[一二三四五六七八九十\d]+部|首部|前篇|后篇|本片|影片|该片|曾)\s*)?"
+    rf"(?:"
+    rf"(?:获得|荣获|斩获|夺得|拿下|入围|提名|获|角逐|献映|首映|展映)\s*"
     rf"(?:{_ORDINAL_JIE_PATTERN}|"
     rf"(?:{_FESTIVALS_PATTERN})(?:奖|电影节|影节|影展|金棕榈|金狮|金熊|封后|封帝|获奖|入围|提名|最佳|主竞赛)|"
-    rf"最佳(?:{_AWARD_TARGET_PATTERN})).*$"
+    rf"最佳(?:{_AWARD_TARGET_PATTERN}))"
+    rf"|{_ORDINAL_JIE_PATTERN}"
+    rf"|(?:{_FESTIVALS_PATTERN})(?:奖|电影节|影节|影展|金棕榈|金狮|金熊|封后|封帝|获奖|入围|提名|最佳|主竞赛)"
+    rf"|最佳(?:{_AWARD_TARGET_PATTERN})"
+    rf"|(?:(?:{_COUNTRIES_PATTERN}|{_FESTIVALS_PATTERN}|美国国家评论协会|旬报|豆瓣)\S{{0,16}})?"
+    rf"(?:影史(?:[十百千万一二三四五六七八九十\d]+佳|佳作|经典)|国家评论协会奖|年度十佳|旬报十佳)"
+    rf"|(?:{_COUNTRIES_PATTERN})影史?(?=\s|$|[，,。])"
+    rf").*$"
 )
 _TAIL_CREW_RE = re.compile(
-    r"\s+(?:[\u4e00-\u9fff·•]{2,16}\s*(?:执导|主演|编剧|监制)|[\u4e00-\u9fff·•]{2,16}\s*导演(?=\s|$|[，,])|"
-    r"(?:导演|主演|编剧|监制)\s*[:：]\s*.*|"
-    r"(?:导演|主演|编剧|监制)\s+[\u4e00-\u9fff·•]{2,16}|"
-    r"\S{0,12}(?:封后|封帝|获奖|夺奖|入围|提名|参赛|展映|开幕|闭幕|主竞赛)片)"
-    r"(?:\s.*)?$"
+    r"\s+(?:"
+    r"[\u4e00-\u9fff·•、]{2,20}\s*(?:执导|自编自导|自导自演|编导|主演|编剧|监制)"
+    r"|[\u4e00-\u9fff·•]{2,16}\s+作品(?=\s|$|[，,。])"
+    r"|[\u4e00-\u9fff·•]{2,16}\s+(?:作|编|导)(?=$|[，,。])"
+    r"|[\u4e00-\u9fff·•]{2,16}\s*导演(?=\s|$|[，,])"
+    r"|(?:导演|主演|编剧|监制)\s*[:：]\s*.*"
+    r"|(?:导演|主演|编剧|监制)\s+[\u4e00-\u9fff·•]{2,16}"
+    r"|(?:[（(](?:19|20)\d{2}[）)]\s+)?(?:Directed|Written|Produced|Created)\s+by\s*[:：\s].*"
+    r"|\S{0,12}(?:封后|封帝|获奖|夺奖|入围|提名|参赛|展映|开幕|闭幕|主竞赛)片"
+    r")(?:\s.*|[，,。].*)?$",
+    re.I,
 )
 _TAIL_BLURB_RE = re.compile(
-    r"\s+(?:聚焦|讲述|围绕|改编自|灵感(?:源自|来自)|故事(?:讲述|发生|围绕|聚焦)|"
-    r"本片(?:讲述|聚焦|围绕)|影片(?:讲述|聚焦|围绕)).*$"
+    r"\s+(?:聚焦|讲述|围绕|改编自?|灵感(?:源自|来自)|故事(?:讲述|发生|围绕|聚焦)|"
+    r"(?:本片|影片|该片)(?:讲述|聚焦|围绕|改编自?|由|获|荣获|斩获|入围|提名|根据)).*$"
 )
 _FATCAT_TAIL_BODY = r"肥猫(?:推荐(?:指数|度)?|评分|打分|影评|精选|片单|推(?:荐|$)|[:：\s].*|$)"
 _RECOMMEND_TAIL_BODY = r"(?:肥猫\s*|[\u4e00-\u9fff]{0,4})?推荐(?:指数|度)(?:[:：\s].*)?"
@@ -238,8 +273,9 @@ _PASTE_GENRE_PATTERN = (
     r"(?:剧情|喜剧|动作|爱情|科幻|动画|悬疑|惊悚|恐怖|犯罪|奇幻|冒险|灾难|战争|历史|"
     r"传记|音乐|歌舞|西部|武侠|古装|家庭|儿童|青春|文艺|伦理|同性|纪录|实验|黑色|"
     r"心理|运动|体育|校园|职场|宫廷|魔幻|丧尸|推理|谍战|警匪|黑帮|公路|乡村|都市|"
-    r"女性|励志|短片)"
+    r"女性|励志|短片|反战|萌宠)"
 )
+_PASTE_AWARD_TOKEN_RE = re.compile(r"^(?:获奖|入围|提名|角逐|展映|首映|得奖)$")
 _PASTE_BARE_GENRE_RE = re.compile(rf"^{_PASTE_GENRE_PATTERN}$")
 _PASTE_GENRE_TOKEN_RE = re.compile(
     rf"^(?:{_PASTE_MODIFIER_PATTERN}*(?:{_PASTE_GENRE_PATTERN}){{1,2}}(?:片|电影|长片|动画|剧|佳作|佳片|好片|神作)?|"
@@ -247,16 +283,51 @@ _PASTE_GENRE_TOKEN_RE = re.compile(
     r"(?:豆瓣\s*[\d.]+分?|IMDb\s*[\d.]+|[\d.]+分|推荐|精选|电影|影片|佳片|好片|新片|大片|佳作|神作|力作))$",
     re.I,
 )
+_PASTE_ATOM_PATTERNS = (
+    ("award", re.compile(r"获奖|入围|提名|角逐|展映|首映|得奖")),
+    ("country", re.compile(rf"(?:{_COUNTRIES_PATTERN})(?:地区|电影|影片|片)?")),
+    ("year", re.compile(r"(?:19|20)\d{2}年?")),
+    ("modifier", re.compile(_PASTE_MODIFIER_PATTERN)),
+    ("genre", re.compile(rf"(?:{_PASTE_GENRE_PATTERN})(?:片|电影|影片|长片|动画|剧|佳作|佳片|好片|神作)?")),
+    ("noun", re.compile(r"电影|影片|佳片|好片|新片|大片|佳作|神作|力作|精选")),
+)
+_AWARD_HEADER_SEGMENT_RE = re.compile(
+    rf"^(?:{_ORDINAL_JIE_PATTERN}"
+    rf"|[\u4e00-\u9fffA-Za-z0-9·-]*?(?:奖|大奖|奖提名|电影节|影节|影展|竞赛|主竞赛|单元|提名|入围|获奖|评选|"
+    rf"最佳{_AWARD_TARGET_PATTERN}|(?:获奖|提名|入围|参赛|展映)(?:影片|电影|长片|短片|纪录片|动画片|外语片|国际影片|作品|片)))$"
+)
 _CHANNEL_SUFFIX_RE = re.compile(r"\s*[丨｜|]\s*[A-Za-z0-9_\u4e00-\u9fff·-]{1,12}\s*$")
 _COMMA_BLURB_TAIL_RE = re.compile(
     rf"^(?:灵感(?:源自|来自|来源于)?|推荐|力荐|强烈推荐|必看|豆瓣|说明|改编|执导|肥猫|"
     r"讲述|聚焦|围绕|故事(?:讲述|发生|围绕|聚焦)|本片|影片|一部|年度(?:十佳|最佳|必看|黑马|神作|佳作)|"
     r"根据.{0,20}改编|由.{0,20}(?:执导|主演|导演)|(?:导演|主演|编剧)\s*[:：]?|"
+    r"[\u4e00-\u9fff·•]{2,16}\s*(?:执导|自编自导|自导自演|编导|主演|编剧|监制|作品|作$|导$|编$)|"
+    r"(?:19|20)\d{2}年?(?:旬报|影史|年度|豆瓣|IMDb)|"
+    rf"(?:{_COUNTRIES_PATTERN})?(?:影史|新浪潮|国家评论协会)|"
     rf"评分|高分|IMDb(?:\s*[:：]?\s*[\d.]|\b)|烂番茄|提示|简介|附\s*[:：]|注\s*[:：]|"
     rf"{_ORDINAL_JIE_PATTERN}|最佳(?:{_AWARD_TARGET_PATTERN})|金M[A-Za-z]?|封后|封帝|"
     rf"(?:获|荣膺|斩获|入围|提名|角逐|献映|首映|展映).*(?:奖|电影节|影展|{_ORDINAL_JIE_PATTERN}|最佳|{_FESTIVALS_PATTERN}|主竞赛|单元)|"
     rf"[\u4e00-\u9fff]*{_GENRE_TAIL_WORDS}(?=$|[，,])|"
     r"(?:(?i:4k|1080|uhd|hdr)|中字|双字|中法|中德|中日|中英|生肉|熟肉)(?=\s|$|[，,、/]|[^\x00-\x7F]))"
+)
+_TAIL_CREDIT_RE = re.compile(
+    r"\s+(?:"
+    r"(?:字幕|听译|初译|精译|片源|时间轴?|压制|后期|特效|统筹|校对|翻译)*"
+    r"(?:字幕翻译|翻译|译制|校[对队]|润色|时间轴?|压制|听译)\s*(?:[@＠/:：]|//)"
+    r"|[@＠]\S+"
+    r").*$"
+)
+_COMPOUND_TECH_TAIL_RE = re.compile(
+    r"(?:\s+|[，,、/]\s*|(?<=[》）】\]]))"
+    r"(?:"
+    r"(?:(?:[美港台日韩德法英俄澳意西加欧国]|北美|日区|港台|欧美)版)?(?:蓝光原盘|原盘|蓝光(?=[\sA-Za-z0-9]|$|[，,、/]|原盘|REMUX|国|粤|英|中|双|内|外|版))"
+    r"|(?i:remux|uhd|hdr10\+?)\b"
+    r"|(?:内封|内嵌|外挂)(?:简繁|简英|中英|双字|国粤|双语|字幕|音轨)"
+    r"|(?:国粤|国英|双语|多)?音轨"
+    r"|臻彩(?:\s|$)|(?:环绕声|全景声|杜比视界|杜比全景声|FLAC|无损)"
+    r"|(?:TC|TS|CAM|HDTC)版"
+    r").*$",
+    re.I,
 )
 
 
@@ -287,6 +358,31 @@ def weibo_url(value):
     return None
 
 
+def _segment_paste_token(tok: str) -> list[tuple[str, str]] | None:
+    """Segment a paste token (possibly glued without spaces) into (kind, text) atoms."""
+    if _PASTE_AWARD_TOKEN_RE.match(tok):
+        return [("award", tok)]
+    if _PASTE_GENRE_TOKEN_RE.match(tok):
+        kind = "bare_genre" if _PASTE_BARE_GENRE_RE.match(tok) else "genre"
+        return [(kind, tok)]
+    if _PASTE_COUNTRY_TOKEN_RE.match(tok):
+        return [("country", tok)]
+    if _PASTE_YEAR_TOKEN_RE.match(tok):
+        return [("year", tok)]
+    if _STANDALONE_TAG_RE.match(tok):
+        return [("tag", tok)]
+    n = len(tok)
+    dp: list[list[tuple[str, str]] | None] = [None] * (n + 1)
+    dp[n] = []
+    for i in range(n - 1, -1, -1):
+        for kind, pat in _PASTE_ATOM_PATTERNS:
+            m = pat.match(tok, i)
+            if m and dp[m.end()] is not None:
+                dp[i] = [(kind, m.group(0))] + dp[m.end()]
+                break
+    return dp[0]
+
+
 def _is_genre_tag_paste(stripped: str) -> bool:
     """True when the string is solely a country/genre/tag channel paste without a film title."""
     body = _CHANNEL_SUFFIX_RE.sub("", stripped).strip()
@@ -300,20 +396,32 @@ def _is_genre_tag_paste(stripped: str) -> bool:
     has_genre_or_tag = False
     has_explicit_paste_tag = False
     for tok in tokens:
-        if _PASTE_GENRE_TOKEN_RE.match(tok):
-            substantive_count += 1
-            has_genre_or_tag = True
-            if not _PASTE_BARE_GENRE_RE.match(tok):
-                has_explicit_paste_tag = True
-        elif _PASTE_COUNTRY_TOKEN_RE.match(tok) or _PASTE_YEAR_TOKEN_RE.match(tok):
-            substantive_count += 1
-        elif _STANDALONE_TAG_RE.match(tok):
-            continue
-        else:
+        atoms = _segment_paste_token(tok)
+        if not atoms:
             return False
+        for kind, _ in atoms:
+            if kind == "tag":
+                continue
+            substantive_count += 1
+            if kind in {"award", "modifier", "genre", "bare_genre", "noun"}:
+                has_genre_or_tag = True
+            if kind in {"award", "modifier", "genre", "noun"} or (kind == "bare_genre" and len(atoms) >= 2):
+                has_explicit_paste_tag = True
     if not has_genre_or_tag:
         return False
     return substantive_count >= 2 or (has_channel_suffix and has_explicit_paste_tag)
+
+
+def _is_bare_award_header(body: str, has_channel_suffix: bool) -> bool:
+    """True when the string is a bare 第N届 / festival award header without a film title."""
+    tokens = [tok for tok in body.split() if tok]
+    if not tokens:
+        return False
+    if not re.match(rf"^(?:{_ORDINAL_JIE_PATTERN}|(?:{_FESTIVALS_PATTERN})(?:奖|电影节|影节|影展))", tokens[0]):
+        return False
+    if not all(_AWARD_HEADER_SEGMENT_RE.match(tok) for tok in tokens):
+        return False
+    return len(tokens) >= 2 or has_channel_suffix or bool(re.search(r"(?:单元|提名|入围|获奖|评选|最佳)", body))
 
 
 def non_film_post_reason(value: str) -> str | None:
@@ -323,13 +431,23 @@ def non_film_post_reason(value: str) -> str | None:
         return None
     if _COLLECTION_PROMO_RE.search(raw):
         return "non-film share post (collection or promo)"
-    stripped = _LEADING_EMOJI_RE.sub("", raw).strip(" 《》「」『』【】[]()（）")
+    stripped = _LEADING_EMOJI_RE.sub("", raw).strip(" 《》「」『』【】[]()（）:：")
     if not stripped:
         return None
     if _CHANNEL_HEADER_BODY_RE.match(stripped):
         return "non-film share post (channel header or update notice)"
+    if _GAME_BLURB_RE.search(stripped):
+        return "non-film share post (game blurb)"
+    if _OPS_NOTE_RE.search(stripped):
+        return "non-film share post (channel status note)"
+    if not re.search(r"《[^《》]+》", raw) and _CHANNEL_EPISODE_RE.search(stripped):
+        return "non-film share post (channel episode or column)"
     if _is_genre_tag_paste(stripped):
         return "non-film share post (genre or tag channel paste)"
+    if not re.search(r"《[^《》]+》", raw) and "【" not in raw:
+        body = _CHANNEL_SUFFIX_RE.sub("", stripped).strip()
+        if _is_bare_award_header(body, body != stripped.strip()):
+            return "non-film share post (genre or tag channel paste)"
     without_link = re.sub(r"\s+(?:资源|网盘|分享|补档)?链接\s*$", "", stripped)
     if not re.search(r"《[^《》]+》", raw) and _OBITUARY_POST_RE.match(without_link):
         return "non-film share post (tribute or memorial)"
@@ -365,10 +483,86 @@ def _strip_closed_meta_parens(value: str) -> str:
     return value
 
 
+_YEAR_CAST_TOKEN_RE = re.compile(
+    r"^(?:[\u4e00-\u9fffA-Za-z\u00C0-\u024F\u0400-\u04FF·•'-]{1,18}|[0-9]{1,2})$"
+)
+_CJK_PERSON_NAME_RE = re.compile(r"^(?:[\u4e00-\u9fff]{2,4}|[\u4e00-\u9fff]{1,6}·[\u4e00-\u9fffA-Za-z·]{1,12})$")
+_FOREIGN_LETTER_RE = re.compile(
+    r"[a-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\uAC00-\uD7AF]"
+)
+
+
+def _looks_like_cjk_cast_tail(tail: str) -> bool:
+    if tail in {"导", "编", "作"}:
+        return True
+    if "·" in tail or "•" in tail:
+        return True
+    toks = tail.split()
+    if len(toks) >= 2 and all(len(t) <= 8 and re.fullmatch(r"[\u4e00-\u9fff·•0-9]+", t) for t in toks):
+        return True
+    return False
+
+
+def _strip_year_cast_dump(value: str) -> str:
+    """Drop foreign title + year + cast dumps like 'Frida 弗里达2002 朱丽·泰莫 ... Bl'."""
+    foreign_cn_year = re.match(
+        r"^([^\u4e00-\u9fff]+?|[^\s]*[\u3040-\u30FF]\S*)\s+([\u4e00-\u9fff][\u4e00-\u9fffA-Za-z0-9·：:，,、！？!?\-]*?)"
+        r"((?:19|20)\d{2})(?:\s+(.+))?$",
+        value,
+    )
+    if foreign_cn_year:
+        foreign_prefix, cn_title, year_str, tail = (
+            foreign_cn_year.group(1).strip(),
+            foreign_cn_year.group(2).strip(),
+            foreign_cn_year.group(3),
+            (foreign_cn_year.group(4) or "").strip(),
+        )
+        year_num = int(year_str)
+        has_foreign_letters = bool(
+            re.search(r"[A-Za-z\u00C0-\u024F\u0400-\u04FF\u3040-\u30FF\uAC00-\uD7AF]{2,}", foreign_prefix)
+        )
+        if 1888 <= year_num <= 2030 and has_foreign_letters and not foreign_prefix.rstrip().endswith(year_str) and not re.search(r"[\u3040-\u30FF]", cn_title):
+            if not tail or all(_YEAR_CAST_TOKEN_RE.match(tok) for tok in tail.split()):
+                return cn_title
+
+    year_cast = re.match(r"^(.+?)\s*((?:19|20)\d{2})\s+(.+)$", value)
+    if year_cast:
+        head, year_str, tail = year_cast.group(1).strip(), year_cast.group(2), year_cast.group(3).strip()
+        year_num = int(year_str)
+        toks = tail.split()
+        if 1888 <= year_num <= 2030 and head and re.search(r"[\u4e00-\u9fff]", head):
+            if all(_YEAR_CAST_TOKEN_RE.match(tok) for tok in toks):
+                name_count = sum(1 for tok in toks if _CJK_PERSON_NAME_RE.match(tok))
+                if (len(toks) == 1 and "·" in toks[0]) or (len(toks) >= 2 and name_count >= 2):
+                    return head
+    return value
+
+
 def _strip_trailing_foreign_title(value: str) -> str:
-    """Drop appended or truncated foreign-script original title after a Chinese title."""
+    """Drop appended or truncated foreign-script original title (and trailing cast dump) after a Chinese title."""
+    bilingual_cast = re.match(
+        r"^([\u4e00-\u9fff].*?[^\s,，、/|｜])(?:\s+[/\-–—|｜]?\s*|(?<=[\u4e00-\u9fff])/)"
+        r"([^\u4e00-\u9fff]+?)\s+([\u4e00-\u9fff].*)$",
+        value,
+    )
+    if bilingual_cast:
+        cn_head, foreign_mid, cjk_tail = (
+            bilingual_cast.group(1).strip(),
+            bilingual_cast.group(2).strip(),
+            bilingual_cast.group(3).strip(),
+        )
+        if (
+            cn_head
+            and not cn_head.endswith((":", "："))
+            and not re.fullmatch(r"[A-Z0-9.+/-]{1,5}", foreign_mid)
+            and (_FOREIGN_LETTER_RE.search(foreign_mid) or " " in foreign_mid)
+            and _looks_like_cjk_cast_tail(cjk_tail)
+        ):
+            value = f"{cn_head} {foreign_mid}"
+
     match = re.match(
-        r"^([\u4e00-\u9fff].*?[^\s,，、/])(?:\s+[/\-–—]?\s*|(?<=[\u4e00-\u9fff])/)([^\u4e00-\u9fff]+)$",
+        r"^([\u4e00-\u9fff].*?[^\s,，、/|｜])(?:\s+[/\-–—|｜]?\s*|(?<=[\u4e00-\u9fff])/)"
+        r"([^\u4e00-\u9fff]+|.*[\u3040-\u30FF].*)$",
         value,
     )
     if not match:
@@ -379,10 +573,17 @@ def _strip_trailing_foreign_title(value: str) -> str:
     # Keep short all-caps acronyms/numbers/Roman numerals that belong to the Chinese title (e.g. 再见 UFO, 流浪地球 2).
     if re.fullmatch(r"[A-Z0-9.+/-]{1,5}", foreign_tail):
         return value
-    if (
-        re.search(r"[a-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\uAC00-\uD7AF]", foreign_tail)
-        or " " in foreign_tail
-    ):
+    if re.search(r"[\u4e00-\u9fff]", foreign_tail):
+        # Match Japanese original titles containing kana alongside kanji (e.g. 黒い十人の女), without breaking Chinese titles.
+        if re.search(r"[\u3040-\u30FF]", cn_head):
+            return value
+        first_tok = foreign_tail.split()[0]
+        if not re.search(r"[\u3040-\u30FF]", first_tok):
+            return value
+    if _FOREIGN_LETTER_RE.search(foreign_tail) or " " in foreign_tail:
+        # When the Chinese prefix is obviously truncated after numeral+classifier+gender (e.g. 两个女), prefer intact English title.
+        if re.search(r"[一二两三四五六七八九十百\d]+[个位名][男女]$", cn_head) and len(re.findall(r"[A-Za-z]", foreign_tail)) >= 4:
+            return foreign_tail
         return cn_head
     return value
 
@@ -390,13 +591,27 @@ def _strip_trailing_foreign_title(value: str) -> str:
 def _strip_trailing_cjk_residue(value: str) -> str:
     """Drop space-separated person names and truncated trailing CJK clauses."""
     while True:
-        stripped = re.sub(r"\s+[\u4e00-\u9fff]{1,6}·[\u4e00-\u9fff·]{1,12}$", "", value)
+        stripped = re.sub(r"\s+[\u4e00-\u9fff]{1,6}·[\u4e00-\u9fff·]{1,12}(?:\s+[\u4e00-\u9fffA-Za-z·]{1,12})*$", "", value)
         match = re.match(r"^(.+?)\s+([\u4e00-\u9fff]{4,})$", stripped)
         if match and match.group(2).endswith("一") and match.group(2)[-2] not in "第唯之十百千万零二三四五六七八九初周高大单同合归不专如":
             stripped = match.group(1)
         if stripped == value:
             break
         value = stripped
+    return value
+
+
+def _strip_trailing_country_genre_paste(value: str) -> str:
+    """Drop trailing '泰国 萌宠 爱情' style country + genre tag dumps."""
+    toks = value.split()
+    if len(toks) < 3:
+        return value
+    for idx in range(1, len(toks) - 1):
+        if _PASTE_COUNTRY_TOKEN_RE.match(toks[idx]) and all(
+            _PASTE_COUNTRY_TOKEN_RE.match(t) or _PASTE_GENRE_TOKEN_RE.match(t) or _PASTE_YEAR_TOKEN_RE.match(t)
+            for t in toks[idx + 1:]
+        ):
+            return " ".join(toks[:idx])
     return value
 
 
@@ -421,9 +636,17 @@ def _clean_title_tail(value: str) -> str:
     value = _strip_unclosed_trailing_parens(value)
     value = value.rstrip(" :：、,，")
     value = _strip_closed_meta_parens(value)
+    value = _TAIL_CREDIT_RE.sub("", value)
+    tech_parts = _COMPOUND_TECH_TAIL_RE.split(value, maxsplit=1)
+    had_tech_tail = len(tech_parts) > 1
+    value = tech_parts[0]
     parts = _TAG_SPLIT_RE.split(value, maxsplit=1)
-    had_tag = len(parts) > 1
+    had_tag = had_tech_tail or len(parts) > 1
     value = parts[0]
+    if had_tag:
+        year_match = re.match(r"^(.+?)\s+((?:19|20)\d{2})$", value.strip())
+        if year_match and 1888 <= int(year_match.group(2)) <= 2030 and re.search(r"[\u4e00-\u9fff]", year_match.group(1)):
+            value = year_match.group(1)
     value = re.sub(r"(?:\s+tt\d{2,}\s*$|\s*\btt\d{4,}\d*)", "", value, flags=re.I)
     value = re.sub(
         r"\s*[｜|]\s*(?:豆瓣|\d{4}\b|[\u4e00-\u9fff]{1,5}语字幕|中字|双字|4[kK]|1080|HDR|UHD).*$",
@@ -444,6 +667,7 @@ def _clean_title_tail(value: str) -> str:
     value = _TAIL_RATING_RE.sub("", value)
     value = value.rstrip("，,、:： ")
     value = _GENRE_TAIL_RE.sub("", value)
+    value = _strip_trailing_country_genre_paste(value)
     value = _strip_closed_meta_parens(value)
     trailing_stripped = re.sub(r"\s+(?:双字|中英双字|中字|无字|生肉|影片|(?:资源|网盘|分享|补档)?链接)\s*$", "", value)
     if trailing_stripped != value:
@@ -467,6 +691,7 @@ def _clean_title_tail(value: str) -> str:
         value,
     )  # split at " 4K" or truncated "+ 官" leaves residue
     value = value.rstrip("，,、:： ")
+    value = _strip_year_cast_dump(value)
     value = _strip_trailing_foreign_title(value)
     value = _strip_trailing_cjk_residue(value)
     cleaned = re.sub(r"\s+", " ", value).strip(" :：、,，《》「」『』")
@@ -646,11 +871,34 @@ def localize_poster_plan(films):
     return plan
 
 
+def _is_cleaner_title(candidate: str, existing: str) -> bool:
+    """True when candidate replaces a dirty title without regressing a clean one."""
+    if not candidate:
+        return False
+    if not existing:
+        return True
+    cleaned_existing = clean_title(existing)
+    if cleaned_existing != existing:
+        if clean_title(candidate) == candidate:
+            return not (len(candidate) >= len(existing) and normalized(cleaned_existing) in normalized(candidate))
+        return len(candidate) < len(existing)
+    if len(candidate) > len(existing) and normalized(existing) in normalized(candidate):
+        return False
+    return True
+
+
 def merge_film(imported, new_film):
     """Overlay non-empty incoming fields. A remote poster must not replace /posters/."""
     updates = {k: v for k, v in new_film.items() if v and k != "streaming"}
     if is_local_poster_path(imported.get("poster")) and is_http_url(updates.get("poster")):
         updates.pop("poster", None)
+    existing_title = imported.get("title") or ""
+    incoming_title = updates.get("title") or ""
+    if existing_title and incoming_title and not _is_cleaner_title(incoming_title, existing_title):
+        updates.pop("title", None)
+    cleaned_existing = clean_title(existing_title)
+    if existing_title and cleaned_existing and cleaned_existing != existing_title and "title" not in updates:
+        updates["title"] = cleaned_existing
     return {**imported, **updates}
 
 
@@ -758,15 +1006,45 @@ def _resolve_film_id(douban: str, title: str, year: int | None, by_id: dict) -> 
         )
         if match:
             return match["id"]
-    lib_match = next(
-        (f for f in by_id.values()
-         if str(f.get("id", "")).startswith("movie-lib-")
-         and normalized(f.get("title", "")) == normalized(title)),
+    lib_films = [f for f in by_id.values() if str(f.get("id", "")).startswith("movie-lib-")]
+    target = normalized(title)
+    lib_match = next((f for f in lib_films if normalized(f.get("title", "")) == target), None) or next(
+        (f for f in lib_films if normalized(clean_title(f.get("title", ""))) == target),
         None,
     )
     if lib_match:
         return lib_match["id"]
     return stable_lib_film_id(title)
+
+
+def _refresh_notice_title(notice: dict, old_title: str, new_title: str, *, require_dirty: bool) -> bool:
+    """Update 《title》 in notice summary/title when a catalog film title was cleaned."""
+    changed = False
+    is_peek = str(notice.get("id", "")).startswith("movie-peek-")
+    old_tag = f"《{old_title}》" if old_title else ""
+    new_tag = f"《{new_title}》"
+    summary = notice.get("summary")
+    if is_peek:
+        if not require_dirty:
+            notice["summary"] = f"{new_tag}已上线"
+            notice["detail"] = ""
+            changed = summary != notice["summary"]
+        elif summary != f"{new_tag}已上线":
+            embedded = re.fullmatch(r"《([^《》]+)》已上线", str(summary or ""))
+            if (old_title and old_title != new_title) or (
+                embedded and clean_title(embedded.group(1)) != embedded.group(1)
+            ):
+                notice["summary"] = f"{new_tag}已上线"
+                notice["detail"] = ""
+                changed = True
+    elif old_tag and old_title != new_title and isinstance(summary, str) and old_tag in summary:
+        notice["summary"] = summary.replace(old_tag, new_tag)
+        changed = True
+    title_field = notice.get("title")
+    if old_tag and old_title != new_title and isinstance(title_field, str) and old_tag in title_field:
+        notice["title"] = title_field.replace(old_tag, new_tag)
+        changed = True
+    return changed
 
 
 def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_titles=None):
@@ -779,6 +1057,9 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
     news = read_json(data_dir / "auteur-news.json")
     all_films = []
     for name in CATALOGS:
+        if name == "movie-peek-catalog.json":
+            all_films.extend(catalog.get("films", []))
+            continue
         path = data_dir / name
         if path.exists():
             data = read_json(path)
@@ -867,9 +1148,11 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
         src_ts = parse_ts(src_iso)
 
         film_id = _resolve_film_id(douban, title, year, by_id)
+        old_film_title = (by_id.get(film_id) or {}).get("title") or ""
         new_film = film_from_meta(meta, film_id, title, year)
         imported = next((f for f in catalog["films"] if f["id"] == film_id), None)
         if imported is not None:
+            old_film_title = imported.get("title") or ""
             merged = merge_film(imported, new_film)
             if merged != imported:
                 imported.update(merged)
@@ -893,9 +1176,7 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
                 existing_news["weiboLabel"] = latest_blogger
                 existing_news["source"] = latest_weibo
                 existing_news["sourceLabel"] = "片库·微博"
-                if str(existing_news.get("id", "")).startswith("movie-peek-"):
-                    existing_news["summary"] = f"《{film_title}》已上线"
-                    existing_news["detail"] = ""
+                _refresh_notice_title(existing_news, old_film_title, film_title, require_dirty=False)
                 if resource_sources:
                     existing_news["resourceSources"] = resource_sources
                 report["news_updated"] += 1
@@ -925,9 +1206,18 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
             if resource_sources and existing_news.get("resourceSources") != resource_sources:
                 existing_news["resourceSources"] = resource_sources
                 touched = True
+            title_refreshed = _refresh_notice_title(existing_news, old_film_title, film_title, require_dirty=True)
             if touched:
                 report["weibo_backfilled"] += 1
-            else:
+            if title_refreshed:
+                report["news_updated"] += 1
+                report["updated"].append({
+                    "filmId": film_id,
+                    "title": film_title,
+                    "weiboUrl": existing_news.get("weiboUrl") or latest_weibo,
+                    "sourcePublishedAt": old_iso or src_iso,
+                })
+            if not touched and not title_refreshed:
                 skip("resource notice already up to date")
             continue
 

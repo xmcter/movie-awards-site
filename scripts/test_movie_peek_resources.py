@@ -245,11 +245,171 @@ class ImporterTests(unittest.TestCase):
             "合集 4部",
             "法国 高分奇幻 丨J",
             "复肆PLUS",
+            "2026年度悬吧猪栏作品合集资源跨客分享",
+            "1月合集",
+            "链接",
+            "获奖巴勒斯坦 丨JP-371",
+            "提名德国高分历史反战 丨JP",
+            "第76届 单元",
+            "第55届 大银幕奖提名 丨JP",
+            "第76届 银熊奖评审团大奖获奖影片",
+            "口袋妖怪剑盾是一款口袋妖怪宠物回合制战斗游戏。在地图收服更多的宠物，升级",
+            "艰难完结，几部影片无法找到，以后发现会陆续补全， 发现 的一个小问题，缺少",
+            "盲盒电影 第十四期 10月11日 拆开盲盒 遇见好电影 今日主荐人：伊万",
         ]
         for raw in cases:
             with self.subTest(raw=raw):
                 self.assertEqual(clean_title(raw), "")
                 self.assertTrue(non_film_post_reason(raw))
+
+    def test_clean_title_fourth_pass_full_dry_run_titles(self):
+        cases = [
+            (
+                "万事快調〈オール・グリーンズ〉 本片改编自第28届松本清张赏受赏作品。要告别这个",
+                "万事快調〈オール・グリーンズ〉",
+            ),
+            ("宫本武藏 三部曲 第一部获得第28届奥斯卡最佳外语片，稻垣", "宫本武藏"),
+            ("首蓝 字幕翻译@搞个大人证 校对@步亭先生-本朝非著名日学家4", "首蓝"),
+            ("学校风云 1988 美版蓝光原盘REMUX国粤双语多音轨内封简繁国粤", "学校风云"),
+            ("哈姆奈特 | Hamnet (2025) Directed by：赵婷", "哈姆奈特"),
+            ("Frida 弗里达2002 朱丽·泰莫 萨尔玛·海耶克 阿尔弗雷德·莫里纳 Bl", "弗里达"),
+            ("加里波利 Gallipoli 澳大利亚影史十五佳，彼得·威尔 作", "加里波利"),
+            ("黑暗中的十个女人 黒い十人の女 市川昆 作品，1961年旬报十佳", "黑暗中的十个女人"),
+            ("你留下的痕迹 Reminders of Him 麦卡·梦露 泰里克", "你留下的痕迹"),
+            ("两个女 Nervous Energy 柳依依自编自导 张润黎", "Nervous Energy"),
+            # Sibling dry-run patterns & preservation checks
+            ("Hidden Figures 隐藏人物2016 西奥多·梅尔菲 塔拉吉·P·汉森", "隐藏人物"),
+            ("いま、会いにゆきます 借着雨点说爱你2004 土井裕泰 竹内结子 中村狮童 武井", "借着雨点说爱你"),
+            ("第一诫2008 唐永健 余文乐 郑伊健 车婉婉 谢宛谕", "第一诫"),
+            ("定时拍摄 2014 蓝光原盘REMUX英语内封简繁", "定时拍摄"),
+            ("蜂蜜的针 臻彩 环绕声&FLAC无损HiFi声", "蜂蜜的针"),
+            ("火蜥蜴男孩 翻译/ ：牛仔C麦", "火蜥蜴男孩"),
+            ("朝やけの詩 翻译：夙月 校队：艾千又 时间", "朝やけの詩"),
+            ("待绽蔷薇 Starlet 肖恩·贝克 作品。 ，7", "待绽蔷薇"),
+            ("被遗忘的人们 Los Olvidados 墨西哥影史十五佳", "被遗忘的人们"),
+            ("雏菊 Sedmikrásky 捷克影史十五佳，捷克新浪潮代表作，豆", "雏菊"),
+            ("银翼杀手2049", "银翼杀手2049"),
+            ("请回答1988", "请回答1988"),
+            ("Blade Runner 2049 银翼杀手2049", "Blade Runner 2049 银翼杀手2049"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(clean_title(raw), expected)
+
+    def test_plan_ingest_skips_fourth_pass_non_film_posts(self):
+        non_films = [
+            "2026年度悬吧猪栏作品合集资源跨客分享",
+            "1月合集",
+            "链接",
+            "获奖巴勒斯坦 丨JP-371",
+            "提名德国高分历史反战 丨JP",
+            "第76届 单元",
+            "第55届 大银幕奖提名 丨JP",
+            "第76届 银熊奖评审团大奖获奖影片",
+            "口袋妖怪剑盾是一款口袋妖怪宠物回合制战斗游戏。在地图收服更多的宠物，升级",
+            "艰难完结，几部影片无法找到，以后发现会陆续补全， 发现 的一个小问题，缺少",
+            "盲盒电影 第十四期 10月11日 拆开盲盒 遇见好电影 今日主荐人：伊万",
+        ]
+        rows = []
+        details = {}
+        for raw in non_films:
+            rows.append({"title": raw, "posted_at": DAY + " 20:00:00"})
+            detail = copy.deepcopy(DETAIL)
+            detail["meta"] = {"title": "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+            detail["links"][0]["created_at"] = DAY + " 20:00:00"
+            details[raw] = detail
+
+        catalog, news, report = self.plan(rows, details)
+        self.assertEqual([item["title"] for item in report["skipped"]], non_films)
+        self.assertEqual((catalog["films"], news), ([], []))
+        self.assertEqual((report["films_added"], report["news_added"]), (0, 0))
+
+    def test_plan_ingest_refreshes_dirty_catalog_and_notice_titles(self):
+        for newer_ts, expect_newer in [("2026-11-08 09:15:00", True), (DAY + " 18:00:00", False)]:
+            with self.subTest(newer=expect_newer):
+                self.setUp()
+                dirty_title = "向往的冒险 Das geträumte Abenteuer :"
+                existing_film = self._stored_film("/posters/movie-douban-123456.jpg")
+                existing_film["title"] = dirty_title
+                existing_notice = {
+                    "id": "movie-peek-movie-douban-123456-first-resource",
+                    "filmId": "movie-douban-123456",
+                    "publishedAt": DAY + "T18:00:00+08:00",
+                    "sourcePublishedAt": DAY + "T18:00:00+08:00",
+                    "date": DAY,
+                    "kind": "release",
+                    "title": f"《{dirty_title}》资源更新",
+                    "summary": f"《{dirty_title}》已上线",
+                    "detail": "",
+                    "sourceLabel": "片库·微博",
+                    "source": "https://m.weibo.cn/detail/ABC123",
+                    "weiboUrl": "https://m.weibo.cn/detail/ABC123",
+                    "weiboLabel": "微博·测试博主",
+                    "resourceSources": ["微博·测试博主"],
+                }
+                self.persist({"films": [existing_film], "ceremonies": []}, [existing_notice])
+
+                row = {"title": dirty_title, "posted_at": newer_ts}
+                detail = copy.deepcopy(DETAIL)
+                detail["meta"]["title"] = dirty_title
+                detail["links"][0]["created_at"] = newer_ts
+                catalog, news, report = self.plan([row], {dirty_title: detail})
+
+                self.assertEqual(catalog["films"][0]["title"], "向往的冒险")
+                self.assertEqual(report["films_updated"], 1)
+                self.assertEqual(report["news_updated"], 1)
+                self.assertEqual(news[0]["summary"], "《向往的冒险》已上线")
+                self.assertEqual(news[0]["title"], "《向往的冒险》资源更新")
+                self.assertEqual(report["updated"][0]["title"], "向往的冒险")
+
+    def test_plan_ingest_refreshes_dirty_movie_lib_title(self):
+        dirty_raw = "青春共体 The Body +"
+        existing_film = {
+            "id": "movie-lib-the-body-deadbeef",
+            "title": dirty_raw,
+            "synopsis": "",
+            "directors": [],
+            "cast": [],
+            "genres": [],
+            "country": [],
+            "streaming": [],
+        }
+        existing_notice = {
+            "id": "movie-peek-movie-lib-the-body-deadbeef-first-resource",
+            "filmId": "movie-lib-the-body-deadbeef",
+            "publishedAt": DAY + "T18:00:00+08:00",
+            "sourcePublishedAt": DAY + "T18:00:00+08:00",
+            "date": DAY,
+            "kind": "release",
+            "summary": f"《{dirty_raw}》已上线",
+            "detail": "",
+            "sourceLabel": "片库·微博",
+            "source": "https://m.weibo.cn/detail/ABC123",
+            "weiboUrl": "https://m.weibo.cn/detail/ABC123",
+            "weiboLabel": "微博·测试博主",
+            "resourceSources": ["微博·测试博主"],
+        }
+        self.persist({"films": [existing_film], "ceremonies": []}, [existing_notice])
+        row = {"title": dirty_raw, "posted_at": DAY + " 18:00:00"}
+        detail = copy.deepcopy(DETAIL)
+        detail["meta"] = {"title": "", "douban_id": "", "year": "", "genres": [], "directors": [], "actors": []}
+        catalog, news, report = self.plan([row], {dirty_raw: detail})
+        self.assertEqual(len(catalog["films"]), 1)
+        self.assertEqual(catalog["films"][0]["id"], "movie-lib-the-body-deadbeef")
+        self.assertEqual(catalog["films"][0]["title"], "青春共体")
+        self.assertEqual(news[0]["summary"], "《青春共体》已上线")
+        self.assertEqual((report["films_updated"], report["news_updated"]), (1, 1))
+
+    def test_plan_ingest_does_not_regress_clean_catalog_title(self):
+        existing_film = self._stored_film("/posters/movie-douban-123456.jpg")
+        existing_film["title"] = "青春共体"
+        self.persist({"films": [existing_film], "ceremonies": []}, [])
+        row = {"title": "青春共体 未知后缀标签", "posted_at": DAY + " 18:00:00"}
+        detail = copy.deepcopy(DETAIL)
+        detail["meta"]["title"] = "青春共体 未知后缀标签"
+        catalog, _, report = self.plan([row], {row["title"]: detail})
+        self.assertEqual(catalog["films"][0]["title"], "青春共体")
+        self.assertEqual(report["films_updated"], 0)
 
     def test_plan_ingest_skips_non_film_posts_while_admitting_unverified_films(self):
         non_films = [

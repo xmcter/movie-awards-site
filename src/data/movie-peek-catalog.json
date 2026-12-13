@@ -2874,14 +2874,25 @@
     {
       "id": "movie-lib-c817b91e",
       "title": "永恒阳光巡演",
-      "synopsis": "《岚 2015年巡回演唱会 Japonism》是日本男性偶像团体岚的演唱会录像。于2016年8月24日由J Storm发行。",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "synopsis": "爱莉安娜·格兰德重返舞台，踏上一段穿越现实崩塌、宇宙重生与重连内心孩童的旅程，回顾塑造她人生的记忆，把“永恒阳光”巡演变成一场关于疗愈、连接与音乐的电影庆典。",
+      "directors": [
+        "Christian Breslauer"
+      ],
+      "cast": [
+        "爱莉安娜·格兰德"
+      ],
+      "genres": [
+        "纪录片",
+        "音乐"
+      ],
+      "country": [
+        "美国"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-c817b91e.jpg",
-      "synopsisEn": "ARASHI LIVE TOUR 2015 Japonism is a concert film of the Japanese male idol group Arashi. It was released by J Storm on August 24, 2016."
+      "synopsisEn": "In Ariana Grande’s long-awaited return to the stage, she journeys through the collapse of her reality, a cosmic rebirth, and a reconnection with her inner child, revisiting the memories that shaped her life and turning the Eternal Sunshine Tour into a cinematic celebration of healing, connection, and music.",
+      "year": 2026,
+      "titleEn": "The Eternal Sunshine Tour"
     },
     {
       "id": "movie-lib-5105ddcf",
@@ -14762,14 +14773,47 @@
     {
       "id": "movie-lib-6a8801bd",
       "title": "朦胧的欲望",
-      "synopsis": "《朦胧的欲望》 导演：路易斯·布努埃尔 编剧：路易斯·布努埃尔 / 让-克劳德·卡里埃尔 主演：费尔南多·雷伊 / 卡洛尔·布盖 / 安吉拉·莫利纳 剧情 / 喜剧 / 爱情",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "synopsis": "法国绅士马德奥（费尔南多•雷依 Fernando Rey 饰）在西班牙乘车回国，在车厢里他遇到了一对母女、一个侏儒以及一个弟弟的朋友。火车发动前，一个女人（莫利纳•安赫拉 Molina Angela 饰）拎着行李匆匆赶来，马德奥向她泼了一桶冷水，这让众人颇为不解。回到车厢后，马德奥跟其他人讲述自己的遭遇：原来这女人是马德奥哥哥家的西班牙女仆孔奇塔（卡洛尔•布盖 Carole Bouquet 饰）。她的美貌深深吸引了马德奥。为了示爱，他资助孔齐塔母女摆脱经济困难，然后提出让她做自己的爱人。虽然，孔奇塔对他半推半就，但是始终没有答应他的性要求。这令他非常恼火，特别是当他发现这个自称处女的女人居然另有情人时，更是怒不可遏…… 本片中，西班牙导演布努埃尔用两名女演员扮演同一角色，颇具象征意义。",
+      "directors": [
+        "路易斯·布努埃尔"
+      ],
+      "cast": [
+        "费尔南多·雷伊",
+        "卡洛尔·布盖",
+        "安吉拉·莫利纳",
+        "朱利安·贝尔托",
+        "安德烈·韦伯",
+        "米莱娜·伍柯迪克",
+        "玛丽亚·阿斯奎里诺",
+        "雅克·德巴里",
+        "安德烈·拉孔布",
+        "贝尔纳·米松",
+        "穆尼",
+        "Ellen Bahl",
+        "Valerie Blanco",
+        "Auguste Carrière",
+        "Antonio Duque",
+        "Lita Lluch-Peiro",
+        "Annie Monange",
+        "Jean-Claude Montalban",
+        "Piéral",
+        "Isabelle Rattier"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧",
+        "爱情"
+      ],
+      "country": [
+        "法国",
+        "西班牙"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-6a8801bd.jpg",
-      "synopsisEn": "That Obscure Object of Desire. Director: Luis Buñuel. Screenplay: Luis Buñuel / Jean-Claude Carrière. Starring: Fernando Rey / Carole Bouquet / Ángela Molina. Drama / Comedy / Romance."
+      "synopsisEn": "French gentleman Mathieu travels home from Spain by train and, to his fellow passengers’ bewilderment, pours a bucket of cold water over a woman rushing to board. He then tells them his story: Conchita, a Spanish maid in his brother’s house, had captivated him with her beauty. He supported her and her mother financially and asked her to become his lover, but she kept refusing his advances — and his fury only grew when he discovered she had another lover. Buñuel famously cast two actresses in the same role, to symbolic effect.",
+      "year": 1977,
+      "runtime": 103,
+      "titleEn": "That Obscure Object of Desire"
     },
     {
       "id": "movie-douban-36392039",
@@ -15403,6 +15447,174 @@
       "year": 2025,
       "poster": "/posters/movie-lib-7ff2d2c5.jpg",
       "synopsisEn": "To turn his sister Nezuko, who has become a demon, back into a human, Tanjiro Kamado joins the Demon Slayer Corps, the organization that hunts demons. Together with his companions Zenitsu Agatsuma and Inosuke Hashibira, he fights all kinds of demons, and as they grow, the friendship and bonds among them deepen. Tanjiro then fights several times alongside the Hashira, the Corps' highest-ranking swordsmen. As Tanjiro and the other members, preparing for the coming final battle, take on a joint intensive training led by the Hashira, Muzan Kibutsuji suddenly appears at the Ubuyashiki estate. Tanjiro and the Hashira rush there to rescue their master, who is in danger, but Muzan casts them into a mysterious space. Where they fall is the demons' stronghold, the Infinity Castle—and the decisive battle between the Demon Slayer Corps and the demons begins."
+    },
+    {
+      "id": "movie-douban-37832686",
+      "title": "我所有的姐妹",
+      "synopsis": "伊朗姐妹由童年开始被拍摄，儿时天真烂漫，闻歌起舞，玩芭比娃娃，正式入学就要戴头巾穿罩袍，学习隐藏自己的身体，祖母告诫要谨守宗教规条，否则会落地狱。她们迎来妹妹出生，步入少女时期，尝试为青春谱曲，也放声呼喊过 “女性、生命、自由”。从 2007 年到 2025 年，马索德·巴克什拿起摄影机记录自己一对外甥女，十八年间的片段，看似寻常家庭录像却见证了德黑兰女孩成长史，她们都是这样长大的，在充满变动的时代，头巾下的长发等待迎风飘扬的一天。",
+      "directors": [
+        "马索德·巴克什"
+      ],
+      "cast": [
+        "Mahya",
+        "Maleka",
+        "Zahra"
+      ],
+      "genres": [
+        "纪录片"
+      ],
+      "country": [
+        "奥地利",
+        "法国",
+        "德国"
+      ],
+      "streaming": [],
+      "year": 2025,
+      "poster": "/posters/movie-douban-37832686.jpg",
+      "runtime": 78,
+      "titleEn": "All My Sisters",
+      "synopsisEn": "Iranian sisters filmed from childhood: carefree girls who dance to music and play with Barbie dolls must, once they start school, wear headscarves and robes and learn to hide their bodies, warned by their grandmother to keep religious rules or face hell. A younger sister is born; as teenagers they try writing songs for their youth and have shouted “Woman, Life, Freedom.” From 2007 to 2025, Massoud Bakhshi filmed his nieces over eighteen years — footage that looks like ordinary home video yet witnesses the coming of age of girls in Tehran, growing up in a changing era, their hair under the hijab waiting for the day it can fly in the wind."
+    },
+    {
+      "id": "movie-douban-36803039",
+      "title": "便衣警察",
+      "synopsis": "1990年代，同志运动风起云涌，酷儿认同却仍被视为禁忌。前景看好的便衣警察卢卡斯，被指派负责于公厕卧底，引诱男同性恋者暴露身份好将其逮捕，却意外被目标安德鲁深深吸引。他无法自拔地沉溺於温柔乡，在职责和欲望之间，陷入天人交战。新年将至，家庭派对上，一封不知去向的信、一名不速之客的出现，迫使卢卡斯直面深深埋藏的过去⋯⋯",
+      "directors": [
+        "卡门·艾米"
+      ],
+      "cast": [
+        "汤姆·布莱斯",
+        "拉塞尔·托维",
+        "玛丽亚·迪齐亚",
+        "克里斯蒂安·库克",
+        "加布·法齐奥",
+        "艾米·福赛思",
+        "约翰·贝德福德·劳埃德",
+        "达瑞斯·弗雷泽",
+        "亚历桑德拉·福特·巴拉兹",
+        "萨姆·阿沙·布朗斯坦",
+        "亨利·斯托克韦尔",
+        "本·安德森",
+        "杰森·吴",
+        "老约瑟夫·埃米",
+        "查莉·埃米",
+        "奥利弗·费德里齐",
+        "艾米丽·费德里齐",
+        "卡门·埃米三世",
+        "安东尼·蒂博拉",
+        "卢克·伯克",
+        "小约瑟夫·埃米"
+      ],
+      "genres": [
+        "剧情",
+        "爱情",
+        "惊悚"
+      ],
+      "country": [
+        "美国",
+        "英国"
+      ],
+      "streaming": [],
+      "year": 2025,
+      "poster": "/posters/movie-douban-36803039.jpg",
+      "runtime": 95,
+      "titleEn": "Plainclothes",
+      "synopsisEn": "In the 1990s, as the gay rights movement surges yet queer identity remains taboo, promising plainclothes officer Lucas is assigned to go undercover in public restrooms, luring gay men into exposing themselves so they can be arrested — but he finds himself deeply drawn to his target, Andrew. Torn between duty and desire, he sinks into the affair. As New Year approaches, a letter gone astray and an unexpected guest at a family party force Lucas to face his deeply buried past."
+    },
+    {
+      "id": "movie-douban-38364684",
+      "title": "5秒生成完美犯罪的方法",
+      "synopsis": "高中生初海幸来（原菜乃华 饰）意外杀死了自己部活的顾问。惊慌失措的她打电话给哥哥初海航（重冈大毅 饰）求助。为了保护妹妹不受法律追究，航向生成AI求助，输入指令：“教我如何完成完美犯罪”。原本以为只是理论上的尝试，却没想到接连发生意想不到的事件，使兄妹卷入更深的危险。随着调查与AI建议交错，航与幸来不得不面对道德底线、家庭责任以及生死抉择。他们在科技与人性交织的阴影中，一步步探寻真相，也重新理解亲情、正义与选择的意义。",
+      "directors": [
+        "近藤亮太"
+      ],
+      "cast": [
+        "重冈大毅",
+        "原菜乃华",
+        "田中美奈实",
+        "伊藤步",
+        "黑田大辅",
+        "森冈龙",
+        "九十九黄助",
+        "石丸干二"
+      ],
+      "genres": [
+        "剧情",
+        "悬疑"
+      ],
+      "country": [
+        "日本"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-38364684.jpg",
+      "runtime": 107,
+      "synopsisEn": "High schooler Sara Hatsumi (Nanoka Hara) accidentally kills her club advisor. Panicking, she calls her brother Wataru (Daiki Shigeoka) for help. To protect his sister from legal consequences, Wataru turns to generative AI with the prompt: “Teach me how to commit the perfect crime.” What begins as a theoretical exercise spirals into unexpected events that pull the siblings into deeper danger, forcing them to confront moral limits, family responsibility, and choices of life and death."
+    },
+    {
+      "id": "movie-lib-bf7b3f2b",
+      "title": "你赢不了",
+      "synopsis": "故事描述华尔街巨子卡比为了赚钱而有意将工厂扩展到住宅区，但遭该地范德霍夫家族强烈反对。范家成员个个性情古怪，次女爱丽丝并在卡比公司担任秘书，又和卡比的儿子托尼相恋，引起卡比的不满。双方的纠纷最后由德高望重的祖父居中调解，卡比也变成乐善好施的慈善家。 改编自获得普立兹奖的百老汇舞台剧，采用喜剧手法宣扬新睦邻的主题，在三十年代面对经济不景气打击的美国老百姓因而感受到人际温情和生活希望，使这部洋溢着乐天思想的影片勇夺当年金像奖最佳影片奖殊荣。导演弗兰克．卡普拉以其一贯兼具讽刺性与娱乐性的手法拍出人情世态的微妙冲突，莱昂内尔．巴里莫尔、琪恩．阿瑟、詹姆斯．斯图尔特等演得也成功。",
+      "directors": [],
+      "cast": [],
+      "genres": [
+        "喜剧",
+        "爱情"
+      ],
+      "country": [
+        "United States of America"
+      ],
+      "streaming": [],
+      "year": 1938,
+      "titleEn": "You Can't Take It with You",
+      "poster": "/posters/movie-lib-bf7b3f2b.jpg",
+      "synopsisEn": "Wall Street tycoon Kirby wants to expand his factory into a residential neighborhood for profit, but the Vanderhof family living there fiercely opposes him. The Vanderhofs are an eccentric clan; second daughter Alice works as Kirby’s secretary and falls in love with his son Tony, much to Kirby’s displeasure. The dispute is finally mediated by the revered grandfather, and Kirby becomes a generous philanthropist. Adapted from the Pulitzer Prize-winning Broadway play, this comedy of neighborliness brought warmth and hope to Americans battered by the Depression and won the Academy Award for Best Picture. Director Frank Capra deploys his signature blend of satire and entertainment, with fine performances from Lionel Barrymore, Jean Arthur, and James Stewart."
+    },
+    {
+      "id": "movie-douban-35164112",
+      "title": "一个叫做音乐的地方",
+      "synopsis": "墨西哥导演恩里克·穆尼奥斯·里索的纪录长片首作。影片记录了一场奇妙的音乐相遇：来自墨西哥哈利斯科山区的维沙里卡族传统小提琴手丹尼尔·梅迪纳，与纽约著名作曲家菲利普·格拉斯语言不通、音乐背景迥异，却在合作中找到彼此理解的共同之地。",
+      "directors": [
+        "Enrique M. Rizo"
+      ],
+      "cast": [
+        "菲利普·格拉斯"
+      ],
+      "genres": [
+        "纪录片"
+      ],
+      "country": [
+        "墨西哥"
+      ],
+      "streaming": [],
+      "year": 2022,
+      "poster": "/posters/movie-douban-35164112.jpg",
+      "runtime": 88,
+      "titleEn": "A Place Called Music",
+      "synopsisEn": "The feature documentary debut of Mexican director Enrique Muñoz Rizo. The film records a remarkable musical encounter: Daniel Medina, a traditional Wixárika violinist from the mountains of Jalisco, Mexico, and celebrated New York composer Philip Glass share neither a language nor a musical background, yet through their collaboration find a common place where they can meet and understand each other."
+    },
+    {
+      "id": "movie-lib-0c5e8df8",
+      "title": "邪诞派对",
+      "synopsis": "诺曼深爱着自己的女友，他参加了女友父亲在酒店举办的生日聚会，而酒店里一个教派正准备迎接他们所崇拜之神的诞生。",
+      "directors": [
+        "Eugenio Mira"
+      ],
+      "cast": [],
+      "genres": [
+        "喜剧",
+        "奇幻",
+        "恐怖",
+        "悬疑"
+      ],
+      "country": [
+        "西班牙"
+      ],
+      "streaming": [],
+      "poster": "/posters/movie-lib-0c5e8df8.jpg",
+      "titleEn": "The Birthday",
+      "year": 2004,
+      "synopsisEn": "Norman, a young man very much in love with his girlfriend, attends her father’s birthday party, held in a hotel where a sect happens to be preparing for the birth of the god it worships."
     }
   ],
   "ceremonies": []

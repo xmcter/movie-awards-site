@@ -2050,6 +2050,17 @@ def _resolve_film_id(douban: str, title: str, year: int | None, by_id: dict) -> 
             )
             if match:
                 return match["id"]
+        # Existing unverified-identity entry for the same title (year often
+        # missing there): reuse it instead of creating a duplicate douban
+        # entry for the same Weibo post (2026-12-13 朦胧的欲望/永恒阳光巡演).
+        lib_match = next(
+            (f for f in by_id.values()
+             if str(f.get("id", "")).startswith("movie-lib-")
+             and normalized(f.get("title", "")) == normalized(title)),
+            None,
+        )
+        if lib_match:
+            return lib_match["id"]
         return douban_fid
     if year is not None:
         match = next(

@@ -585,7 +585,7 @@
     "weiboLabel": "微博·找片大师伊万",
     "summaryEn": "Ha-Chan, Shake Your Booty! is now streaming.",
     "resourceSources": [
-      "微博·找片大师伊万"
+      "微博·影世绘TheFilmGallery"
     ]
   },
   {
@@ -4283,19 +4283,18 @@
   {
     "id": "movie-peek-movie-douban-37064296-first-resource",
     "filmId": "movie-douban-37064296",
-    "publishedAt": "2026-11-07T10:13:21+08:00",
-    "sourcePublishedAt": "2026-11-07T10:13:21+08:00",
-    "date": "2026-11-07",
+    "publishedAt": "2026-12-13T18:15:01+08:00",
+    "sourcePublishedAt": "2026-12-13T18:15:01+08:00",
+    "date": "2026-12-13",
     "kind": "release",
     "summary": "《破晓微光》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RqfuBlJoL",
-    "weiboUrl": "https://m.weibo.cn/detail/RqfuBlJoL",
-    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "source": "https://m.weibo.cn/detail/RvM1YF6F9",
+    "weiboUrl": "https://m.weibo.cn/detail/RvM1YF6F9",
+    "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
-      "微博·不爱吃饭的大马猴",
-      "微博·林铭liming"
+      "微博·华坚冯力士v"
     ],
     "summaryEn": "First Light is now streaming."
   },
@@ -14454,5 +14453,113 @@
       "微博·果氦123"
     ],
     "summaryEn": "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-37832686-first-resource",
+    "filmId": "movie-douban-37832686",
+    "publishedAt": "2026-12-13T19:06:32+08:00",
+    "sourcePublishedAt": "2026-12-13T19:06:32+08:00",
+    "date": "2026-12-13",
+    "kind": "release",
+    "summary": "《我所有的姐妹》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvMmTA0G4",
+    "weiboUrl": "https://m.weibo.cn/detail/RvMmTA0G4",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "All My Sisters is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-36803039-first-resource",
+    "filmId": "movie-douban-36803039",
+    "publishedAt": "2026-12-13T14:43:00+08:00",
+    "sourcePublishedAt": "2026-12-13T14:43:00+08:00",
+    "date": "2026-12-13",
+    "kind": "release",
+    "summary": "《便衣警察》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvKDVzHTT",
+    "weiboUrl": "https://m.weibo.cn/detail/RvKDVzHTT",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "Plainclothes is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-38364684-first-resource",
+    "filmId": "movie-douban-38364684",
+    "publishedAt": "2026-12-13T14:30:55+08:00",
+    "sourcePublishedAt": "2026-12-13T14:30:55+08:00",
+    "date": "2026-12-13",
+    "kind": "release",
+    "summary": "《5秒生成完美犯罪的方法》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvKz14zfQ",
+    "weiboUrl": "https://m.weibo.cn/detail/RvKz14zfQ",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "《5秒生成完美犯罪的方法》 is now available"
+  },
+  {
+    "id": "movie-peek-movie-lib-bf7b3f2b-first-resource",
+    "filmId": "movie-lib-bf7b3f2b",
+    "publishedAt": "2026-12-13T13:31:18+08:00",
+    "sourcePublishedAt": "2026-12-13T13:31:18+08:00",
+    "date": "2026-12-13",
+    "kind": "release",
+    "summary": "《你赢不了》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvKaOyVkD",
+    "weiboUrl": "https://m.weibo.cn/detail/RvKaOyVkD",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "You Can't Take It with You is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-35164112-first-resource",
+    "filmId": "movie-douban-35164112",
+    "publishedAt": "2026-12-13T09:25:29+08:00",
+    "sourcePublishedAt": "2026-12-13T09:25:29+08:00",
+    "date": "2026-12-13",
+    "kind": "release",
+    "summary": "《一个叫做音乐的地方》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvIz2Adq1",
+    "weiboUrl": "https://m.weibo.cn/detail/RvIz2Adq1",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "A Place Called Music is now available"
+  },
+  {
+    "id": "movie-peek-movie-lib-0c5e8df8-first-resource",
+    "filmId": "movie-lib-0c5e8df8",
+    "publishedAt": "2026-12-12T11:44:05+08:00",
+    "sourcePublishedAt": "2026-12-12T11:44:05+08:00",
+    "date": "2026-12-12",
+    "kind": "release",
+    "summary": "《邪诞派对》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvA2O0iSP",
+    "weiboUrl": "https://m.weibo.cn/detail/RvA2O0iSP",
+    "weiboLabel": "微博·好雨时节gly",
+    "resourceSources": [
+      "微博·好雨时节gly"
+    ],
+    "summaryEn": "The Birthday is now available"
   }
 ]

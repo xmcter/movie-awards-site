@@ -2467,8 +2467,7 @@
         }
       ],
       "poster": "/posters/the-devils.jpg"
-    }
-,
+    },
     {
       "id": "i-play-rocky",
       "title": "我就是洛基",
@@ -2501,7 +2500,8 @@
           "publishedAt": "2026-12-13T10:01:50+08:00"
         }
       ],
-      "poster": "/posters/i-play-rocky.jpg"
+      "poster": "/posters/i-play-rocky.jpg",
+      "synopsisEn": "I Play Rocky. U.S. streaming date from When To Stream."
     }
   ],
   "ceremonies": []

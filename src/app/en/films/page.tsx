@@ -49,12 +49,10 @@ export default function FilmsPageEn() {
   const items: FilmIndexItem[] = list.map((film) => {
     const douban = doubanRatingOf(film);
     const title = filmTitleEn(film);
-    const subtitle = film.title && film.title !== title ? film.title : undefined;
     return {
       id: film.id,
       href: `/en/film/${encodeURIComponent(film.id)}`,
       title,
-      subtitle,
       year: film.year,
       douban: douban ? douban.score.toFixed(1) : undefined,
       thumb: thumbFor(film.poster),

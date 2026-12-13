@@ -3,7 +3,6 @@ import Link from "next/link";
 import { SeenMark } from "@/components/CrossSeen";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
-import WeiboLink from "@/components/WeiboLink";
 import { notFound } from "next/navigation";
 import { TypeBadge } from "@/components/Badge";
 import EventDismissButton from "@/components/EventDismissButton";
@@ -18,7 +17,7 @@ import {
 } from "@/lib/data";
 import { dedupeSubtitleAgainstTitle, scrubNegativeCopy } from "@/lib/headlines";
 import LazyPoster from "@/components/LazyPoster";
-import { bilingualAlternates, cleanGuideDirector } from "@/lib/i18n";
+import { bilingualAlternates } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
@@ -119,15 +118,6 @@ export default async function EventPage({
     summary: e.summary,
   }));
 
-  const guideQuery = [
-    film?.title || event.filmTitle,
-    film?.year || event.filmYear,
-    film?.titleEn || event.filmTitleEn,
-    cleanGuideDirector(directors[0]),
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const guideUrl = `https://guide.readcine.com/?q=${encodeURIComponent(guideQuery)}&pick=1`;
 
   return (
     <div className="space-y-6">
@@ -287,33 +277,6 @@ export default async function EventPage({
       {plot ? (
         <Section title="剧情简介">
           <p>{scrubNegativeCopy(plot)}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-1">
-            <a
-              href={guideUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-cinema-border bg-cinema-card px-3 py-1.5 text-xs text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-            >
-              <span>🎞️ 在「观影导赏」查看导赏</span>
-              <span className="text-[10px] opacity-70">↗</span>
-            </a>
-            <WeiboLink href={event.weiboUrl} label={event.weiboLabel} />
-          </div>
-        </Section>
-      ) : guideQuery ? (
-        <Section title="延伸阅读">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href={guideUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-cinema-border bg-cinema-card px-3 py-1.5 text-xs text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-            >
-              <span>🎞️ 在「观影导赏」查看导赏</span>
-              <span className="text-[10px] opacity-70">↗</span>
-            </a>
-            <WeiboLink href={event.weiboUrl} label={event.weiboLabel} />
-          </div>
         </Section>
       ) : null}
 

@@ -45,7 +45,7 @@ export default function AboutPage() {
         <div className="space-y-2">
           <h2 className="font-display text-lg text-cinema-text">本站定位</h2>
           <p className="text-sm leading-relaxed text-cinema-muted sm:text-base">
-            本站围绕<strong>「新片流媒体定档」</strong>与<strong>「新片发行资讯」</strong>两大主轴运转，由<strong>银幕新讯（news）</strong>发布官宣流媒体定档日与新片发行动态，<strong>电影导赏（guide）</strong>提供无剧透背景、风格与看点参谋。每条消息均关联影片档案页，并可查看导赏；有可核来源的通知同时提供来源入口。本站仅提供资讯，不提供影片下载、播放或资源获取服务，不展示资源获取或登录入口。
+            本站围绕<strong>「新片流媒体定档」</strong>与<strong>「新片发行资讯」</strong>两大主轴运转，由<strong>银幕新讯（news）</strong>发布官宣流媒体定档日与新片发行动态，导赏内容（无剧透背景、风格与看点参谋）已并入影片详情页直接展示。每条消息均关联影片档案页。本站仅提供资讯，不提供影片下载、播放或资源获取服务，不展示资源获取或登录入口。
           </p>
         </div>
 

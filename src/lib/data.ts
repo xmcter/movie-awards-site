@@ -1058,7 +1058,7 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
       directors: en ? directorNamesEn(film.directors) : film.directors,
       filmKind: kind,
       sourceLabel: srcLabel,
-      sourceUrl: (news.source || news.weiboUrl || "").trim() || undefined,
+      sourceUrl: (news.source || "").trim() || undefined,
       sourcePublishedAt: sourcePublishedAt || news.publishedAt,
       sourcePublishedLabel: en
         ? formatSourcePublishedLabelEn(

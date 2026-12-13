@@ -777,22 +777,6 @@ export default function Timeline({
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              void handleToggleLike(event);
-                            }}
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition active:scale-95 ${
-                              liked[event.id]
-                                ? "border border-cinema-gold/40 bg-cinema-gold/10 text-cinema-gold hover:bg-cinema-gold/20"
-                                : "border border-cinema-border/60 text-cinema-muted/70 hover:border-cinema-gold/40 hover:text-cinema-text hover:bg-cinema-elevated"
-                            }`}
-                            title={liked[event.id] ? (en ? "Unlike" : "取消点赞") : (en ? "Like" : "点赞")}
-                          >
-                            {liked[event.id] ? (en ? "👍 Liked" : "👍 已点赞") : (en ? "👍 Like" : "👍 点赞")}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
                               if (isBlocked) {
                                 void handleToggleDismiss(event);
                               } else {

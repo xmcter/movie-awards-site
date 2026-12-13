@@ -56,7 +56,7 @@ export default function PrivacyPageEn() {
           <p className="text-sm leading-relaxed text-cinema-muted sm:text-base">
             This site is a purely static news site run by the ReadCine editors (hosted on GitHub
             Pages). It offers an owner-only Google sign-in (for the site owner only, used to sync
-            block and like preferences); it offers no visitor registration, comments or form
+            block preferences); it offers no visitor registration, comments or form
             submissions, and does not actively collect visitors&rsquo; names, email addresses,
             phone numbers or other personal identity information. Only when you email the editors
             yourself do we receive the contact information in your message, which is used solely

@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-lg text-cinema-text">1. 概述</h2>
           <p className="text-sm leading-relaxed text-cinema-muted sm:text-base">
             本站是由 ReadCine 编辑部运营的纯静态资讯网站（通过 GitHub Pages
-            托管），提供站长专用的 Google 登录（仅站长账号可用，用于同步屏蔽与点赞偏好）；不提供面向访客的注册、评论或表单提交功能，不主动收集访客的姓名、电子邮箱、电话号码等个人身份信息。仅当您主动通过电子邮件联系编辑部时，我们才会收到您邮件中提供的联系信息并仅用于回复沟通。
+            托管），提供站长专用的 Google 登录（仅站长账号可用，用于同步屏蔽偏好）；不提供面向访客的注册、评论或表单提交功能，不主动收集访客的姓名、电子邮箱、电话号码等个人身份信息。仅当您主动通过电子邮件联系编辑部时，我们才会收到您邮件中提供的联系信息并仅用于回复沟通。
           </p>
         </div>
 

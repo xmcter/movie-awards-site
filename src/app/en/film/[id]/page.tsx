@@ -28,17 +28,21 @@ import {
   filmTitleEn,
   directorNamesEn,
   bilingualAlternatesEn,
+  isIndexableFilmEn,
 } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
+  // 英文电影页只生成有像样英文简介的（与 sitemap 口径一致）；
+  // 其余旧 /en/film/* URL 由托管层重定向回中文页。
   const uniqueIds = [
-    ...new Set([
-      ...films.map((film) => film.id),
-      ...Object.keys(FILM_ALIASES),
-    ]),
+    ...new Set(
+      films
+        .filter((film) => isIndexableFilmEn(film) && !(film.id in FILM_ALIASES))
+        .map((film) => film.id),
+    ),
   ];
   return uniqueIds.map((id) => ({ id }));
 }
@@ -372,7 +376,7 @@ export default async function FilmPageEn({
                   })()}
                 </div>
                 <Link
-                  href={`/en/event/${encodeURIComponent(event.id)}`}
+                  href={`/event/${encodeURIComponent(event.id)}`}
                   className="mt-1.5 block text-sm text-cinema-text hover:text-cinema-gold"
                 >
                   {event.type === "streaming" && event.date ? <ReleaseLabel date={event.date} title={event.filmTitle} fallback={event.headline || event.filmTitle} locale="en" /> : (event.headline || event.summary)}

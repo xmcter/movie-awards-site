@@ -18,7 +18,8 @@ for(const title of ["Insidious: Out of the Further","Crawlers","Tony","The Dog S
   assert(filmsEnHtml.includes(title),`/en/films must list ${title}`);
 }
 // A.2: en film page related events are links, not plain text.
-assert(fs.readFileSync("out/en/film/the-odyssey.html","utf8").includes("/en/event/"),"en film page must link related events");
+assert(!fs.existsSync("out/en/event"),"en event pages must not be generated (2026-12-13 slim)");
+assert(fs.readFileSync("out/en/film/the-odyssey.html","utf8").includes("/event/"),"en film page must link related events (zh event pages)");
 // A.11: en static HTML reports lang="en", zh keeps zh-CN.
 assert(fs.readFileSync("out/en.html","utf8").includes('<html lang="en"'),"en home must be lang=en");
 assert(html.includes('<html lang="zh-CN"'),"zh home must stay lang=zh-CN");

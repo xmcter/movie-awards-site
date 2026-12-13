@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getComingSoonReleases, todayISO, type ComingSoonRelease } from "@/lib/data";
-import { formatDateEn, bilingualAlternatesEn } from "@/lib/i18n";
+import { getComingSoonReleases, getFilm, todayISO, type ComingSoonRelease } from "@/lib/data";
+import { formatDateEn, bilingualAlternatesEn, isIndexableFilmEn } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Coming soon",
@@ -57,7 +57,7 @@ function ReleaseRow({ release, dateText }: { release: ComingSoonRelease; dateTex
   return (
     <li className="rounded-xl border border-cinema-border bg-cinema-card px-4 py-3">
       <Link
-        href={`/en/film/${encodeURIComponent(release.filmId)}`}
+        href={(() => { const f = getFilm(release.filmId); return f && isIndexableFilmEn(f) ? `/en/film/${encodeURIComponent(release.filmId)}` : `/film/${encodeURIComponent(release.filmId)}`; })()}
         className="flex items-start gap-3"
       >
         <span

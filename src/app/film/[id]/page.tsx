@@ -23,7 +23,7 @@ import {
   doubanIdOf,
 } from "@/lib/data";
 import { dedupeSubtitleAgainstTitle, scrubNegativeCopy, stripStreamingBoilerplate } from "@/lib/headlines";
-import { bilingualAlternates } from "@/lib/i18n";
+import { bilingualAlternates, isIndexableFilmEn } from "@/lib/i18n";
 import {
   PLATFORM_LABELS,
   RELEASE_STATUS_LABELS,
@@ -98,7 +98,7 @@ export async function generateMetadata({
         index: false,
         follow: true,
       },
-      alternates: bilingualAlternates(`/film/${canonicalId}`),
+      alternates: targetFilm && isIndexableFilmEn(targetFilm) ? bilingualAlternates(`/film/${canonicalId}`) : { canonical: `/film/${canonicalId}` },
     };
   }
 
@@ -115,7 +115,7 @@ export async function generateMetadata({
     description,
     robots: { index: isIndexableFilm(film), follow: true },
     twitter: { card: "summary_large_image", title, description },
-    alternates: bilingualAlternates(`/film/${film.id}`),
+    alternates: isIndexableFilmEn(film) ? bilingualAlternates(`/film/${film.id}`) : { canonical: `/film/${film.id}` },
     openGraph: {
       title: film.title,
       description,

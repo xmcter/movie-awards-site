@@ -1,0 +1,4 @@
+# 2026-12-13 瘦身：英文事件页整类砍掉，英文电影页只生成有英文简介的。
+# 旧 URL 重定向回中文页（Cloudflare Pages 生效；已存在的静态文件优先）。
+/en/event/*  /event/:splat  301
+/en/film/*  /film/:splat  301

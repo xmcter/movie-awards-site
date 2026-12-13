@@ -18,6 +18,8 @@ export function toEnPath(pathname: string): string {
   if (pathname === "/_not-found" || pathname.endsWith("/_not-found")) return "/en/404";
   if (pathname === "/") return "/en";
   if (pathname.startsWith("/en")) return pathname;
+  // 英文事件页已整类砍掉（2026-12-13 瘦身），语言切换回英文首页。
+  if (pathname.startsWith("/event/")) return "/en";
   return `/en${pathname}`;
 }
 

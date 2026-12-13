@@ -17,7 +17,6 @@ import {
 } from "@/lib/data";
 import { dedupeSubtitleAgainstTitle, scrubNegativeCopy } from "@/lib/headlines";
 import LazyPoster from "@/components/LazyPoster";
-import { bilingualAlternates } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
@@ -52,7 +51,7 @@ export async function generateMetadata({
     title,
     description,
     twitter: { card: "summary_large_image", title, description },
-    alternates: bilingualAlternates(`/event/${event.id}`),
+    alternates: { canonical: `/event/${event.id}` },
     openGraph: {
       title,
       description,
@@ -109,14 +108,19 @@ export default async function EventPage({
     (film?.directors && film.directors.length > 0 ? film.directors : event.directors) || [];
   const colors = event.posterColors || ["#1a1a2e", "#334155"];
   const badge = event.badge === "新品" ? "新片" : event.badge;
-  const pagerItems = timeline.map((e) => ({
-    id: e.id,
-    title: e.headline || e.filmTitle,
-    filmId: e.filmId,
-    type: e.type,
-    headline: e.headline,
-    summary: e.summary,
-  }));
+  // 上一篇/下一篇只传相邻窗口，避免每页嵌入全部资讯目录（平方膨胀）。
+  // 窗口留足余量给客户端屏蔽跳过逻辑。
+  const pagerIndex = timeline.findIndex((e) => e.id === event.id);
+  const pagerItems = timeline
+    .slice(Math.max(0, pagerIndex - 25), pagerIndex + 26)
+    .map((e) => ({
+      id: e.id,
+      title: e.headline || e.filmTitle,
+      filmId: e.filmId,
+      type: e.type,
+      headline: e.headline,
+      summary: e.summary,
+    }));
 
 
   return (

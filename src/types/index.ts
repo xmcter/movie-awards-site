@@ -192,6 +192,8 @@ export interface TimelineEvent {
   date: string;
   dateLabel: string;
   filmId?: string;
+  /** 该片是否有英文详情页（无英文简介的片不生成 /en/film 页，链接回退中文页）。 */
+  filmHasEnPage?: boolean;
   filmTitle: string;
   filmTitleEn?: string;
   filmYear?: number;

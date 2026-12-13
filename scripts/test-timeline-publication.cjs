@@ -106,24 +106,11 @@ if (process.argv.includes("--built")) {
   const expected = groups.slice(0, dayCount).flatMap((g) => g.items.map((e) => e.id));
   assert.deepEqual(ids, expected, "Built home shows the first day-batch (~15 cards), publication order, same-film dedup");
   if (dayCount < groups.length) assert.ok(home.includes("更早的动态"), "Built home must offer earlier day groups");
-  for (const n of auteurNews.filter(n => n.id.startsWith("movie-peek-"))) {
-    const eventFile = `event/auteur-${n.id}.html`;
-    const eventHtml = fs.readFileSync(path.join(out, eventFile), "utf8");
-    assert.ok(eventHtml.includes(`href="${n.weiboUrl}"`), `Weibo missing in ${eventFile}`);
-    // 首页按片去重只留最新一张卡，影片页按可见标题去重（A.6）：别名事件被
-    // 合并后不一定是可见代表；只有可见代表才要求首页/影片页带上微博链接。
-    // （2026-11-13 起：movie-douban-36808876 是 the-odyssey 的别名，旧事件
-    // 藏在同片历史里，首页不再出现它的微博链接。）
-    const canonicalFilmId = FILM_ALIASES[n.filmId] || n.filmId;
-    const filmEvents = events.filter((e) => e.filmId === canonicalFilmId);
-    if (filmEvents[0] && filmEvents[0].id === `auteur-${n.id}`) {
-      if (ids.includes(filmEvents[0].id)) {
-        assert.ok(home.includes(`href="${n.weiboUrl}"`), `Weibo missing in index.html`);
-      }
-      // 影片页三个分支（有剧情 / 有背景无剧情 / 两者皆无）都渲染微博链接。
-      const filmHtml = fs.readFileSync(path.join(out, `film/${canonicalFilmId}.html`), "utf8");
-      assert.ok(filmHtml.includes(`href="${n.weiboUrl}"`), `Weibo missing in film/${canonicalFilmId}.html`);
-    }
+  // 2026-12-13 用户定：去微博原帖入口与导赏外链——构建产物不得含微博原帖链接/guide 外链
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf8");
+    assert.ok(!html.includes("guide.readcine.com"), `guide link remains in ${file}`);
+    assert.ok(!/href="https:\/\/(?:m\.weibo\.cn|weibo\.com|www\.weibo\.com)\//.test(html), `Weibo link remains in ${file}`);
   }
-  console.log(`ok: ${htmlFiles.length} exported HTML files clean; ${ids.length} built cards publication-sorted; all 6 Weibo anchors retained`);
+  console.log(`ok: ${htmlFiles.length} exported HTML files clean; ${ids.length} built cards publication-sorted; no Weibo/guide links in built HTML`);
 }

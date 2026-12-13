@@ -425,7 +425,13 @@ export function cleanReleaseSynopsis(text: string): string {
     .trim()
     .replace(
       /^.{1,60}(?:4KHDR|4K修复|杜比视界|4K国语中字|4K内封中字|4K中英字幕|高码率60帧|DTS环绕声|\d+(?:\.\d+)?GB\b).*$/i,
-      "",
+      (m: string) =>
+        // 技术词夹在真实影片信息里（如「…豆瓣7.9分，4K修复。被…誉为…」）时只去掉技术词，不清空整句。
+        /导演|主演|编剧|作品|豆瓣|影史|获奖|提名|最佳|改编|讲述|誉为/.test(m)
+          ? m
+              .replace(/[，,、]?\s*(?:4KHDR|4K修复|杜比视界|4K国语中字|4K内封中字|4K中英字幕|高码率60帧|DTS环绕声)/gi, "")
+              .replace(/[，,、]?\s*\d+(?:\.\d+)?GB\b/gi, "")
+          : "",
     )
     .trim()
     .replace(/^.{1,60}?(?:WEB[-_ ]?DL|1080p|2160p|无字\s*[｜|]).*$/i, "")
@@ -673,7 +679,7 @@ export function splitFilmCopy(film: Film, locale: Locale = "zh"): {
   const awardScheduleOnly =
     Boolean(raw) &&
     AWARD_ONLY.test(raw) &&
-    !/执导|自编自导|导演[：:]|导演作品|主演|讲述|故事|改编|聚焦|围绕|记录|描绘|关于|生活|发现|面对|一名|一位|一个|少年|少女|女孩|男孩|入围|提名作品|获奖作品|剧情片|纪录片|动画/.test(
+    !/执导|自编自导|导演[：:]|导演作品|主演|讲述|故事|改编|聚焦|围绕|记录|描绘|关于|生活|发现|面对|一名|一位|一个|少年|少女|女孩|男孩|入围|提名|获奖|最佳|豆瓣|影史|短名单|十佳|二十佳|五十佳|剧情片|纪录片|动画/.test(
       raw,
     );
   if (awardScheduleOnly) {

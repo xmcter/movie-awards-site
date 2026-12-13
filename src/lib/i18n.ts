@@ -643,7 +643,7 @@ export function splitFilmCopyEn(film: Film): { plot: string; background: string 
   const awardScheduleOnly =
     Boolean(zhSynopsis) &&
     /第\d+届|荣誉金狮|评委主席|日程公布|长片报名/.test(zhSynopsis) &&
-    !/执导|自编自导|导演[：:]|导演作品|主演|讲述|故事|改编|聚焦|围绕|记录|描绘|关于|生活|发现|面对|一名|一位|一个|少年|少女|女孩|男孩|入围|提名作品|获奖作品|剧情片|纪录片|动画/.test(
+    !/执导|自编自导|导演[：:]|导演作品|主演|讲述|故事|改编|聚焦|围绕|记录|描绘|关于|生活|发现|面对|一名|一位|一个|少年|少女|女孩|男孩|入围|提名|获奖|最佳|豆瓣|影史|短名单|十佳|二十佳|五十佳|剧情片|纪录片|动画/.test(
       zhSynopsis,
     );
   if (awardScheduleOnly) {

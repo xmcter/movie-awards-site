@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import FilmIndex, { type FilmIndexItem } from "@/components/FilmIndex";
 import { seenTokens } from "@/lib/crossSeenKeys";
 import { FILM_ALIASES, doubanRatingOf, films, doubanIdOf } from "@/lib/data";
-import { bilingualAlternatesEn, filmTitleEn } from "@/lib/i18n";
+import { bilingualAlternatesEn, filmTitleEn, isIndexableFilmEn } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "All films",
@@ -51,7 +51,7 @@ export default function FilmsPageEn() {
     const title = filmTitleEn(film);
     return {
       id: film.id,
-      href: `/en/film/${encodeURIComponent(film.id)}`,
+      href: isIndexableFilmEn(film) ? `/en/film/${encodeURIComponent(film.id)}` : `/film/${encodeURIComponent(film.id)}`,
       title,
       year: film.year,
       douban: douban ? douban.score.toFixed(1) : undefined,

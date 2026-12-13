@@ -1084,9 +1084,13 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
   return events
     .filter((e) => e.type !== "win" && e.type !== "nomination")
     .sort(comparePublicationTime)
-    .map(e => en
-      ? { ...e, headline: formatContentDatesEn(e.headline || ""), summary: formatContentDatesEn(e.summary || ""), detail: e.detail ? formatContentDatesEn(e.detail) : undefined }
-      : { ...e, headline: formatContentDates(e.headline || ""), summary: formatContentDates(e.summary || ""), detail: e.detail ? formatContentDates(e.detail) : undefined });
+    .map(e => {
+      const film = e.filmId ? getFilm(e.filmId) : undefined;
+      const filmHasEnPage = film ? isIndexableFilmEn(film) : undefined;
+      return en
+        ? { ...e, filmHasEnPage, headline: formatContentDatesEn(e.headline || ""), summary: formatContentDatesEn(e.summary || ""), detail: e.detail ? formatContentDatesEn(e.detail) : undefined }
+        : { ...e, filmHasEnPage, headline: formatContentDates(e.headline || ""), summary: formatContentDates(e.summary || ""), detail: e.detail ? formatContentDates(e.detail) : undefined };
+    });
 }
 
 /** 影片页「相关动态」的去重键：标题规范化（小写、去标点空白）。 */

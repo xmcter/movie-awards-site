@@ -125,7 +125,19 @@ const homeBtnClass =
 export default function Header() {
   const pathname = usePathname();
   const en = isEnPath(pathname);
-  const toggleHref = en ? toZhPath(pathname || "/en") : toEnPath(pathname || "/");
+  // 英文电影页只生成有英文简介的：中文电影页先指向英文首页，
+  // 挂载后若本页有 hreflang=en alternate 再升级为对应英文页，
+  // 避免静态 HTML 里出现指向不存在英文页的链接。
+  const [enAlternate, setEnAlternate] = useState<string | null>(null);
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="en"]');
+    setEnAlternate(link ? new URL(link.href).pathname : null);
+  }, [pathname]);
+  const toggleHref = en
+    ? toZhPath(pathname || "/en")
+    : pathname?.startsWith("/film/")
+      ? enAlternate || "/en"
+      : toEnPath(pathname || "/");
   const homeHref = en ? "/en" : "/";
   const comingSoonHref = en ? "/en/coming-soon" : "/coming-soon";
   const tagline = en ? "Release dates · new films" : "定档 · 发行动态";

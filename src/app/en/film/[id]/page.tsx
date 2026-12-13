@@ -28,17 +28,21 @@ import {
   filmTitleEn,
   directorNamesEn,
   bilingualAlternatesEn,
+  isIndexableFilmEn,
 } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
+  // 英文电影页只生成有像样英文简介的（与 sitemap 口径一致）；
+  // 其余旧 /en/film/* URL 由托管层重定向回中文页。
   const uniqueIds = [
-    ...new Set([
-      ...films.map((film) => film.id),
-      ...Object.keys(FILM_ALIASES),
-    ]),
+    ...new Set(
+      films
+        .filter((film) => isIndexableFilmEn(film) && !(film.id in FILM_ALIASES))
+        .map((film) => film.id),
+    ),
   ];
   return uniqueIds.map((id) => ({ id }));
 }

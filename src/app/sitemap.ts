@@ -32,9 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const uniqueEventIds = [
     ...new Set(getTimelineEvents().map((event) => event.id)),
   ];
-  const uniqueEventIdsEn = [
-    ...new Set(getTimelineEvents("en").map((event) => event.id)),
-  ];
 
   const filmById = new Map(films.map((film) => [film.id, film] as const));
   const eventsZh = getTimelineEvents();
@@ -152,12 +149,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const eventUrlsEn: MetadataRoute.Sitemap = uniqueEventIdsEn.map((id) => ({
-    url: `https://news.readcine.com/en/event/${encodeURIComponent(id)}`,
-    lastModified: eventById.get(id)?.publishedAt,
-    changeFrequency: "weekly" as const,
-    priority: 0.6,
-  }));
-
-  return [...staticUrls, ...filmUrls, ...filmUrlsEn, ...eventUrls, ...eventUrlsEn];
+  return [...staticUrls, ...filmUrls, ...filmUrlsEn, ...eventUrls];
 }

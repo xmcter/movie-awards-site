@@ -277,8 +277,6 @@ export default async function FilmPage({
         </div>
       </section>
 
-      <OwnerResourceLinks filmId={film.id} />
-
       {film.cast.length > 0 || (film.directors.length > 0 && !plot) ? (
         <Section title={film.directors.length > 0 && !plot && film.cast.length > 0 ? "导演与主演" : film.directors.length > 0 && !plot ? "导演" : peopleLabel !== "导演" ? peopleLabel : "主演"}>
           {!plot && film.directors.length > 0 ? (
@@ -373,6 +371,8 @@ export default async function FilmPage({
           </ul>
         </section>
       ) : null}
+
+      <OwnerResourceLinks filmId={film.id} />
 
     </div>
   );

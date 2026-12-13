@@ -262,8 +262,6 @@ export default async function FilmPageEn({
         </div>
       </section>
 
-      <OwnerResourceLinks filmId={film.id} locale="en" />
-
       {castEn.length > 0 || (directorsEn.length > 0 && !plot) ? (
         <Section title={directorsEn.length > 0 && !plot && castEn.length > 0 ? "Director & cast" : directorsEn.length > 0 && !plot ? "Director" : peopleLabel !== "Director" ? peopleLabel : "Cast"}>
           {!plot && directorsEn.length > 0 ? (
@@ -355,6 +353,8 @@ export default async function FilmPageEn({
         </section>
         );
       })()}
+
+      <OwnerResourceLinks filmId={film.id} locale="en" />
 
     </div>
   );

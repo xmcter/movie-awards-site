@@ -199,7 +199,12 @@ export default function OwnerResourceLinks({
             deduped.push({ ...item, url });
           }
           deduped.sort((a, b) => parsePostedTs(b.posted_at) - parsePostedTs(a.posted_at));
-          return deduped.length ? deduped : null;
+          // 有夸克时不再展示迅雷/百度推荐；无夸克才展示（阿里/115 等其他网盘不变）
+          const hasQuark = deduped.some((l) => inferProviderKey(l.provider, l.url) === "quark");
+          const visible = hasQuark
+            ? deduped.filter((l) => !["xunlei", "baidu"].includes(inferProviderKey(l.provider, l.url)))
+            : deduped;
+          return visible.length ? visible : null;
         })
         .catch(() => null)
         .then((v) => {

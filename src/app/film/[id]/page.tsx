@@ -6,7 +6,6 @@ import Link from "next/link";
 import { SeenMark } from "@/components/CrossSeen";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
-import WeiboLink from "@/components/WeiboLink";
 import OwnerResourceLinks from "@/components/OwnerResourceLinks";
 import { notFound } from "next/navigation";
 import { TypeBadge } from "@/components/Badge";
@@ -24,7 +23,7 @@ import {
   doubanIdOf,
 } from "@/lib/data";
 import { dedupeSubtitleAgainstTitle, scrubNegativeCopy, stripStreamingBoilerplate } from "@/lib/headlines";
-import { bilingualAlternates, cleanGuideDirector } from "@/lib/i18n";
+import { bilingualAlternates } from "@/lib/i18n";
 import {
   PLATFORM_LABELS,
   RELEASE_STATUS_LABELS,
@@ -206,15 +205,6 @@ export default async function FilmPage({
           ? "致敬"
           : "导演";
 
-  const guideQuery = [
-    film.title,
-    film.year,
-    film.titleEn,
-    film.directors.length > 0 ? cleanGuideDirector(film.directors[0]) : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const guideUrl = `https://guide.readcine.com/?q=${encodeURIComponent(guideQuery)}&pick=1`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -341,18 +331,6 @@ export default async function FilmPage({
         </Section>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <a
-          href={guideUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-cinema-border bg-cinema-card px-3 py-1.5 text-xs text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-        >
-          <span>🎞️ 在「观影导赏」查看导赏</span>
-          <span className="text-[10px] opacity-70">↗</span>
-        </a>
-        <WeiboLink href={weiboEvent?.weiboUrl} label={weiboEvent?.weiboLabel} />
-      </div>
 
       {film.streaming.length > 0 ? (
         <section>

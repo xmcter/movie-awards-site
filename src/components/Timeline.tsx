@@ -6,7 +6,6 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
-import WeiboLink from "@/components/WeiboLink";
 import type { TimelineEvent, TimelineEventType } from "@/types";
 import { TypeBadge } from "@/components/Badge";
 import {
@@ -51,7 +50,7 @@ import {
 import { dedupeSubtitleAgainstTitle, scrubNegativeCopy } from "@/lib/headlines";
 import { dedupeSubtitleAgainstTitleEn } from "@/lib/headlines-en";
 import { useShowSources } from "@/components/ShowSources";
-import { cleanGuideDirector, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
 
@@ -770,16 +769,6 @@ export default function Timeline({
                               })()}
                             </Link>
                           ) : null}
-                          <a
-                            href={`https://guide.readcine.com/?q=${encodeURIComponent([event.filmTitle, event.filmYear, event.filmTitleEn, cleanGuideDirector(event.directors?.[0])].filter(Boolean).join(" "))}&pick=1`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-full border border-cinema-border/70 bg-cinema-card px-2 py-0.5 text-[10px] text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-                          >
-                            <span>{en ? "🎞️ Guide" : "🎞️ 导赏"}</span>
-                            <span className="text-[11px] opacity-70">↗</span>
-                          </a>
-                          <WeiboLink href={event.weiboUrl} locale={locale} />
                         </div>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -871,7 +860,6 @@ export default function Timeline({
                                           </span>
                                         ) : null;
                                       })()}
-                                      <WeiboLink href={p.weiboUrl} locale={locale} />
                                     </div>
                                     <Link
                                       href={pLink}

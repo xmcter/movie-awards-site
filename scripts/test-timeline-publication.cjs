@@ -54,10 +54,11 @@ for (const filename of ["src/components/Timeline.tsx", "src/app/film/[id]/page.t
 }
 for (const filename of ["src/components/Timeline.tsx", "src/app/film/[id]/page.tsx", "src/app/event/[id]/page.tsx"]) {
   const source = fs.readFileSync(path.join(root, filename), "utf8");
-  assert.ok(source.includes("<WeiboLink"), filename);
-  assert.ok(source.includes("guideUrl") || source.includes("guide.readcine.com"), filename);
+  // 2026-12-13 用户定：去微博原帖入口与导赏外链，导赏内容并入详情页
+  assert.ok(!source.includes("<WeiboLink"), filename);
+  assert.ok(!source.includes("guideUrl") && !source.includes("guide.readcine.com"), filename);
 }
-console.log(`ok: ${events.length} real events ordered by publication; no timeline dates/resource links; Weibo and guide retained`);
+console.log(`ok: ${events.length} real events ordered by publication; no timeline dates/resource links; Weibo and guide links removed`);
 console.log("Newest:", events.slice(0, 5).map(e => `${e.publishedAt} ${e.id}`).join("\n"));
 
 if (process.argv.includes("--built")) {

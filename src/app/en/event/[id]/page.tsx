@@ -3,7 +3,6 @@ import Link from "next/link";
 import { SeenMark } from "@/components/CrossSeen";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
-import WeiboLink from "@/components/WeiboLink";
 import { notFound } from "next/navigation";
 import { TypeBadge } from "@/components/Badge";
 import EventDismissButton from "@/components/EventDismissButton";
@@ -18,7 +17,7 @@ import {
 } from "@/lib/data";
 import { dedupeSubtitleAgainstTitleEn } from "@/lib/headlines-en";
 import LazyPoster from "@/components/LazyPoster";
-import { bilingualAlternatesEn, cleanGuideDirector, directorNamesEn, filmTitleEn, UI_EN } from "@/lib/i18n";
+import { bilingualAlternatesEn, directorNamesEn, filmTitleEn } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
 export const dynamic = "force-static";
@@ -121,14 +120,6 @@ export default async function EventPageEn({
     summary: e.summary,
   }));
 
-  const guideQuery = [
-    film ? filmTitleEn(film) : event.filmTitle,
-    film?.year || event.filmYear,
-    cleanGuideDirector(directors[0]),
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const guideUrl = `https://guide.readcine.com/?q=${encodeURIComponent(guideQuery)}&pick=1`;
 
   return (
     <div className="space-y-6">
@@ -280,33 +271,6 @@ export default async function EventPageEn({
       {plot ? (
         <Section title="Plot summary">
           <p>{plot}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-1">
-            <a
-              href={guideUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-cinema-border bg-cinema-card px-3 py-1.5 text-xs text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-            >
-              <span>{UI_EN.guideInGuide}</span>
-              <span className="text-[10px] opacity-70">↗</span>
-            </a>
-            <WeiboLink href={event.weiboUrl} label={event.weiboLabel} locale="en" />
-          </div>
-        </Section>
-      ) : guideQuery ? (
-        <Section title="Further reading">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href={guideUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-cinema-border bg-cinema-card px-3 py-1.5 text-xs text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-            >
-              <span>{UI_EN.guideInGuide}</span>
-              <span className="text-[10px] opacity-70">↗</span>
-            </a>
-            <WeiboLink href={event.weiboUrl} label={event.weiboLabel} locale="en" />
-          </div>
         </Section>
       ) : null}
 

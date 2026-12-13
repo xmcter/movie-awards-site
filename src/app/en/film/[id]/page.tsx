@@ -6,7 +6,6 @@ import Link from "next/link";
 import { SeenMark } from "@/components/CrossSeen";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
-import WeiboLink from "@/components/WeiboLink";
 import OwnerResourceLinks from "@/components/OwnerResourceLinks";
 import { notFound } from "next/navigation";
 import { TypeBadge } from "@/components/Badge";
@@ -28,9 +27,7 @@ import {
   genreLabelsEn,
   filmTitleEn,
   directorNamesEn,
-  cleanGuideDirector,
   bilingualAlternatesEn,
-  UI_EN,
 } from "@/lib/i18n";
 import { formatWeiboResourceMeta } from "@/lib/labels";
 
@@ -193,14 +190,6 @@ export default async function FilmPageEn({
           ? "Honor"
           : "Director";
 
-  const guideQuery = [
-    filmTitleEn(film),
-    film.year,
-    directorsEn.length > 0 ? cleanGuideDirector(directorsEn[0]) : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const guideUrl = `https://guide.readcine.com/?q=${encodeURIComponent(guideQuery)}&pick=1`;
 
   const alternateName =
     film.title && film.title !== filmTitleEn(film) && !/[\u4e00-\u9fff]/.test(film.title)
@@ -323,18 +312,6 @@ export default async function FilmPageEn({
         </Section>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <a
-          href={guideUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-cinema-border bg-cinema-card px-3 py-1.5 text-xs text-cinema-gold transition hover:border-cinema-gold/40 hover:text-cinema-gold-light"
-        >
-          <span>{UI_EN.guideInGuide}</span>
-          <span className="text-[10px] opacity-70">↗</span>
-        </a>
-        <WeiboLink href={weiboEvent?.weiboUrl} label={weiboEvent?.weiboLabel} locale="en" />
-      </div>
 
       {(() => {
         const streaming = [

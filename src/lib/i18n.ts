@@ -559,17 +559,6 @@ export function directorNamesEn(names: string[] | undefined): string[] {
   return personNamesEn(names).filter((name) => name.trim() && !HAN_CHAR.test(name));
 }
 
-/** Guide query only. Drop a trailing comma and a scraped annotation clause
- *  ("who…", "written by…", "and stars…"). Does not change which fields are joined. */
-export function cleanGuideDirector(name?: string): string {
-  let s = (name || "").replace(/\s+/g, " ").trim();
-  if (!s) return "";
-  s = s.replace(
-    /[,，]\s*(?:who|and|written|produced|starring|stars|co-wrote|co-directed|directed)\b[\s\S]*$/i,
-    "",
-  );
-  return s.replace(/[,，、;；:：\s]+$/g, "").trim();
-}
 
 /* ------------------------------------------------------------------ */
 /* Sources                                                             */
@@ -709,11 +698,6 @@ export const UI_EN = {
   moreFromFilm: (n: number) => `${n} more update${n === 1 ? "" : "s"} for this film`,
   collapseFilmHistory: "Collapse this film's history",
   sourcePrefix: "Source",
-  guide: "🎞️ Guide",
-  guideTitle: "Read the viewing guide",
-  guideInGuide: "🎞️ Read the viewing guide",
-  weibo: "Weibo",
-  weiboTitle: "View the original Weibo post",
   loadingSlow: "Loading slowly",
   openingDetail: "Opening details…",
   reopen: "Reopen",

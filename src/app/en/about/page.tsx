@@ -50,11 +50,7 @@ export default function AboutPageEn() {
           <h2 className="font-display text-lg text-cinema-text">What this site does</h2>
           <p className="text-sm leading-relaxed text-cinema-muted sm:text-base">
             The site runs on two tracks: <strong>streaming dates for new films</strong> and{" "}
-            <strong>new-film release updates</strong>. <strong>Screen News (news)</strong> publishes
-            confirmed streaming dates and release news, while{" "}
-            <strong>the viewing guide (guide)</strong> offers spoiler-free background, style
-            notes and viewing advice. Every item links to a film page and, where available,
-            a guide; items with a verifiable source also link to it. This is a news site
+            <strong>new-film release updates</strong>. <strong>Screen News (news)</strong> publishes confirmed streaming dates and release news, with viewing-guide content (spoiler-free background, style notes and viewing advice) shown directly on each film page. Every item links to a film page. This is a news site
             only — no downloads, playback, or access to film files, and no sign-in.
           </p>
         </div>

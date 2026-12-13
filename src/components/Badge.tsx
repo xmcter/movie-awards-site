@@ -44,3 +44,17 @@ export function TypeBadge({
     </span>
   );
 }
+
+/** 老片标签：影片年份距今超过 1 年（年份差 > 1，如 2026 年时 2024 年及以前）。 */
+export function isOldFilm(year?: number): boolean {
+  return typeof year === "number" && new Date().getFullYear() - year > 1;
+}
+
+export function OldFilmBadge({ year, locale = "zh" }: { year?: number; locale?: Locale }) {
+  if (!isOldFilm(year)) return null;
+  return (
+    <span className="inline-flex items-center rounded-full bg-stone-500/20 px-2.5 py-0.5 text-xs font-medium text-stone-300">
+      {locale === "en" ? "Older film" : "老片"}
+    </span>
+  );
+}

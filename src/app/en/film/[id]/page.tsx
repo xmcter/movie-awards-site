@@ -4,11 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { SeenMark } from "@/components/CrossSeen";
+import { OldFilmBadge } from "@/components/Badge";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
 import OwnerResourceLinks from "@/components/OwnerResourceLinks";
 import { notFound } from "next/navigation";
-import { TypeBadge } from "@/components/Badge";
 import FilmPoster from "@/app/film/[id]/FilmPoster";
 import {
   FILM_ALIASES,
@@ -236,6 +236,7 @@ export default async function FilmPageEn({
               {filmTitleEn(film)}
               <span className="ml-2 font-sans text-base font-normal text-cinema-muted">
                 <FilmMeta year={film.year} />
+                <span className="ml-2 align-middle"><OldFilmBadge year={film.year} locale="en" /></span>
               </span>
             </h1>
             {douban ? (
@@ -351,55 +352,6 @@ export default async function FilmPageEn({
         );
       })()}
 
-      <section>
-        <h2 className="font-display text-lg text-cinema-text">Related on this site</h2>
-        {events.length === 0 ? (
-          <p className="mt-3 text-sm text-cinema-muted">No timeline events yet.</p>
-        ) : (
-          <ol className="mt-3 space-y-3">
-            {events.map((event) => (
-              <li key={event.id} className="rounded-xl border border-cinema-border bg-cinema-card px-4 py-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-cinema-muted">
-                  {event.type !== "streaming" ? <time dateTime={event.date || undefined}>{event.dateLabel}</time> : null}
-                  <TypeBadge type={event.type} label={event.badge} headline={event.headline} locale="en" />
-                  {(() => {
-                    const meta = formatWeiboResourceMeta(event, "en");
-                    return meta ? (
-                      <span data-weibo-resource-meta className="tabular-nums">
-                        {meta.text}
-                      </span>
-                    ) : null;
-                  })()}
-                </div>
-                <Link
-                  href={`/en/event/${encodeURIComponent(event.id)}`}
-                  className="mt-1.5 block text-sm text-cinema-text hover:text-cinema-gold"
-                >
-                  {event.type === "streaming" && event.date ? <ReleaseLabel date={event.date} title={event.filmTitle} fallback={event.headline || event.filmTitle} locale="en" /> : (event.headline || event.summary)}
-                </Link>
-                {(() => {
-                  const title = (event.headline || "").trim();
-                  const summary = dedupeSubtitleAgainstTitleEn(title, event.summary || "");
-                  const detail = dedupeSubtitleAgainstTitleEn(
-                    summary || title,
-                    dedupeSubtitleAgainstTitleEn(title, event.detail || ""),
-                  );
-                  return (
-                    <>
-                      {summary ? (
-                        <p className="mt-1 text-xs text-cinema-muted">{summary}</p>
-                      ) : null}
-                      {detail ? (
-                        <p className="mt-1 text-xs text-cinema-muted/70">{detail}</p>
-                      ) : null}
-                    </>
-                  );
-                })()}
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
     </div>
   );
 }

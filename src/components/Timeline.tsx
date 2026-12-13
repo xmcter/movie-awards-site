@@ -7,7 +7,7 @@ import Link from "next/link";
 import ReleaseLabel from "@/components/ReleaseLabel";
 import FilmMeta from "@/components/FilmMeta";
 import type { TimelineEvent, TimelineEventType } from "@/types";
-import { TypeBadge } from "@/components/Badge";
+import { OldFilmBadge, TypeBadge } from "@/components/Badge";
 import {
   getVisitBaseline,
   isNewSince,
@@ -660,6 +660,7 @@ export default function Timeline({
                     <div className="min-w-0 flex-1 p-3 pl-3 sm:p-5 sm:pl-4">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-cinema-muted">
                         <TypeBadge type={event.type} label={displayBadge(event.badge)} headline={event.headline} locale={locale} />
+                        <OldFilmBadge year={event.filmYear} locale={locale} />
                         <SourceTag label={event.sourceLabel} href={event.sourceUrl} publishedLabel={event.sourcePublishedLabel} locale={locale} />
                         {(() => {
                           const weiboMeta = formatWeiboResourceMeta(event, locale, { includeBloggers: false });

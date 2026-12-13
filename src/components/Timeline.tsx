@@ -620,8 +620,8 @@ export default function Timeline({
             const read = seen.includes(event.id);
             const isBlocked = isBlockedOrSimilar(event, dismissStore);
             const linkHref = event.filmId
-              ? `${en ? "/en" : ""}/film/${encodeURIComponent(event.filmId)}`
-              : `${en ? "/en" : ""}/event/${encodeURIComponent(event.id)}`;
+              ? `${en && event.filmHasEnPage ? "/en" : ""}/film/${encodeURIComponent(event.filmId)}`
+              : `/event/${encodeURIComponent(event.id)}`;
             const groupKey = event.filmId || event.id;
             const hasPrior = priorEvents.length > 0;
             const isExpanded = Boolean(expandedFilms[groupKey]);
@@ -737,7 +737,7 @@ export default function Timeline({
                         <div className="flex flex-wrap items-center gap-2">
                           {event.filmId ? (
                             <Link
-                              href={`${en ? "/en" : ""}/film/${encodeURIComponent(event.filmId)}`}
+                              href={`${en && event.filmHasEnPage ? "/en" : ""}/film/${encodeURIComponent(event.filmId)}`}
                               prefetch={false}
                               onClick={() => markClicked(event.id)}
                               className="hover:text-cinema-gold transition"
@@ -842,8 +842,8 @@ export default function Timeline({
                               {priorEvents.map((p) => {
                                 const pRead = seen.includes(p.id);
                                 const pLink = p.filmId
-                                  ? `${en ? "/en" : ""}/film/${encodeURIComponent(p.filmId)}`
-                                  : `${en ? "/en" : ""}/event/${encodeURIComponent(p.id)}`;
+                                  ? `${en && p.filmHasEnPage ? "/en" : ""}/film/${encodeURIComponent(p.filmId)}`
+                                  : `/event/${encodeURIComponent(p.id)}`;
                                 return (
                                   <li key={p.id} className="text-xs">
                                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-cinema-muted">

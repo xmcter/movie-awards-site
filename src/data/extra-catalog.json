@@ -477,7 +477,18 @@
         "#0f172a",
         "#38bdf8"
       ],
-      "streaming": [],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-11",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/spirit-award-nominee-queen-at-sea-sets-digital-streaming-release-date/",
+          "source": "https://whentostream.com/spirit-award-nominee-queen-at-sea-sets-digital-streaming-release-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-13T10:01:50+08:00"
+        }
+      ],
       "poster": "/posters/queen-at-sea.jpg",
       "doubanRating": {
         "score": 7.9,

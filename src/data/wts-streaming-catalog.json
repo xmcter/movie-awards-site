@@ -2468,6 +2468,41 @@
       ],
       "poster": "/posters/the-devils.jpg"
     }
+,
+    {
+      "id": "i-play-rocky",
+      "title": "我就是洛基",
+      "titleEn": "I Play Rocky",
+      "year": 2026,
+      "synopsis": "I Play Rocky。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Peter Farrelly"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1c1917",
+        "#7f1d1d"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/amazon-mgm-studios-confirms-i-play-rocky-digital-release-date-sets-4k-blu-ray-dvd-launch/",
+          "source": "https://whentostream.com/amazon-mgm-studios-confirms-i-play-rocky-digital-release-date-sets-4k-blu-ray-dvd-launch/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-13T10:01:50+08:00"
+        }
+      ],
+      "poster": "/posters/i-play-rocky.jpg"
+    }
   ],
   "ceremonies": []
 }

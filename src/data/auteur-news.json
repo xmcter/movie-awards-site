@@ -14561,5 +14561,23 @@
       "微博·好雨时节gly"
     ],
     "summaryEn": "The Birthday is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-1292218-first-resource",
+    "filmId": "movie-douban-1292218",
+    "publishedAt": "2026-12-13T23:53:00+08:00",
+    "sourcePublishedAt": "2026-12-13T23:53:00+08:00",
+    "date": "2026-12-13",
+    "kind": "release",
+    "summary": "《中央车站》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvOfazqQK",
+    "weiboUrl": "https://m.weibo.cn/detail/RvOfazqQK",
+    "weiboLabel": "微博·OtisMilburn_",
+    "resourceSources": [
+      "微博·OtisMilburn_"
+    ],
+    "summaryEn": "Central Station is now streaming."
   }
 ]

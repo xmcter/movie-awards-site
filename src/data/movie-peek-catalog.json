@@ -4307,13 +4307,46 @@
       "id": "movie-lib-b1910f83",
       "title": "起飞",
       "synopsis": "《起飞》 戛纳电影节导演双周单元提名作品",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "directors": [
+        "皮耶特罗·马切罗"
+      ],
+      "cast": [
+        "拉斐尔·蒂里",
+        "Juliette Jouan",
+        "诺埃米·洛夫斯基",
+        "路易·加瑞尔",
+        "友兰达·梦露",
+        "弗朗索瓦·尼格雷特",
+        "恩斯特·吴默埃",
+        "Inès Es Sarhir",
+        "Antonin Stahly Viswanadhan",
+        "阿特奈斯·西法维-布朗克",
+        "伯纳德·布兰卡恩",
+        "亚瑟·欧瑟",
+        "皮埃尔·尼斯",
+        "阿兰·德莱",
+        "洛丽塔·夏马",
+        "安妮·莉丝·海姆伯格",
+        "雷米·罗巴汉",
+        "Annette Trumel",
+        "娜塔莎·维瑟",
+        "伊莲娜·扎贝斯"
+      ],
+      "genres": [
+        "剧情",
+        "爱情",
+        "历史"
+      ],
+      "country": [
+        "法国",
+        "意大利",
+        "德国"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-b1910f83.jpg",
-      "synopsisEn": "Scarlet, a Directors' Fortnight selection at the Cannes Film Festival."
+      "synopsisEn": "Scarlet, a Directors' Fortnight selection at the Cannes Film Festival.",
+      "year": 2022,
+      "runtime": 100
     },
     {
       "id": "movie-douban-37923666",
@@ -4727,13 +4760,30 @@
       "id": "movie-lib-d7f18732",
       "title": "血亲疑魂",
       "synopsis": "《血亲疑魂》 母殁孤女守旧园，满室衰鬓度残年。 陈笺字冷灯初暗，夜半异响水自涓。 浴室浸尸命案传，医言强解疾相缠。 血亲未必皆良善，伪道阿姨赴九泉。 琳达回家继承了母亲留给自己的祖宅蒙特克莱尔庄园，在这栋已被改成养老院的大宅里，她找到了母亲写下的日",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "directors": [
+        "Tony Williams"
+      ],
+      "cast": [
+        "Jacki Kerin",
+        "约翰·贾瑞特",
+        "Alex Scott",
+        "Gerda Nicolson",
+        "Charles McCallum"
+      ],
+      "genres": [
+        "悬疑",
+        "惊悚",
+        "恐怖"
+      ],
+      "country": [
+        "澳大利亚",
+        "新西兰"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-d7f18732.jpg",
-      "synopsisEn": "Next of Kin. Her mother dead, the orphaned daughter keeps the old estate, where a house full of the aged lives out its remaining years. Old letters turn cold as the lamp first dims; at midnight a strange sound comes, and water trickles on its own. Word spreads of a body drowned in the bathroom; the doctor forces an explanation and blames illness. Blood kin are not all kind, and a falsely pious aunt goes to her grave. Linda comes home to inherit Montclare, the family estate her mother left her. In the mansion, now converted into a nursing home, she finds the diary her mother wrote."
+      "synopsisEn": "Next of Kin. Her mother dead, the orphaned daughter keeps the old estate, where a house full of the aged lives out its remaining years. Old letters turn cold as the lamp first dims; at midnight a strange sound comes, and water trickles on its own. Word spreads of a body drowned in the bathroom; the doctor forces an explanation and blames illness. Blood kin are not all kind, and a falsely pious aunt goes to her grave. Linda comes home to inherit Montclare, the family estate her mother left her. In the mansion, now converted into a nursing home, she finds the diary her mother wrote.",
+      "year": 1982,
+      "runtime": 89
     },
     {
       "id": "movie-douban-1823501",
@@ -15598,9 +15648,14 @@
       "title": "邪诞派对",
       "synopsis": "诺曼深爱着自己的女友，他参加了女友父亲在酒店举办的生日聚会，而酒店里一个教派正准备迎接他们所崇拜之神的诞生。",
       "directors": [
-        "Eugenio Mira"
+        "尤金尼奥·米拉"
       ],
-      "cast": [],
+      "cast": [
+        "科里·费尔德曼",
+        "埃里卡·普赖尔",
+        "Jack Taylor",
+        "Dale Douma"
+      ],
       "genres": [
         "喜剧",
         "奇幻",
@@ -15614,7 +15669,51 @@
       "poster": "/posters/movie-lib-0c5e8df8.jpg",
       "titleEn": "The Birthday",
       "year": 2004,
-      "synopsisEn": "Norman, a young man very much in love with his girlfriend, attends her father’s birthday party, held in a hotel where a sect happens to be preparing for the birth of the god it worships."
+      "synopsisEn": "Norman, a young man very much in love with his girlfriend, attends her father’s birthday party, held in a hotel where a sect happens to be preparing for the birth of the god it worships.",
+      "runtime": 100
+    },
+    {
+      "id": "movie-douban-1292218",
+      "title": "中央车站",
+      "synopsis": "里约热内卢的中央车站，朵拉（费尔南达·蒙特内格罗Fernanda Montenegro饰）在这里帮人写信。但她会把看不顺眼的信统统撕掉不寄，甚至公开读信里的内容取乐。朵拉生活拮据，年纪不小却还未嫁，或许在她内心，人与人之间的真情根本就不值得信赖。 小男孩约书亚（文尼西斯·狄·奥利维拉Vinícius de Oliveira 饰）的出现令她开始了一段重新认识人生的旅程——约书亚很想见到远方素未谋面的父亲，不断写信给他。男孩母亲意外的车祸让朵拉决定陪伴约书亚前往东北部寻找父亲。在约书亚眼中，即使父亲很陌生，却总是骄傲地谈起父亲。而朵拉，也同样有着一段和父亲的痛苦往事。在约书亚寻父的过程中，朵拉因为往事而冰冻的内心慢慢回暖。",
+      "directors": [
+        "沃尔特·塞勒斯"
+      ],
+      "cast": [
+        "费尔南达·蒙特内格罗",
+        "文尼西斯·狄·奥利维拉",
+        "马里利娅·佩拉",
+        "索娅·利拉",
+        "奥顿·巴斯托斯",
+        "Otávio Augusto",
+        "Stela Freitas",
+        "马修斯·纳克加勒",
+        "卡约·胡恩奎拉",
+        "Socorro Nobre",
+        "Manoel Gomes",
+        "Roberto Andrade",
+        "Sheyla Kenia",
+        "Malcon Soares",
+        "Maria Fernandes",
+        "Maria Marlene",
+        "Christano Camargo",
+        "Jorseba-Sebastiano Oliveira",
+        "Andréa Albuquerque",
+        "Sidney Antunes"
+      ],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "巴西",
+        "法国"
+      ],
+      "streaming": [],
+      "year": 1998,
+      "poster": "/posters/movie-douban-1292218.jpg",
+      "runtime": 110,
+      "titleEn": "Central Station",
+      "synopsisEn": "At Rio de Janeiro's Central Station, Dora (Fernanda Montenegro) writes letters for others — but she tears up the ones she dislikes instead of mailing them, and even reads their contents aloud for amusement. Dora is hard up and still unmarried at her age; perhaps deep down she believes true feeling between people is not worth trusting. The appearance of young Josué (Vinícius de Oliveira) sets her on a journey of rediscovering life: Josué longs to meet the father he has never seen and keeps writing to him. After the boy's mother dies in a car accident, Dora decides to accompany him to the northeast to find his father. In Josué's eyes, though his father is a stranger, he always speaks of him with pride; Dora, too, carries a painful past with her own father. As Josué searches for his father, Dora's heart, frozen by the past, slowly thaws."
     }
   ],
   "ceremonies": []

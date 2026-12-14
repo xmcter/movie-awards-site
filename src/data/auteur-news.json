@@ -382,20 +382,20 @@
   {
     "id": "movie-peek-la-bola-negra-first-resource",
     "filmId": "la-bola-negra",
-    "publishedAt": "2026-12-12T19:01:35+08:00",
-    "sourcePublishedAt": "2026-12-12T19:01:35+08:00",
-    "date": "2026-12-12",
+    "publishedAt": "2026-12-14T19:41:05+08:00",
+    "sourcePublishedAt": "2026-12-14T19:41:05+08:00",
+    "date": "2026-12-14",
     "kind": "release",
     "summary": "《黑球》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RvCUnAAx7",
-    "weiboUrl": "https://m.weibo.cn/detail/RvCUnAAx7",
-    "weiboLabel": "微博·找片大师伊万",
+    "source": "https://m.weibo.cn/detail/RvW1pqgZy",
+    "weiboUrl": "https://m.weibo.cn/detail/RvW1pqgZy",
+    "weiboLabel": "微博·春天情书Haru",
     "summaryEn": "\"LA BOLA NEGRA\" source is now available.",
     "resourceSources": [
-      "微博·找片大师伊万",
       "微博·春天情书Haru",
+      "微博·找片大师伊万",
       "微博·OtisMilburn_",
       "微博·华坚冯力士v",
       "微博·不爱吃饭的大马猴",
@@ -14579,5 +14579,77 @@
       "微博·OtisMilburn_"
     ],
     "summaryEn": "Central Station is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-36895639-first-resource",
+    "filmId": "movie-douban-36895639",
+    "publishedAt": "2026-12-14T18:21:08+08:00",
+    "sourcePublishedAt": "2026-12-14T18:21:08+08:00",
+    "date": "2026-12-14",
+    "kind": "release",
+    "summary": "《林间絮语》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvVuY0ufa",
+    "weiboUrl": "https://m.weibo.cn/detail/RvVuY0ufa",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Whispers in the Woods is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-36439779-first-resource",
+    "filmId": "movie-douban-36439779",
+    "publishedAt": "2026-12-14T16:13:54+08:00",
+    "sourcePublishedAt": "2026-12-14T16:13:54+08:00",
+    "date": "2026-12-14",
+    "kind": "release",
+    "summary": "《新娘们》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvUFjrICd",
+    "weiboUrl": "https://m.weibo.cn/detail/RvUFjrICd",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "Brides is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-36572115-first-resource",
+    "filmId": "movie-douban-36572115",
+    "publishedAt": "2026-12-14T14:23:24+08:00",
+    "sourcePublishedAt": "2026-12-14T14:23:24+08:00",
+    "date": "2026-12-14",
+    "kind": "release",
+    "summary": "《八旬老妪剿匪记》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RvTWsDwbr",
+    "weiboUrl": "https://m.weibo.cn/detail/RvTWsDwbr",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "Vitória is now streaming."
+  },
+  {
+    "id": "movie-peek-the-symphony-of-dance-first-resource",
+    "filmId": "the-symphony-of-dance",
+    "publishedAt": "2026-11-30T10:30:41+08:00",
+    "sourcePublishedAt": "2026-11-30T10:30:41+08:00",
+    "date": "2026-11-30",
+    "kind": "release",
+    "summary": "《与星共舞》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RtKr3iSbX",
+    "weiboUrl": "https://m.weibo.cn/detail/RtKr3iSbX",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "The Symphony of Dance is now streaming."
   }
 ]

@@ -62,7 +62,8 @@ CATALOGS = [
 # 30333877 (Love and Cameras in America) is the same Weibo post already
 # catalogued as movie-douban-5199173; reuse it, do not duplicate (2026-12-14).
 KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168181": "fjord",
-                  "30333877": "movie-douban-5199173", "2042284": "the-symphony-of-dance"}
+                  "30333877": "movie-douban-5199173", "2042284": "the-symphony-of-dance",
+                  "36885904": "i-play-rocky"}
 # Detail-page Douban mismatches confirmed by editorial review: the download
 # site's detail page pairs these Douban IDs with a different film's resource.
 # 36011202 is 《复仇者联盟5：毁灭日》 (2026-12-18) but the detail page pairs
@@ -72,7 +73,7 @@ KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168
 # 34429795 is 《米奇17号》 (Mickey 17, 2025) but the detail page pairs it
 # with a 《编号24》 (Nr. 24, 2024) resource; title and metadata point to two
 # different films. Skip until the detail page is corrected. (2026-11-21)
-BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570"}
+BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570", "26828285"}
 # Douban pages that describe a different film than the Weibo resource title.
 # Keep the Weibo film, but do not attach the mismatched Douban identity.
 MISMATCHED_DOUBAN_IDS = {"36011202", "34429795"}

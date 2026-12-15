@@ -104,6 +104,9 @@ MANUAL_REJECT_IDS = {
     "hard-truths": "user reversed release approval and ordered removal from news site (2026-12-10); do not re-add",
     "holiday-cookie-party": "America's Test Kitchen cooking-show holiday special, not a film (2026-12-13)",
     "blippi-the-ultimate-road-trip": "five-part YouTube kids series, not a film (2026-12-14)",
+    "a-b-c-z-concert-tour-2024-f-o-r": "concert tour recording, not a film (2026-12-15)",
+    "countdown-concert-2026-2027-starto-to-world": "concert special, not a film (2026-12-15)",
+    "hey-say-jump-live-tour-2024-2025-h": "concert tour recording, not a film (2026-12-15)",
     "prahaar-the-nikam-story": "duplicate of MotN entry prahaar-the-untold-story-of-ujjwal-nikam (same Netflix title 83075035, same date 2026-12-10); keep the MotN entry with full metadata (2026-12-09)",
 }
 ROUNDUP_RE = re.compile(

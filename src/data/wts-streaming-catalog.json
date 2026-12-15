@@ -2502,6 +2502,72 @@
       ],
       "poster": "/posters/i-play-rocky.jpg",
       "synopsisEn": "I Play Rocky. U.S. streaming date from When To Stream."
+    },
+    {
+      "id": "bola",
+      "title": "Bola",
+      "titleEn": "Bola",
+      "year": 2027,
+      "synopsis": "Bola。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Idris Elba"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1c1917",
+        "#44403c"
+      ],
+      "streaming": [
+        {
+          "platform": "apple-tv",
+          "date": "2027-02-26",
+          "status": "announced",
+          "region": "美国",
+          "note": "Apple TV+ · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/apple-unveils-first-look-images-sets-apple-tv-streaming-premiere-date-for-idris-elbas-bola/",
+          "source": "https://whentostream.com/apple-unveils-first-look-images-sets-apple-tv-streaming-premiere-date-for-idris-elbas-bola/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-15T22:05:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "hershey",
+      "title": "Hershey",
+      "titleEn": "Hershey",
+      "year": 2026,
+      "synopsis": "Hershey。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Mark Waters"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#451a03",
+        "#78350f"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/biopic-hershey-sets-digital-streaming-release-date/",
+          "source": "https://whentostream.com/biopic-hershey-sets-digital-streaming-release-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-15T22:05:00+08:00"
+        }
+      ]
     }
   ],
   "ceremonies": []

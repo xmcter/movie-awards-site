@@ -2934,13 +2934,29 @@
       "id": "movie-lib-f10ee0d5",
       "title": "唯一的家园",
       "synopsis": "《唯一的家园》 拉谢尔·瑟尔/尤瓦尔·亚伯拉罕导演作品 奥斯卡最佳纪录长片获奖作品",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "directors": [
+        "巴西勒·阿德拉",
+        "拉谢尔·瑟尔",
+        "尤瓦尔·亚伯拉罕",
+        "哈姆丹·比拉勒"
+      ],
+      "cast": [
+        "巴西勒·阿德拉",
+        "尤瓦尔·亚伯拉罕",
+        "哈姆丹·比拉勒"
+      ],
+      "genres": [
+        "纪录片"
+      ],
+      "country": [
+        "巴勒斯坦",
+        "挪威"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-f10ee0d5.jpg",
-      "synopsisEn": "No Other Land, directed by Rachel Szor and Yuval Abraham, winner of the Academy Award for Best Documentary Feature."
+      "synopsisEn": "No Other Land, directed by Rachel Szor and Yuval Abraham, winner of the Academy Award for Best Documentary Feature.",
+      "year": 2024,
+      "runtime": 94
     },
     {
       "id": "movie-douban-26213252",
@@ -15864,6 +15880,126 @@
       "poster": "/posters/movie-douban-1294594.jpg",
       "runtime": 114,
       "synopsisEn": "A mentally disturbed German war criminal (Maximilian Schell) lives in a secluded house owned by his wealthy industrialist father (Fredric March), who has led him to believe that World War II is still going on — some 15 years after the war ended."
+    },
+    {
+      "id": "movie-douban-1295742",
+      "title": "洛奇",
+      "synopsis": "洛基•巴尔博厄(西尔维斯特•史泰龙 Sylvester Stallone 饰)是费城的过气拳击手。他空有拳击热忱，却只混杂于三流拳击赛中。一天，他对售货员艾黛丽安（塔里亚•希雷Talia Shire 饰）一见倾心，虽然这个姑娘长相一般，性格内向，却毫不阻碍洛奇对她爱得炽热。 爱情得意，事业也开始一路畅通。为了庆祝美国建国200周年，当地举办了一个拳击比赛，胜出者将获得15万美元的高额奖金。美国一个拳击巨星在比赛中受了伤，主办方选中了洛奇去上演一场“灰姑娘”式的比赛，大敌当前的同时，也是洛奇事业转机、大显身手的良机。洛奇在赛场上苦撑15回合，在面肿血流之际，会不会有奇迹的发生？",
+      "directors": [
+        "约翰·G·艾维尔森"
+      ],
+      "cast": [
+        "西尔维斯特·史泰龙",
+        "塔莉娅·夏尔",
+        "伯特·杨",
+        "卡尔·韦瑟斯",
+        "布吉斯·梅迪斯"
+      ],
+      "genres": [
+        "剧情",
+        "爱情",
+        "运动"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "year": 1976,
+      "poster": "/posters/movie-douban-1295742.jpg",
+      "runtime": 120,
+      "titleEn": "Rocky",
+      "synopsisEn": "Rocky Balboa, a washed-up Philadelphia boxer, falls for pet-shop clerk Adrian while his career is going nowhere. When a Bicentennial exhibition match offers a $150,000 purse, Rocky gets an unlikely shot at the title and a chance to prove himself."
+    },
+    {
+      "id": "movie-douban-34677230",
+      "title": "好时",
+      "synopsis": "这部电影以最先进的视觉制作和惊人的声音为特色。拍摄在阿姆斯特丹的欧洲站2017 - 2018年美国+他们参观了水域执行全球超过二百万人,从他的传奇电影歌曲Pink Floyd专辑(月球的阴暗面,墙上,动物,希望你在这里),从他最后的专辑,这是我们真正想要的生活吗?沃特斯与备受赞誉的电影《罗杰·沃特斯的墙》的富有远见的导演肖恩·埃文斯再次合作，推出了这部具有创造性的开创性的电影，以其强有力的音乐和人权、自由和爱的信息来鼓舞人心。",
+      "directors": [
+        "肖恩·埃文斯",
+        "罗杰·沃特斯"
+      ],
+      "cast": [
+        "罗杰·沃特斯",
+        "戴夫·金曼斯特",
+        "Jess Wolfe",
+        "乔恩·凯琳",
+        "Holly Laessig",
+        "Gus Seyffert",
+        "Joey Waronker",
+        "Bo Koster",
+        "Jonathan Wilson",
+        "Ian Ritchie"
+      ],
+      "genres": [
+        "纪录片",
+        "音乐"
+      ],
+      "country": [
+        "英国"
+      ],
+      "streaming": [],
+      "year": 2019,
+      "poster": "/posters/movie-douban-34677230.jpg",
+      "runtime": 122,
+      "titleEn": "Roger Waters: Us + Them",
+      "synopsisEn": "Filmed during Roger Waters' 2017-2018 Us + Them tour, the concert film draws on Pink Floyd classics from The Dark Side of the Moon, The Wall, Animals and Wish You Were Here, alongside songs from his solo album Is This the Life We Really Want?"
+    },
+    {
+      "id": "movie-douban-35729464",
+      "title": "圣所",
+      "synopsis": "年轻富豪哈尔即将继承父亲的酒店集团，却始终缺乏独当一面的自信。多年来，他一直雇用职业施虐女王丽贝卡，按照自己编写的剧本进行秘密的支配游戏，从中获得掌控人生的勇气。继承事业后，哈尔决定结束这段关系，并试图用一笔钱让丽贝卡永远消失。然而，丽贝卡并不接受这种安排，她认为哈尔今日的成功同样有自己的一份功劳。封闭的酒店房间里，一场关于欲望、尊严与权力的较量就此展开，两人的身份和主导地位也在不断反转。",
+      "directors": [
+        "扎克瑞·维贡"
+      ],
+      "cast": [
+        "克里斯托弗·阿波特",
+        "玛格丽特·库里",
+        "弗朗西斯科·卡斯塔内达",
+        "凯西·杨",
+        "多米尼克·德菲利普斯",
+        "瑞内·卡尔沃",
+        "达尼塔·巴特",
+        "克里斯蒂安·卡萨特里"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2022,
+      "poster": "/posters/movie-douban-35729464.jpg",
+      "runtime": 96,
+      "titleEn": "Sanctuary",
+      "synopsisEn": "Hal, heir to his father's hotel empire, has long hired dominatrix Rebecca to act out scripts he writes, drawing confidence from their secret games. After taking over the business, he tries to end the arrangement with a payoff, but Rebecca refuses to disappear, and in a closed hotel room their struggle over desire, dignity and power keeps reversing who is in control."
+    },
+    {
+      "id": "movie-lib-2d2ae730",
+      "title": "维多利亚时代的精神病人",
+      "synopsis": "",
+      "directors": [
+        "扎克瑞·维贡"
+      ],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-2d2ae730.jpg"
+    },
+    {
+      "id": "movie-lib-cc929e82",
+      "title": "带我回家",
+      "synopsis": "",
+      "directors": [
+        "莉兹·萨金特"
+      ],
+      "cast": [],
+      "genres": [],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-cc929e82.jpg"
     }
   ],
   "ceremonies": []

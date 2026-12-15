@@ -15838,6 +15838,32 @@
         "美国"
       ],
       "streaming": []
+    },
+    {
+      "id": "movie-douban-1294594",
+      "title": "万劫余生情海恨",
+      "titleEn": "The Condemned of Altona",
+      "synopsis": "一名精神失常的德国战犯（马克西米连·谢尔饰）住在一座僻静的房子里，房子由他富有的富商父亲（弗雷德里克·马奇饰）所有。其父让他以为二战仍在继续——而此时距战争结束已过去了大约15年。。。",
+      "directors": [
+        "维托里奥·德西卡"
+      ],
+      "cast": [
+        "索菲娅·罗兰",
+        "马克西米连·谢尔",
+        "弗雷德里克·马奇"
+      ],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "法国",
+        "意大利"
+      ],
+      "streaming": [],
+      "year": 1962,
+      "poster": "/posters/movie-douban-1294594.jpg",
+      "runtime": 114,
+      "synopsisEn": "A mentally disturbed German war criminal (Maximilian Schell) lives in a secluded house owned by his wealthy industrialist father (Fredric March), who has led him to believe that World War II is still going on — some 15 years after the war ended."
     }
   ],
   "ceremonies": []

@@ -7295,15 +7295,15 @@
   {
     "id": "movie-peek-movie-douban-1422186-first-resource",
     "filmId": "movie-douban-1422186",
-    "publishedAt": "2026-09-08T12:45:37+08:00",
-    "sourcePublishedAt": "2026-09-08T12:45:37+08:00",
-    "date": "2026-09-08",
+    "publishedAt": "2026-12-15T06:10:07+08:00",
+    "sourcePublishedAt": "2026-12-15T06:10:07+08:00",
+    "date": "2026-12-15",
     "kind": "release",
     "summary": "《自己去看》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/Rh8QCchZh",
-    "weiboUrl": "https://m.weibo.cn/detail/Rh8QCchZh",
+    "source": "https://m.weibo.cn/detail/Rw08JzwV4",
+    "weiboUrl": "https://m.weibo.cn/detail/Rw08JzwV4",
     "weiboLabel": "微博·便民影音馆",
     "resourceSources": [
       "微博·便民影音馆"
@@ -14651,5 +14651,23 @@
       "微博·华坚冯力士v"
     ],
     "summaryEn": "The Symphony of Dance is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-1294594-first-resource",
+    "filmId": "movie-douban-1294594",
+    "publishedAt": "2026-12-15T07:41:20+08:00",
+    "sourcePublishedAt": "2026-12-15T07:41:20+08:00",
+    "date": "2026-12-15",
+    "kind": "release",
+    "summary": "《万劫余生情海恨》已上线",
+    "summaryEn": "The Condemned of Altona is now available",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rw0JLbWao",
+    "weiboUrl": "https://m.weibo.cn/detail/Rw0JLbWao",
+    "weiboLabel": "微博·悬吧电影大金刚",
+    "resourceSources": [
+      "微博·悬吧电影大金刚"
+    ]
   }
 ]

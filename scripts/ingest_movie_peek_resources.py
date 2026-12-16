@@ -90,6 +90,8 @@ MISMATCHED_ENRICH_DOUBAN_IDS = MISMATCHED_DOUBAN_IDS | {"2210031", "35240967", "
 # 38197570 摩托出租车 is a short; the merge includes shorts, so it is not skipped.
 TITLE_ALIASES = {
     "克拉拉与太阳": "klara-and-the-sun",
+    "黑球": "la-bola-negra",
+    "5 - 岚的时间": "5-arashi-no-jikan",
 }
 # Manual title when the Weibo post has no usable film name in text.
 WEIBO_BID_TITLE_OVERRIDES = {
@@ -98,6 +100,8 @@ WEIBO_BID_TITLE_OVERRIDES = {
     "RvDbVboRP": "朦胧的欲望",
     "Rvheo3lMm": "防弹灵魂",
     "P5ahRt8yk": "珍妮特星球",
+    "Rwbnaw6b8": "5 - 岚的时间",  # titled 新片速递 upstream; Arashi doc, already catalogued
+    "RvWhawdrk": "黑球",  # titled 全部80张照片 upstream; La bola negra poster, already catalogued
 }
 SUBGROUP_TITLE_RE = re.compile(
     r"(?:乱耳飞舞|影世绘|浪夙铭|千千又又)字幕组"

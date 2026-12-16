@@ -396,8 +396,8 @@
     "weiboLabel": "微博·春天情书Haru",
     "summaryEn": "\"LA BOLA NEGRA\" source is now available.",
     "resourceSources": [
-      "微博·春天情书Haru",
       "微博·找片大师伊万",
+      "微博·春天情书Haru",
       "微博·OtisMilburn_",
       "微博·华坚冯力士v",
       "微博·不爱吃饭的大马猴",
@@ -496,7 +496,7 @@
     "weiboLabel": "微博·不知名压制小人z",
     "summaryEn": "The Body + is now streaming",
     "resourceSources": [
-      "微博·不知名压制小人z"
+      "微博·爱看剧的小马达"
     ]
   },
   {
@@ -7839,17 +7839,18 @@
   {
     "id": "movie-peek-movie-lib-b1685b4b-first-resource",
     "filmId": "movie-lib-b1685b4b",
-    "publishedAt": "2026-12-15T11:17:10+08:00",
-    "sourcePublishedAt": "2026-12-15T11:17:10+08:00",
-    "date": "2026-12-15",
+    "publishedAt": "2026-12-16T19:40:58+08:00",
+    "sourcePublishedAt": "2026-12-16T19:40:58+08:00",
+    "date": "2026-12-16",
     "kind": "release",
     "summary": "《卢丹的恶魔》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/Rw29neQq4",
-    "weiboUrl": "https://m.weibo.cn/detail/Rw29neQq4",
-    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "source": "https://m.weibo.cn/detail/RweSmfrv1",
+    "weiboUrl": "https://m.weibo.cn/detail/RweSmfrv1",
+    "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
+      "微博·华坚冯力士v",
       "微博·不爱吃饭的大马猴",
       "微博·酱油小圆子",
       "微博·林铭liming"
@@ -14838,5 +14839,113 @@
       "微博·不爱吃饭的大马猴"
     ],
     "summaryEn": "The Only Living Pickpocket in New York is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-35328629-first-resource",
+    "filmId": "movie-douban-35328629",
+    "publishedAt": "2026-12-16T17:37:27+08:00",
+    "sourcePublishedAt": "2026-12-16T17:37:27+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《我们不是陌生人》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rwe4dDAsG",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwe4dDAsG",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "We Are All Strangers is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-37421915-first-resource",
+    "filmId": "movie-douban-37421915",
+    "publishedAt": "2026-12-16T16:35:16+08:00",
+    "sourcePublishedAt": "2026-12-16T16:35:16+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《我们不是什么》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwdEZ2200",
+    "weiboUrl": "https://m.weibo.cn/detail/RwdEZ2200",
+    "weiboLabel": "微博·OtisMilburn_",
+    "resourceSources": [
+      "微博·OtisMilburn_"
+    ],
+    "summaryEn": "We're Nothing at All is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-38613714-first-resource",
+    "filmId": "movie-douban-38613714",
+    "publishedAt": "2026-12-16T15:21:17+08:00",
+    "sourcePublishedAt": "2026-12-16T15:21:17+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《家有妖妻》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwdaXqWWH",
+    "weiboUrl": "https://m.weibo.cn/detail/RwdaXqWWH",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "Nayyi Navelli is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-1295636-first-resource",
+    "filmId": "movie-douban-1295636",
+    "publishedAt": "2026-12-16T13:29:49+08:00",
+    "sourcePublishedAt": "2026-12-16T13:29:49+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《花旗少林》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwcrI32XB",
+    "weiboUrl": "https://m.weibo.cn/detail/RwcrI32XB",
+    "weiboLabel": "微博·便民影音馆",
+    "resourceSources": [
+      "微博·便民影音馆"
+    ],
+    "summaryEn": "Treasure Hunt is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-4719416-first-resource",
+    "filmId": "movie-douban-4719416",
+    "publishedAt": "2026-12-16T09:52:10+08:00",
+    "sourcePublishedAt": "2026-12-16T09:52:10+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《弗拉门戈》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rwb1mkLUI",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwb1mkLUI",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Flamenco, Flamenco is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-lib-fce21dfb-first-resource",
+    "filmId": "movie-lib-fce21dfb",
+    "publishedAt": "2026-12-15T14:40:05+08:00",
+    "sourcePublishedAt": "2026-12-15T14:40:05+08:00",
+    "date": "2026-12-15",
+    "kind": "release",
+    "summary": "《面包与玫瑰》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rw3tJgyHy",
+    "weiboUrl": "https://m.weibo.cn/detail/Rw3tJgyHy",
+    "weiboLabel": "微博·拓木映畫_",
+    "resourceSources": [
+      "微博·拓木映畫_"
+    ],
+    "summaryEn": "Bread & Roses is now streaming."
   }
 ]

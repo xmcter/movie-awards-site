@@ -10284,7 +10284,8 @@
       "year": 1971,
       "titleEn": "The Devils",
       "poster": "/posters/movie-lib-b1685b4b.jpg",
-      "synopsisEn": "Aldous Huxley provided the material for this blazing masterpiece by director Ken Russell. The film shows nuns in 17th-century France secretly falling for a bishop. The feeling spreads through the convent, and all the nuns receive the bishop naked. They are believed to be possessed by demons, but the exorcism defies belief. Russell called the film \"the only, and the most political, film\" among all his work. This clear portrait of \"brainwashing,\" and of collusion between political and religious power, was banned by the British Board of Film Classification and by Warner Bros. To this day Warner Bros. maintains that the film is strongly unsuitable for public screening."
+      "synopsisEn": "Aldous Huxley provided the material for this blazing masterpiece by director Ken Russell. The film shows nuns in 17th-century France secretly falling for a bishop. The feeling spreads through the convent, and all the nuns receive the bishop naked. They are believed to be possessed by demons, but the exorcism defies belief. Russell called the film \"the only, and the most political, film\" among all his work. This clear portrait of \"brainwashing,\" and of collusion between political and religious power, was banned by the British Board of Film Classification and by Warner Bros. To this day Warner Bros. maintains that the film is strongly unsuitable for public screening.",
+      "runtime": 111
     },
     {
       "id": "movie-lib-e63f2dd2",
@@ -16106,7 +16107,8 @@
         "日本"
       ],
       "streaming": [],
-      "year": 2026
+      "year": 2026,
+      "poster": "/posters/5-arashi-no-jikan.jpg"
     },
     {
       "id": "movie-douban-37310760",
@@ -16145,6 +16147,197 @@
       "runtime": 88,
       "titleEn": "The Only Living Pickpocket in New York",
       "synopsisEn": "Harry is New York's last old-school pickpocket, a veteran of decades on the streets whose trade has withered as cash wallets gave way to cancellable credit cards. Caring for his disabled wife and scraping by in the old neighborhood, he lifts a valuable USB drive on a whim and fences it — only to learn it belongs to a ruthless crime family. He must return it before the deadline to protect those around him and earn himself a dignified way out."
+    },
+    {
+      "id": "movie-douban-35328629",
+      "title": "我们不是陌生人",
+      "titleEn": "We Are All Strangers",
+      "synopsis": "俊阳父亲靠炒粿条养家，两人同住组屋，俊阳年轻女友和父亲新伴侣先后搬来。拮据生活磨蚀彼此亦有扶持，两代人体会甘苦，而经历成长阵痛的他，如何重拾自我？ 《爸妈不在家》和《热带雨》后的“成长三部曲”终章，继续由杨雁雁与许家乐担纲主演，分别饰演父亲新伴侣美华，和面对爱情与责任的俊阳，捕捉亲人和非血缘关系的爱恨瞬间，揭示社会阶层不平等，重新审视家庭定义。 陈哲艺用十多年时间书写一座城巿一对人物的转变，多角度展现当代新加坡面貌，成就一出城巿与人物共同成长的家庭史诗。入围柏林影展主竞赛单元。",
+      "directors": [
+        "陈哲艺"
+      ],
+      "cast": [
+        "杨雁雁",
+        "许家乐",
+        "林伟文",
+        "林咏谊",
+        "杨世彬"
+      ],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "新加坡"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-35328629.jpg",
+      "runtime": 157,
+      "synopsisEn": "Junyang's father supports the family frying char kway teow, and the two share a housing-block flat; Junyang's young girlfriend and his father's new partner move in one after another. Their straitened life wears on them all, yet they also hold each other up, as the two generations taste its bitterness and sweetness and Junyang, in the growing pains of youth, tries to find himself again. The closing chapter of the 'Growing Up' trilogy after Ilo Ilo and Wet Season, again starring Yeo Yann Yann and Koh Jia Ler — as the father's new partner Bee Hwa and as Junyang, facing love and responsibility — captures the love and friction between kin and non-kin, exposes social inequality, and re-examines what family means. Anthony Chen spent more than a decade writing the transformation of a city and a pair of characters, presenting contemporary Singapore from many angles in a family epic in which city and people grow together. In competition at the Berlin International Film Festival."
+    },
+    {
+      "id": "movie-douban-37421915",
+      "title": "我们不是什么",
+      "titleEn": "We're Nothing at All",
+      "synopsis": "情人节当天，一辆双层巴士在闹市发生爆炸，造成多人伤亡，鉴于案情严重，警队重聘离职六载的前警队鉴证专家龙Sir协助调查。爆炸案死者当中，有两具遗体没有家属认领，他们是出身问题家庭的晖仔与被父亲赶离家的Ike。警察到晖仔居所调查时，发现㓥房门后写着：“当雪崩的时候，没有一片雪花是无辜的。”",
+      "directors": [
+        "邱礼涛"
+      ],
+      "cast": [
+        "谭耀文",
+        "江熚生",
+        "陈毅燊",
+        "黄又南",
+        "彭秀慧",
+        "袁富华",
+        "李蕙敏",
+        "车婉婉",
+        "卢惠光",
+        "朱柏谦",
+        "梁雍婷",
+        "骆振伟",
+        "林宣妤",
+        "陈淑仪",
+        "宝珮如",
+        "麦沛东",
+        "廖爱玲",
+        "朱天",
+        "徐伟栋",
+        "苏宸褕",
+        "王贝儿",
+        "吴梓熙",
+        "阮文泰"
+      ],
+      "genres": [
+        "剧情",
+        "同性",
+        "犯罪"
+      ],
+      "country": [
+        "中国香港"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37421915.jpg",
+      "runtime": 128,
+      "synopsisEn": "On Valentine's Day, a double-decker bus explodes in a busy district, killing and injuring many. Given the gravity of the case, the police rehire Lung Sir, a forensic expert who left the force six years earlier, to help investigate. Among the dead are two bodies no family comes to claim: Fai, from a troubled home, and Ike, thrown out by his father. Searching Fai's subdivided flat, police find written behind the door: 'When an avalanche happens, no snowflake is innocent.'"
+    },
+    {
+      "id": "movie-douban-38613714",
+      "title": "家有妖妻",
+      "titleEn": "Nayyi Navelli",
+      "synopsis": "一位完美无瑕的新娘将梅鲁特一个混乱的家庭变成了人间天堂。但当她的姐夫开始怀疑时，他不禁开始思考：这位理想的儿媳妇实际上是来自另一个世界的邪恶力量吗？",
+      "directors": [
+        "巴拉吉·莫汉"
+      ],
+      "cast": [
+        "亚米·高塔姆",
+        "Addinath M. Kothare",
+        "Anurag Thakur",
+        "Sushmita Mukherjee",
+        "森尔·辛",
+        "苏妮塔·拉华",
+        "米塔·瓦希施特",
+        "Aaditya Kulshreshth",
+        "Pratiek Pachori",
+        "Babita Pandey",
+        "阿克沙特·辛格",
+        "Sonal Jha",
+        "Neeraj Singh",
+        "Ajay Pal",
+        "Aan Tiwari"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧",
+        "悬疑"
+      ],
+      "country": [
+        "印度"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-38613714.jpg",
+      "runtime": 138,
+      "synopsisEn": "A flawless bride turns a chaotic Meerut household into a paradise on earth. But when her brother-in-law grows suspicious, he begins to wonder: is this ideal daughter-in-law in fact an evil force from another world?"
+    },
+    {
+      "id": "movie-douban-1295636",
+      "title": "花旗少林",
+      "titleEn": "Treasure Hunt",
+      "synopsis": "张正（周润发 饰）这名美籍华人被任命到中国大陆护送一件宝物运到美国。随后他来到了著名的少林寺等待消息。随和的他马上跟少林寺里一名七岁的小和尚清淳结下友谊之情。毕竟凡夫俗子与出家人的生活习惯存在很大的差异，就连文化差异上也存在很多的分歧。因此有很多事情，让身为客人的张正大感意外与不忿。 后来张正才知道，那宝物是一个拥有特异功能的少女小菁（吴倩莲 饰）。两人共同发现了一个大阴谋，却阻挡不了两人感情的增长。",
+      "directors": [
+        "刘镇伟"
+      ],
+      "cast": [
+        "周润发",
+        "吴倩莲",
+        "刘家辉",
+        "秦汉",
+        "蔡宇",
+        "郭追",
+        "乔宏",
+        "王敏德"
+      ],
+      "genres": [
+        "动作",
+        "爱情",
+        "奇幻"
+      ],
+      "country": [
+        "中国香港"
+      ],
+      "streaming": [],
+      "year": 1994,
+      "poster": "/posters/movie-douban-1295636.jpg",
+      "runtime": 105,
+      "synopsisEn": "Zhang Zheng (Chow Yun-fat), a Chinese American, is assigned to escort a treasure from mainland China to the United States, and waits for word at the famous Shaolin Temple, where the easygoing visitor soon befriends Qingchun, a seven-year-old novice monk. The habits of a layman and a monk differ greatly, and cultural gaps abound, so much of temple life surprises and frustrates the guest. Zhang Zheng then learns the 'treasure' is Xiaoqing (Jacklyn Wu), a young woman with supernatural powers; together they uncover a conspiracy, even as their feelings for each other grow."
+    },
+    {
+      "id": "movie-douban-4719416",
+      "title": "弗拉门戈",
+      "titleEn": "Flamenco, Flamenco",
+      "synopsis": "距离电影《弗拉门戈》的拍摄已经有14年了。这部影片的叙事，围绕着优美的弗拉门戈歌曲、舞蹈和音乐进行，堪称西班牙音乐电影史上的里程碑。 毫无疑问，《弗拉门戈，弗拉门戈》和上一部影片一样有着极深的艺术造诣，但在技术方面却更胜一筹，并采用了不同的叙事方式。卡洛斯·绍拉把他在近期创作中所总结出的经验和新元素，运用到了这部影片的拍摄上。 《弗拉门戈，弗拉门戈》可以被看做是卡洛斯·绍拉风格式的音乐电影作品的最好诠释。他以这种方式，通过无与伦比的音乐、舞蹈和歌曲，使全世界的观众得以欣赏到西班牙的电影和艺术。 “现在的弗拉门戈是一种全新的弗拉门戈，年轻的天才艺术家们正在西班牙本土及境外探索着这种新弗拉门戈舞的发展道路。”他用这样的语言描述着弗拉门戈艺术的延续。",
+      "directors": [
+        "卡洛斯·绍拉"
+      ],
+      "cast": [
+        "Paco de Lucía",
+        "埃丝特雷莉娅·莫伦特",
+        "萨拉·巴拉斯",
+        "米格尔·波维达",
+        "妮妮娅·帕斯托里"
+      ],
+      "genres": [
+        "纪录片",
+        "音乐"
+      ],
+      "country": [
+        "西班牙"
+      ],
+      "streaming": [],
+      "year": 2010,
+      "poster": "/posters/movie-douban-4719416.jpg",
+      "runtime": 96,
+      "synopsisEn": "Fourteen years after Flamenco was filmed, this film's narrative unfolds around beautiful flamenco song, dance and music — a milestone in the history of Spanish musical cinema. Like its predecessor, Flamenco, Flamenco is a work of deep artistry, but technically more accomplished and told in a different way, as Carlos Saura brings in the experience and new elements of his recent work. It can be seen as the finest expression of Saura's musical filmmaking, presenting Spanish cinema and art to audiences everywhere through incomparable music, dance and song. 'Flamenco today is an entirely new flamenco, and young, gifted artists are exploring this new flamenco both in Spain and abroad,' Saura says of the art form's renewal."
+    },
+    {
+      "id": "movie-lib-fce21dfb",
+      "title": "面包与玫瑰",
+      "titleEn": "Bread & Roses",
+      "synopsis": "塔利班2021年重掌喀布尔后，三位阿富汗女性的权利与生计随之崩塌。影片跟随她们在压迫下抵抗与求生，入选2023年戛纳电影节特别放映单元并获金眼睛奖提名。",
+      "directors": [
+        "Sahra Mani"
+      ],
+      "cast": [],
+      "genres": [
+        "纪录片"
+      ],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-fce21dfb.jpg",
+      "year": 2023,
+      "synopsisEn": "After the Taliban retook Kabul in 2021, the rights and livelihoods of three Afghan women collapsed with it. The film follows their resistance and struggle to survive under oppression; it screened in Special Screenings at the 2023 Cannes Film Festival and was nominated for the Golden Eye Award."
     }
   ],
   "ceremonies": []

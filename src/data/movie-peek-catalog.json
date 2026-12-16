@@ -2921,14 +2921,40 @@
     {
       "id": "movie-lib-2c097ed8",
       "title": "错觉而已",
-      "synopsis": "导演：埃里克·托莱达诺 / 奥利维埃·纳卡什",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "synopsis": "1985 年，快 13 岁的文森特和中等收入家庭住在巴黎郊区，夹在对他爱答不理的哥哥和争吵不休的父母之间。他不再是个孩子，却还未成年，在人生的大问题中跌跌撞撞：身份、友谊、家庭、初次心动……以及为什么大人们似乎也从未把这些问题弄明白。",
+      "directors": [
+        "埃里克·托莱达诺",
+        "奥利维埃·纳卡什"
+      ],
+      "cast": [
+        "西蒙·鲍伯利",
+        "路易·加瑞尔",
+        "卡米尔·科坦",
+        "皮埃尔·洛廷",
+        "亚历克西斯·罗森斯蒂尔",
+        "让娜·拉马丁",
+        "利利安·瓦莱",
+        "塞缪尔·马伊蒙",
+        "登巴·迪奥",
+        "乔治娅·西尼科尔尼",
+        "奥古斯托福尔纳里",
+        "阿代尔·雅伊勒",
+        "弗朗索瓦·雷森",
+        "阿涅丝·布里",
+        "罗尼·克拉默"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧"
+      ],
+      "country": [
+        "法国"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-2c097ed8.jpg",
-      "synopsisEn": "Directors: Éric Toledano and Olivier Nakache."
+      "synopsisEn": "In 1985, Vincent, nearly 13, lives with his middle-income family in the Paris suburbs, caught between an indifferent older brother and constantly arguing parents. No longer a child but not yet grown, he stumbles through life's big questions — identity, friendship, family, first love — and why adults never seem to have figured them out either.",
+      "year": 2026,
+      "runtime": 116
     },
     {
       "id": "movie-lib-f10ee0d5",
@@ -10228,15 +10254,31 @@
       "id": "movie-lib-b1685b4b",
       "title": "卢丹的恶魔",
       "synopsis": "编剧阿尔多斯·赫胥黎为导演肯·罗素这部火花四溅的杰作提供了素材。这部影片描述了在17世纪的法国，修女对主教暗生情愫，这种情绪在修道院中蔓延，整个修道院的修女都赤身迎接主教 ，她们被认为被恶魔附身，但除魔方法匪夷所思。导演罗素称这部影片是他所有作品中“唯一的、而且最政治性的 影片”，这一对“洗脑”作出清晰刻画并对政教之间的勾结作出描绘的影片被英国电影分级委员会和华纳影业禁放，华纳影业至今仍宣称这部影片强烈不适于公开放映。",
-      "directors": [],
-      "cast": [],
+      "directors": [
+        "肯·罗素"
+      ],
+      "cast": [
+        "瓦妮莎·雷德格雷夫",
+        "奥列佛·里德",
+        "杜德里·沙顿",
+        "麦克斯·艾德里安",
+        "杰玛·琼斯",
+        "穆雷·梅尔文",
+        "迈克尔·戈特哈德",
+        "乔治娜·黑尔",
+        "布莱恩·墨菲",
+        "克里斯托弗·洛格",
+        "约翰·伍德温",
+        "安德鲁·福尔兹",
+        "肯尼斯·考利"
+      ],
       "genres": [
         "剧情",
-        "历史",
-        "恐怖"
+        "恐怖",
+        "历史"
       ],
       "country": [
-        "United Kingdom"
+        "英国"
       ],
       "streaming": [],
       "year": 1971,
@@ -15978,28 +16020,131 @@
     {
       "id": "movie-lib-2d2ae730",
       "title": "维多利亚时代的精神病人",
-      "synopsis": "",
+      "synopsis": "1858年，年轻的家庭教师温妮弗雷德远赴偏远的哥特式庄园，担任庄园主孩子的授课老师。随着她逐渐融入庄园生活，诡异怪事接连发生：工作人员莫名失踪、庄园主一家举止怪异，整座宅子都笼罩在压抑的秘密里。孤立无援的她一边调查失踪真相，一边直面潜藏在庄园深处的疯狂与恶意，一步步踏入早已布置好的致命陷阱。",
       "directors": [
         "扎克瑞·维贡"
       ],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "cast": [
+        "麦卡·梦露",
+        "詹森·艾萨克",
+        "托马辛·麦肯齐",
+        "露丝·威尔森",
+        "雅各比·尤佩",
+        "艾维·坦普尔顿",
+        "艾米·德·毕罕",
+        "保罗·雷德",
+        "达格玛·德林",
+        "凯瑟琳·莫兰",
+        "西蒙·库里",
+        "艾伦·德瓦利",
+        "凯特·布雷迪",
+        "汤姆·莫德尔",
+        "西蒙·布伦彻"
+      ],
+      "genres": [
+        "惊悚",
+        "恐怖"
+      ],
+      "country": [
+        "美国"
+      ],
       "streaming": [],
-      "poster": "/posters/movie-lib-2d2ae730.jpg"
+      "poster": "/posters/movie-lib-2d2ae730.jpg",
+      "year": 2026,
+      "runtime": 102,
+      "synopsisEn": "In 1858, young governess Winifred travels to a remote Gothic manor to teach the owner's children. As she settles in, strange things begin to happen: staff vanish, the family behaves oddly, and the house is shrouded in oppressive secrets. Alone, she investigates the disappearances while confronting the madness and malice hidden deep in the manor, step by step into a deadly trap already laid for her."
     },
     {
       "id": "movie-lib-cc929e82",
       "title": "带我回家",
-      "synopsis": "",
+      "synopsis": "三十八岁的韩裔被收养女子安娜有认知障碍，一直在佛罗里达郊区照料年迈父母，在彼此需求之间维持脆弱平衡。一场反常热浪打碎全家日常，父亲的痴呆慢慢显露，姐姐艾米丽从布鲁克林赶回，未来该怎么安排突然压到一家人面前。安娜不肯被替自己决定人生，她凭着韧劲摸索独立与归属感，试着亲手搭起一个能让自己好好生长的世界。",
       "directors": [
         "莉兹·萨金特"
       ],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "cast": [
+        "安娜·萨金特",
+        "阿丽·安",
+        "肖恩·哈珀",
+        "马塞林·休格特",
+        "维克多·斯勒扎克",
+        "艾普丽尔·马西斯",
+        "泰拉·麦金托什",
+        "Eric Diaz",
+        "Sean Liang",
+        "Shannon DeVido",
+        "Nikkita Johnson",
+        "Steve Way",
+        "Naida Nelson",
+        "Diurla Dube",
+        "Aubrey Meiling"
+      ],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
       "streaming": [],
-      "poster": "/posters/movie-lib-cc929e82.jpg"
+      "poster": "/posters/movie-lib-cc929e82.jpg",
+      "year": 2026,
+      "runtime": 91,
+      "synopsisEn": "Anna, a 38-year-old Korean adoptee with a cognitive disability, cares for her aging parents in suburban Florida, holding a fragile balance between their needs and her own. An abnormal heat wave upends the family's routine as her father's dementia slowly surfaces and her sister Emily returns from Brooklyn, forcing the question of what comes next. Refusing to let others decide her life for her, Anna draws on her resilience to find independence and belonging, and to build a world where she can truly grow."
+    },
+    {
+      "id": "5-arashi-no-jikan",
+      "title": "5 - 岚的时间",
+      "synopsis": "是枝裕和担任总导演，记录日本组合岚的纪录片。",
+      "synopsisEn": "A documentary about the Japanese group Arashi, with Hirokazu Koreeda as general director.",
+      "directors": [
+        "是枝裕和"
+      ],
+      "cast": [],
+      "genres": [
+        "纪录片"
+      ],
+      "country": [
+        "日本"
+      ],
+      "streaming": [],
+      "year": 2026
+    },
+    {
+      "id": "movie-douban-37310760",
+      "title": "纽约最后的扒手",
+      "synopsis": "哈里是纽约仅剩的老派扒手，混迹几十年，手法老道，可现金钱包早被可挂失的信用卡取代，生意越来越难做。他一边拉扯身体残障的妻子，一边在旧城区混日子，直到一次顺手牵羊，误把一枚值钱的优盘偷出来转手销赃。东西来头不小，仇家是狠辣犯罪家族，哈里必须在时限内把赃物还回去，才能护住身边人，给自己挣出一条体面退路。",
+      "directors": [
+        "诺阿·西甘"
+      ],
+      "cast": [
+        "约翰·特托罗",
+        "吉安卡罗·埃斯波西托",
+        "韦尔·普莱斯",
+        "塔提阿娜·玛斯拉尼",
+        "维多利亚·莫洛勒斯",
+        "史蒂夫·布西密",
+        "德莱尼·格蕾丝·科伊尔",
+        "罗伯·布朗",
+        "杰米·李·柯蒂斯",
+        "卡莉娜·阿罗亚维",
+        "埃查卡·阿格巴",
+        "伊森·赫申费尔德",
+        "杰克·马尔赫恩",
+        "比尔·萨奇",
+        "拉斐尔·席尔瓦"
+      ],
+      "genres": [
+        "惊悚",
+        "犯罪"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37310760.jpg",
+      "runtime": 88,
+      "titleEn": "The Only Living Pickpocket in New York",
+      "synopsisEn": "Harry is New York's last old-school pickpocket, a veteran of decades on the streets whose trade has withered as cash wallets gave way to cancellable credit cards. Caring for his disabled wife and scraping by in the old neighborhood, he lifts a valuable USB drive on a whim and fences it — only to learn it belongs to a ruthless crime family. He must return it before the deadline to protect those around him and earn himself a dignified way out."
     }
   ],
   "ceremonies": []

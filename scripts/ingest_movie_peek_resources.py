@@ -63,7 +63,7 @@ CATALOGS = [
 # catalogued as movie-douban-5199173; reuse it, do not duplicate (2026-12-14).
 KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168181": "fjord",
                   "30333877": "movie-douban-5199173", "2042284": "the-symphony-of-dance",
-                  "36885904": "i-play-rocky"}
+                  "36885904": "i-play-rocky", "27621498": "5-arashi-no-jikan"}
 # Detail-page Douban mismatches confirmed by editorial review: the download
 # site's detail page pairs these Douban IDs with a different film's resource.
 # 36011202 is 《复仇者联盟5：毁灭日》 (2026-12-18) but the detail page pairs
@@ -74,13 +74,19 @@ KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168
 # with a 《编号24》 (Nr. 24, 2024) resource; title and metadata point to two
 # different films. Skip until the detail page is corrected. (2026-11-21)
 BLOCKED_DOUBAN_IDS = {"36011202", "34429795", "38197570", "26828285"}
+# Hard skip: resource itself is not a film. 26828285 is 《和平饭店》
+# (2018 TV series, 45-min episodes); re-added 2026-12-16 because
+# BLOCKED_DOUBAN_IDS only blocks the Douban identity, not the resource.
+SERIES_SKIP_DOUBAN_IDS = {"26828285"}
 # Douban pages that describe a different film than the Weibo resource title.
 # Keep the Weibo film, but do not attach the mismatched Douban identity.
 MISMATCHED_DOUBAN_IDS = {"36011202", "34429795"}
 # Douban IDs already present on legacy catalog entries whose upstream row metadata
 # describes an unrelated film (2210031=仙剑 vs 宝拉X; 35240967=2018 US film vs 1986 大林宣彦;
 # 37242626=unrelated Douban synopsis vs 기리고). Never enrich synopsis/poster from these rows.
-MISMATCHED_ENRICH_DOUBAN_IDS = MISMATCHED_DOUBAN_IDS | {"2210031", "35240967", "37242626"}
+# 27621498 pairs the Arashi documentary 《5 - 岚的时间》 resource with
+# 《狩猎的时间》 (Time to Hunt) Douban metadata/poster; never enrich from it.
+MISMATCHED_ENRICH_DOUBAN_IDS = MISMATCHED_DOUBAN_IDS | {"2210031", "35240967", "37242626", "27621498"}
 # 38197570 摩托出租车 is a short; the merge includes shorts, so it is not skipped.
 TITLE_ALIASES = {
     "克拉拉与太阳": "klara-and-the-sun",
@@ -2172,6 +2178,9 @@ def plan_ingest(peek, details, data_dir, day, min_year=None, *, failed_detail_ti
             skip(non_film_reason)
             continue
         douban = str(meta.get("douban_id") or row.get("douban_id") or "").strip()
+        if douban in SERIES_SKIP_DOUBAN_IDS:
+            skip("TV series, not a film (series skip douban id)")
+            continue
         mismatched = douban in MISMATCHED_DOUBAN_IDS
         links_for_title = [link for link in detail.get("links", []) if isinstance(link, dict)]
         link_titles = [safe_text(link.get("title")) for link in links_for_title]

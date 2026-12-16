@@ -345,18 +345,19 @@
   {
     "id": "movie-peek-the-odyssey-first-resource",
     "filmId": "the-odyssey",
-    "publishedAt": "2026-11-09T20:38:57+08:00",
-    "sourcePublishedAt": "2026-11-09T20:38:57+08:00",
-    "date": "2026-11-09",
+    "publishedAt": "2026-12-15T22:05:37+08:00",
+    "sourcePublishedAt": "2026-12-15T22:05:37+08:00",
+    "date": "2026-12-15",
     "kind": "release",
     "summary": "《奥德赛》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RqCrwjsEP",
-    "weiboUrl": "https://m.weibo.cn/detail/RqCrwjsEP",
-    "weiboLabel": "微博·果氦123",
+    "source": "https://m.weibo.cn/detail/Rw6oztWyF",
+    "weiboUrl": "https://m.weibo.cn/detail/Rw6oztWyF",
+    "weiboLabel": "微博·春天情书Haru",
     "summaryEn": "\"The Odyssey\" source is now available.",
     "resourceSources": [
+      "微博·春天情书Haru",
       "微博·果氦123",
       "微博·爱看剧的小马达"
     ]
@@ -14801,5 +14802,41 @@
       "微博·不爱吃饭的大马猴"
     ],
     "summaryEn": "I Play Rocky is now available."
+  },
+  {
+    "id": "movie-peek-5-arashi-no-jikan-first-resource",
+    "filmId": "5-arashi-no-jikan",
+    "publishedAt": "2026-12-16T00:00:15+08:00",
+    "sourcePublishedAt": "2026-12-16T00:00:15+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《5 - 岚的时间》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rw796iUVQ",
+    "weiboUrl": "https://m.weibo.cn/detail/Rw796iUVQ",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "\"5 - Arashi no Jikan\" is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-37310760-first-resource",
+    "filmId": "movie-douban-37310760",
+    "publishedAt": "2026-12-15T12:25:51+08:00",
+    "sourcePublishedAt": "2026-12-15T12:25:51+08:00",
+    "date": "2026-12-15",
+    "kind": "release",
+    "summary": "《纽约最后的扒手》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rw2BfbAoi",
+    "weiboUrl": "https://m.weibo.cn/detail/Rw2BfbAoi",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "The Only Living Pickpocket in New York is now available."
   }
 ]

@@ -102,6 +102,7 @@ WEIBO_BID_TITLE_OVERRIDES = {
     "P5ahRt8yk": "珍妮特星球",
     "Rwbnaw6b8": "5 - 岚的时间",  # titled 新片速递 upstream; Arashi doc, already catalogued
     "RvWhawdrk": "黑球",  # titled 全部80张照片 upstream; La bola negra poster, already catalogued
+    "RwkegAZAr": "卢丹的恶魔",  # titled 4K导剪修复版 upstream; The Devils director's cut, already catalogued
 }
 SUBGROUP_TITLE_RE = re.compile(
     r"(?:乱耳飞舞|影世绘|浪夙铭|千千又又)字幕组"

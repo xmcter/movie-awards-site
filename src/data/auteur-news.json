@@ -7839,15 +7839,15 @@
   {
     "id": "movie-peek-movie-lib-b1685b4b-first-resource",
     "filmId": "movie-lib-b1685b4b",
-    "publishedAt": "2026-12-16T19:40:58+08:00",
-    "sourcePublishedAt": "2026-12-16T19:40:58+08:00",
-    "date": "2026-12-16",
+    "publishedAt": "2026-12-17T09:18:41+08:00",
+    "sourcePublishedAt": "2026-12-17T09:18:41+08:00",
+    "date": "2026-12-17",
     "kind": "release",
     "summary": "《卢丹的恶魔》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RweSmfrv1",
-    "weiboUrl": "https://m.weibo.cn/detail/RweSmfrv1",
+    "source": "https://m.weibo.cn/detail/RwkegAZAr",
+    "weiboUrl": "https://m.weibo.cn/detail/RwkegAZAr",
     "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
       "微博·华坚冯力士v",
@@ -14947,5 +14947,23 @@
       "微博·拓木映畫_"
     ],
     "summaryEn": "Bread & Roses is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-1291543-first-resource",
+    "filmId": "movie-douban-1291543",
+    "publishedAt": "2026-12-17T08:26:20+08:00",
+    "sourcePublishedAt": "2026-12-17T08:26:20+08:00",
+    "date": "2026-12-17",
+    "kind": "release",
+    "summary": "《功夫》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwjT1ewPT",
+    "weiboUrl": "https://m.weibo.cn/detail/RwjT1ewPT",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "Kung Fu Hustle is now streaming."
   }
 ]

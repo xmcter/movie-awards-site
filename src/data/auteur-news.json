@@ -228,18 +228,19 @@
   {
     "id": "movie-peek-possible-love-first-resource",
     "filmId": "possible-love",
-    "date": "2026-12-03",
+    "date": "2026-12-17",
     "kind": "release",
     "summary": "《可能的爱情》已上线",
     "detail": "",
-    "weiboUrl": "https://m.weibo.cn/detail/RuePbu8Ml",
-    "weiboLabel": "微博·爱看剧的小马达",
-    "publishedAt": "2026-12-03T15:52:33+08:00",
+    "weiboUrl": "https://m.weibo.cn/detail/RwkFv3Jz1",
+    "weiboLabel": "微博·春天情书Haru",
+    "publishedAt": "2026-12-17T10:25:45+08:00",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RuePbu8Ml",
-    "sourcePublishedAt": "2026-12-03T15:52:33+08:00",
+    "source": "https://m.weibo.cn/detail/RwkFv3Jz1",
+    "sourcePublishedAt": "2026-12-17T10:25:45+08:00",
     "summaryEn": "Possible Love has released its source.",
     "resourceSources": [
+      "微博·春天情书Haru",
       "微博·爱看剧的小马达",
       "微博·拓木映畫_",
       "微博·偏狂243",
@@ -384,15 +385,15 @@
   {
     "id": "movie-peek-la-bola-negra-first-resource",
     "filmId": "la-bola-negra",
-    "publishedAt": "2026-12-14T19:41:05+08:00",
-    "sourcePublishedAt": "2026-12-14T19:41:05+08:00",
+    "publishedAt": "2026-12-14T20:19:54+08:00",
+    "sourcePublishedAt": "2026-12-14T20:19:54+08:00",
     "date": "2026-12-14",
     "kind": "release",
     "summary": "《黑球》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RvW1pqgZy",
-    "weiboUrl": "https://m.weibo.cn/detail/RvW1pqgZy",
+    "source": "https://m.weibo.cn/detail/RvWhawdrk",
+    "weiboUrl": "https://m.weibo.cn/detail/RvWhawdrk",
     "weiboLabel": "微博·春天情书Haru",
     "summaryEn": "\"LA BOLA NEGRA\" source is now available.",
     "resourceSources": [
@@ -1226,19 +1227,19 @@
   {
     "id": "movie-peek-movie-douban-36246195-first-resource",
     "filmId": "movie-douban-36246195",
-    "publishedAt": "2026-11-26T19:58:40+08:00",
-    "sourcePublishedAt": "2026-11-26T19:58:40+08:00",
-    "date": "2026-11-26",
+    "publishedAt": "2026-12-17T15:00:16+08:00",
+    "sourcePublishedAt": "2026-12-17T15:00:16+08:00",
+    "date": "2026-12-17",
     "kind": "release",
     "summary": "《蜘蛛侠：崭新之日》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RtcrCkBWV",
-    "weiboUrl": "https://m.weibo.cn/detail/RtcrCkBWV",
-    "weiboLabel": "微博·便民影音馆",
+    "source": "https://m.weibo.cn/detail/RwmsVl11C",
+    "weiboUrl": "https://m.weibo.cn/detail/RwmsVl11C",
+    "weiboLabel": "微博·找片大师伊万",
     "summaryEn": "Spider-Man: Brand New Day is now streaming",
     "resourceSources": [
-      "微博·爱看剧的小马达"
+      "微博·找片大师伊万"
     ]
   },
   {
@@ -14807,35 +14808,36 @@
   {
     "id": "movie-peek-5-arashi-no-jikan-first-resource",
     "filmId": "5-arashi-no-jikan",
-    "publishedAt": "2026-12-16T00:00:15+08:00",
-    "sourcePublishedAt": "2026-12-16T00:00:15+08:00",
-    "date": "2026-12-16",
+    "publishedAt": "2026-12-17T15:35:18+08:00",
+    "sourcePublishedAt": "2026-12-17T15:35:18+08:00",
+    "date": "2026-12-17",
     "kind": "release",
     "summary": "《5 - 岚的时间》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/Rw796iUVQ",
-    "weiboUrl": "https://m.weibo.cn/detail/Rw796iUVQ",
-    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "source": "https://m.weibo.cn/detail/RwmH8mGHF",
+    "weiboUrl": "https://m.weibo.cn/detail/RwmH8mGHF",
+    "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
-      "微博·不爱吃饭的大马猴"
+      "微博·丶眼泪君"
     ],
     "summaryEn": "\"5 - Arashi no Jikan\" is now available."
   },
   {
     "id": "movie-peek-movie-douban-37310760-first-resource",
     "filmId": "movie-douban-37310760",
-    "publishedAt": "2026-12-15T12:25:51+08:00",
-    "sourcePublishedAt": "2026-12-15T12:25:51+08:00",
-    "date": "2026-12-15",
+    "publishedAt": "2026-12-17T10:30:28+08:00",
+    "sourcePublishedAt": "2026-12-17T10:30:28+08:00",
+    "date": "2026-12-17",
     "kind": "release",
     "summary": "《纽约最后的扒手》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/Rw2BfbAoi",
-    "weiboUrl": "https://m.weibo.cn/detail/Rw2BfbAoi",
-    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "source": "https://m.weibo.cn/detail/RwkHpfsZB",
+    "weiboUrl": "https://m.weibo.cn/detail/RwkHpfsZB",
+    "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
+      "微博·华坚冯力士v",
       "微博·不爱吃饭的大马猴"
     ],
     "summaryEn": "The Only Living Pickpocket in New York is now available."
@@ -14951,19 +14953,37 @@
   {
     "id": "movie-peek-movie-douban-1291543-first-resource",
     "filmId": "movie-douban-1291543",
-    "publishedAt": "2026-12-17T08:26:20+08:00",
-    "sourcePublishedAt": "2026-12-17T08:26:20+08:00",
+    "publishedAt": "2026-12-17T17:13:38+08:00",
+    "sourcePublishedAt": "2026-12-17T17:13:38+08:00",
     "date": "2026-12-17",
     "kind": "release",
     "summary": "《功夫》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RwjT1ewPT",
-    "weiboUrl": "https://m.weibo.cn/detail/RwjT1ewPT",
-    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "source": "https://m.weibo.cn/detail/Rwnl3wQPK",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwnl3wQPK",
+    "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
-      "微博·不爱吃饭的大马猴"
+      "微博·华坚冯力士v"
     ],
     "summaryEn": "Kung Fu Hustle is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-1293315-first-resource",
+    "filmId": "movie-douban-1293315",
+    "publishedAt": "2026-12-17T15:43:04+08:00",
+    "sourcePublishedAt": "2026-12-17T15:43:04+08:00",
+    "date": "2026-12-17",
+    "kind": "release",
+    "summary": "《阿郎的故事》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwmKhEFpb",
+    "weiboUrl": "https://m.weibo.cn/detail/RwmKhEFpb",
+    "weiboLabel": "微博·便民影音馆",
+    "resourceSources": [
+      "微博·便民影音馆"
+    ],
+    "summaryEn": "All About Ah Long is now available to stream"
   }
 ]

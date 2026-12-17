@@ -239,6 +239,8 @@ MANUAL_REJECT_IDS = {
     "the-gift-fantaisie-impromptu": "wrong MotN data: title 83132023 is the Korean series Gift (Dec 5); film's Netflix date unverified (2026-12-01)",
     "hard-truths": "user reversed release approval and ordered removal from news site (2026-12-10); do not re-add (MotN re-added 2026-12-12)",
     "nfl-netflix-gameday-thanksgiving-eve-packers-vs-rams": "live sports event (NFL game), not a film (2026-12-12)",
+    "frankenstein": "duplicate title variant: Netflix 2027-01-01 is Frankenstein: The Reborn Cut, already in wts catalog (2026-12-17)",
+    "o-m-operation-mole": "duplicate title variant of o-m-operation-mole-udhiram-the-blood-wood already in won catalog (2026-12-17)",
 }
 
 

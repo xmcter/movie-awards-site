@@ -5393,25 +5393,76 @@
     {
       "id": "movie-lib-93643154",
       "title": "你是电影",
-      "synopsis": "",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "synopsis": "故事的舞台是现实存在的建筑“Shelbo下北泽”，电影院Trivud位于其二层。某天，在下北泽从事剧作的圆（伊藤万里华 饰）与在三轩茶屋玩乐队的和真（井之胁海 饰）一起去看电影时，银幕上竟然映出了彼此正在经历的现实事件，形成了“不可能存在的结构”。 与此同时，电影院两侧的「Good Heavens」和「三日月 Rock」也接连发生无法回避的麻烦。圆和和真一边利用这种“结构”奔走解决问题，一边却发现两人的电影开始相互影响，事态逐渐朝着“超出想象的反方向展开”。",
+      "directors": [
+        "上田诚"
+      ],
+      "cast": [
+        "伊藤万理华",
+        "井之胁海",
+        "藤谷理子",
+        "金丸慎太郎",
+        "前田旺志郎",
+        "菊池日菜子",
+        "金子铃幸",
+        "三河悠冴",
+        "今井隆文",
+        "尾关高文",
+        "高佐一慈",
+        "石田刚太",
+        "酒井善史",
+        "土佐和成",
+        "角田贵志",
+        "诹访雅",
+        "永野宗典"
+      ],
+      "genres": [
+        "喜剧",
+        "科幻"
+      ],
+      "country": [
+        "日本"
+      ],
       "streaming": [],
-      "poster": "/posters/movie-lib-93643154.jpg"
+      "poster": "/posters/movie-lib-93643154.jpg",
+      "year": 2026,
+      "runtime": 68,
+      "synopsisEn": "The story is set in the real building Shelbo Shimokitazawa, whose second floor houses the Trivud cinema. One day, Madoka (Marika Ito), a playwright in Shimokitazawa, goes to a film with Kazuma (Kai Inowaki), who plays in a band in Sangenjaya, and the screen shows the very events they are experiencing in real life — an impossible structure. Meanwhile, unavoidable trouble keeps erupting at Good Heavens and Mikazuki Rock on either side of the cinema. As Madoka and Kazuma use this structure to rush around solving problems, their two films begin to affect each other, and events spiral in a direction beyond imagination."
     },
     {
       "id": "movie-lib-38db049d",
       "title": "不留痕迹",
-      "synopsis": "《不留痕迹》 威尼斯电影节金狮奖提名作品",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "synopsis": "威尔（本·福斯特 Ben Foster 饰）和女儿汤姆（托马辛·麦肯齐 Thomasin McKenzie 饰）过着相依为命的日子。父女两人在深山老林里安营扎寨，一直都离群索居，不和现代社会有所接触。虽然丛林里的生存条件十分的恶劣，但威尔觉得这才是他们应该有的生活。 某日，政府的工作人员找到了父女两人，强制将他们带回了文明世界之中，虽然在这里吃得饱、穿得暖，但威尔还是觉得自己仿佛在坐牢一般。终于，他决定带着汤姆再度回到他的野生王国之中，可此时的汤姆显然更加愿意待在无论做什么事情都非常便利的城市里，父女两人之间产生了巨大的分歧。在自己的意愿和女儿的渴望之间，威尔会如何选择呢？",
+      "directors": [
+        "黛布拉·格兰尼克"
+      ],
+      "cast": [
+        "托马辛·麦肯齐",
+        "本·福斯特",
+        "Jeffery Rifflard",
+        "Derek John Drescher",
+        "迈克尔·德雷珀",
+        "Peter Simpson",
+        "Erik McGlothlin",
+        "达娜·米利肯",
+        "Alyssa McKay",
+        "Ryan Joiner",
+        "杰夫·科伯",
+        "以赛亚·斯通",
+        "戴尔·迪奇",
+        "艾安娜·伯克希尔"
+      ],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-38db049d.jpg",
-      "synopsisEn": "Leave No Traces. Nominated for the Golden Lion at the Venice Film Festival."
+      "synopsisEn": "Leave No Traces. Nominated for the Golden Lion at the Venice Film Festival.",
+      "year": 2018,
+      "runtime": 109
     },
     {
       "id": "movie-douban-36300768",
@@ -5518,14 +5569,44 @@
     {
       "id": "movie-lib-8ffdf3de",
       "title": "关于伊丽",
-      "synopsis": "《关于伊丽》 格什菲·法拉哈尼主演 阿斯加·法哈蒂导演作品 柏林电影节金熊奖提名作品",
-      "directors": [],
-      "cast": [],
-      "genres": [],
-      "country": [],
+      "synopsis": "离异的Ahmad刚从德国回到伊朗，朋友们相约开车从德黑兰到里海海边度周末，热心组织这次出游的Sepideh邀请了女儿Morvarid的幼儿园女老师Elly同行，想要撮合Ahmad和Elly。一行人还有Sepideh的丈夫Amir, Ahmad妹妹Nazy一家三口(妹夫Manuchehr和女儿Anita)，另外一家三口(丈夫Peyman妻子Shohreh儿子Arash)。直到意外发生，众人才像剥洋葱一样开始认识Elly，或者说，众人才意识到，他们对Elly知之甚少。",
+      "directors": [
+        "阿斯加·法哈蒂"
+      ],
+      "cast": [
+        "塔拉内·阿里多斯蒂",
+        "格什菲·法拉哈尼",
+        "谢哈布·侯赛尼",
+        "梅里拉·扎雷伊",
+        "曼尼·夏希希",
+        "佩曼·莫阿迪",
+        "Ra'na Azadivar",
+        "Ahmad Mehranfar",
+        "沙伯·阿巴尔",
+        "Milad Bagherifard",
+        "Sajjad Dolati",
+        "Matin Fatourechi",
+        "Abolfazl Heidari",
+        "Ehsan Nazari",
+        "Masoud Naziri",
+        "Mohamad Ramezani Pour",
+        "Farshid Pourasghar",
+        "Amir Hossein Rezaee",
+        "Az Rhmti",
+        "Kian Rostami"
+      ],
+      "genres": [
+        "剧情",
+        "悬疑"
+      ],
+      "country": [
+        "伊朗"
+      ],
       "streaming": [],
       "poster": "/posters/movie-lib-8ffdf3de.jpg",
-      "synopsisEn": "About Elly. Starring Golshifteh Farahani. A film by Asghar Farhadi. Nominated for the Golden Bear at the Berlin Film Festival."
+      "synopsisEn": "About Elly. Starring Golshifteh Farahani. A film by Asghar Farhadi. Nominated for the Golden Bear at the Berlin Film Festival.",
+      "year": 2009,
+      "runtime": 119
     },
     {
       "id": "movie-lib-02da21e4",
@@ -16462,6 +16543,193 @@
       "poster": "/posters/movie-douban-3804629.jpg",
       "runtime": 112,
       "synopsisEn": "In the 1970s, Roger and Carolyn Perron move with their five daughters into an old farmhouse in Harrisville, Rhode Island. A series of increasingly disturbing events drives them to seek help from Ed and Lorraine Warren, the famed paranormal investigators, who must gather evidence of a demonic presence to win the Church's permission for an exorcism."
+    },
+    {
+      "id": "movie-douban-1301185",
+      "title": "我在黑社会的日子",
+      "synopsis": "黑帮洪兴社与敌对帮派谈判破裂，双方大打出手。洪兴老大李坤混乱中被刺，重伤身亡，社团顿时一团混乱。留学并定居美国的李万豪（周润发 饰）携妻儿回港为父奔丧，在众老叔苦苦哀求下无奈出任龙头一职。虽生在黑社会家庭，但万豪自幼不参与社团事务，更对江湖上的规矩与利害一无所知，因此一系列改革举措招来了其他帮派的攻击与不满。 决意返美的万豪推举老成持重的谢胜（陈惠敏 饰）担当老大，此举却引来少壮派头目杨港（张耀扬 饰）的不满。内忧外患，处在过渡期的洪兴社风雨飘摇……",
+      "directors": [
+        "黄泰来"
+      ],
+      "cast": [
+        "周润发",
+        "张耀扬",
+        "成奎安",
+        "陈惠敏",
+        "曾江",
+        "薛芷伦",
+        "黄子扬",
+        "林蛟",
+        "龙铭恩",
+        "田丰",
+        "梁荣忠",
+        "王霄",
+        "鲍汉琳",
+        "仇云波"
+      ],
+      "genres": [
+        "剧情",
+        "犯罪"
+      ],
+      "country": [
+        "中国香港"
+      ],
+      "streaming": [],
+      "year": 1989,
+      "poster": "/posters/movie-douban-1301185.jpg",
+      "runtime": 91,
+      "titleEn": "Triads: The Inside Story",
+      "synopsisEn": "After a negotiation between the Hung Hing triad and a rival gang collapses into violence, leader Lee Kwan is stabbed to death, throwing the society into chaos. His son Lee Man-ho (Chow Yun-fat), who studied and settled in the United States, returns to Hong Kong with his family for the funeral and, under pressure from the elders, reluctantly becomes leader. Raised outside the triad world and ignorant of its rules, Man-ho's reforms provoke attacks and resentment from other gangs. Determined to return to America, he nominates the steady Tse Shing (Michael Chan) as leader, angering young faction head Yeung Kong (Roy Cheung), as the Hung Hing society teeters through its transition amid internal and external threats."
+    },
+    {
+      "id": "movie-douban-35807331",
+      "title": "雷·古恩：黑暗星城",
+      "synopsis": "雷·古恩（山姆·洛克威尔 配音），一名未来世界中最后的人类私家侦探，在一个由人类与外星人共同生活的世界中展开调查的故事。",
+      "directors": [
+        "布拉德·伯德"
+      ],
+      "cast": [
+        "山姆·洛克威尔",
+        "斯嘉丽·约翰逊",
+        "汤姆·威兹",
+        "艾伦·图代克",
+        "马特·贝里",
+        "鲍比·坎纳瓦尔",
+        "迈克尔·切鲁斯",
+        "布拉德·伯德",
+        "凯瑟·多诺休",
+        "米歇尔·罗德里格兹",
+        "杰夫·贝内特",
+        "阿西夫·曼德维",
+        "马特·琼斯",
+        "凯瑟琳·亨特",
+        "法鲁克·陶希德",
+        "约翰·拉森贝格",
+        "Buck Chavez",
+        "瑞奇·摩尔",
+        "安德鲁·莫尔加多",
+        "杰米·科斯塔",
+        "帕顿·奥斯瓦尔特",
+        "尼古拉斯·伯德",
+        "艾娃·阿卡雷斯"
+      ],
+      "genres": [
+        "喜剧",
+        "科幻",
+        "动画"
+      ],
+      "country": [
+        "美国",
+        "加拿大",
+        "西班牙"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-35807331.jpg",
+      "runtime": 119,
+      "titleEn": "Ray Gunn",
+      "synopsisEn": "Ray Gunn (voiced by Sam Rockwell), the last human private detective in a future world shared by humans and aliens, takes on a new investigation."
+    },
+    {
+      "id": "movie-douban-37077011",
+      "title": "温柔以待",
+      "synopsis": "艾米和罗茜是两名从事社工工作的女性，在制度框架内照护他人。然而，她们向身处绝境之人说出的善意话语，却无意间造成了伤害与疏离。与此同时，她们也与最亲近的人——恋人、家人——彼此给予宽容与爱。即便如此，这些纽带往往笨拙、错位，或被带向并不想要的终点。",
+      "directors": [
+        "迈克·李"
+      ],
+      "cast": [
+        "玛丽昂·贝利",
+        "保罗·杰森",
+        "凯特·奥弗林",
+        "爱丽丝·贝利·约翰逊",
+        "蒂莉·沃斯堡",
+        "艾伦·威廉姆斯",
+        "迪雯·亨利",
+        "凯登·斯凯里特",
+        "伊娃·舍甫琴科",
+        "阿曼达·劳伦斯",
+        "桑迪·福斯特",
+        "阿什娜·拉韦鲁",
+        "布里德·布伦南",
+        "彼得·怀特"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧"
+      ],
+      "country": [
+        "英国",
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37077011.jpg",
+      "runtime": 107,
+      "titleEn": "Tender Loving Care",
+      "synopsisEn": "Amy and Rosie are social workers who care for others within an institutional framework, yet the kind words they offer people in desperate situations can unintentionally wound and alienate. At the same time, they exchange patience and love with those closest to them — partners and family — though these bonds are often clumsy, misaligned, or led toward endings nobody wanted."
+    },
+    {
+      "id": "movie-douban-38211643",
+      "title": "生日不快乐",
+      "synopsis": "Julián希望通过一场精心安排的生日派对，挽救自己与妻子Felicitas之间岌岌可危的婚姻。 原本应该是一个完美的庆祝之夜，却因为一位灵媒的突然到访而彻底失控。宾客们接连暴露隐藏的秘密与过去的错误，派对逐渐演变成一场荒诞、混乱的闹剧，而这栋房子似乎也隐藏着自己的秘密。",
+      "directors": [
+        "艾利克斯·德·拉·伊格莱希亚"
+      ],
+      "cast": [
+        "Adrián Suar",
+        "格里塞尔达·西齐利亚尼",
+        "Violeta Urtizberea",
+        "本杰明·维库纳",
+        "Mike Amigorena",
+        "Mónica Raiola",
+        "Martín Garabal",
+        "Diego Capusotto",
+        "Matías Broglia",
+        "Charly Velasco",
+        "Leandro Sandonato",
+        "Sebastián Berta",
+        "Hernán Melazzi",
+        "Tony Bozzo",
+        "Silvia Mac Kenzie"
+      ],
+      "genres": [
+        "喜剧"
+      ],
+      "country": [
+        "西班牙",
+        "阿根廷"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-38211643.jpg",
+      "runtime": 86,
+      "titleEn": "Crappy Birthday to You",
+      "synopsisEn": "Julián hopes an elaborate birthday party will save his crumbling marriage to Felicitas. What should be a perfect celebration spirals out of control when a medium suddenly arrives: guests expose hidden secrets and past mistakes one by one, the party descends into absurd chaos, and the house itself seems to harbor secrets of its own."
+    },
+    {
+      "id": "movie-douban-37425898",
+      "title": "冷藏",
+      "synopsis": "东京一家便利店，副店长堺从学生时代起就在这里工作，每天过着重复日常，他在不允许出现丝毫差池、完全支配着店铺的店主手下，维持着店内的系统运转。然而，随着新人兼职员工小河的出现，这份平衡开始悄然崩塌。",
+      "directors": [
+        "岩崎裕介"
+      ],
+      "cast": [
+        "染谷将太",
+        "唐田英里佳",
+        "西村雅彦"
+      ],
+      "genres": [
+        "恐怖"
+      ],
+      "country": [
+        "日本"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37425898.jpg",
+      "runtime": 88,
+      "titleEn": "AnyMart",
+      "synopsisEn": "At a Tokyo convenience store, assistant manager Sakai has worked since his student days, living the same routine every day and keeping the store's system running under an owner who tolerates not the slightest deviation. When new part-timer Ogawa arrives, that balance quietly begins to collapse."
     }
   ],
   "ceremonies": []

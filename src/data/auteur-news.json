@@ -15004,5 +15004,98 @@
       "微博·亿万二周目"
     ],
     "summaryEn": "The Conjuring is now available to stream"
+  },
+  {
+    "id": "movie-peek-movie-douban-1301185-first-resource",
+    "filmId": "movie-douban-1301185",
+    "publishedAt": "2026-12-18T20:36:51+08:00",
+    "sourcePublishedAt": "2026-12-18T20:36:51+08:00",
+    "date": "2026-12-18",
+    "kind": "release",
+    "summary": "《我在黑社会的日子》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rwy628Vnv",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwy628Vnv",
+    "weiboLabel": "微博·便民影音馆",
+    "resourceSources": [
+      "微博·便民影音馆"
+    ],
+    "summaryEn": "Triads: The Inside Story is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-35807331-first-resource",
+    "filmId": "movie-douban-35807331",
+    "publishedAt": "2026-12-18T17:53:31+08:00",
+    "sourcePublishedAt": "2026-12-18T17:53:31+08:00",
+    "date": "2026-12-18",
+    "kind": "release",
+    "summary": "《雷·古恩：黑暗星城》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rwx1JrQWN",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwx1JrQWN",
+    "weiboLabel": "微博·OtisMilburn_",
+    "resourceSources": [
+      "微博·OtisMilburn_",
+      "微博·不爱吃饭的大马猴",
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Ray Gunn is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37077011-first-resource",
+    "filmId": "movie-douban-37077011",
+    "publishedAt": "2026-12-18T17:33:54+08:00",
+    "sourcePublishedAt": "2026-12-18T17:33:54+08:00",
+    "date": "2026-12-18",
+    "kind": "release",
+    "summary": "《温柔以待》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwwTM49oj",
+    "weiboUrl": "https://m.weibo.cn/detail/RwwTM49oj",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "Tender Loving Care is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-38211643-first-resource",
+    "filmId": "movie-douban-38211643",
+    "publishedAt": "2026-12-18T17:19:27+08:00",
+    "sourcePublishedAt": "2026-12-18T17:19:27+08:00",
+    "date": "2026-12-18",
+    "kind": "release",
+    "summary": "《生日不快乐》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwwNUmiVI",
+    "weiboUrl": "https://m.weibo.cn/detail/RwwNUmiVI",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Crappy Birthday to You is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37425898-first-resource",
+    "filmId": "movie-douban-37425898",
+    "publishedAt": "2026-12-18T16:38:58+08:00",
+    "sourcePublishedAt": "2026-12-18T16:38:58+08:00",
+    "date": "2026-12-18",
+    "kind": "release",
+    "summary": "《冷藏》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rwwxtn8Jh",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwwxtn8Jh",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万",
+      "微博·OtisMilburn_"
+    ],
+    "summaryEn": "AnyMart is now available"
   }
 ]

@@ -1168,20 +1168,20 @@
   {
     "id": "movie-peek-fjord-first-resource",
     "filmId": "fjord",
-    "publishedAt": "2026-11-25T18:36:54+08:00",
-    "sourcePublishedAt": "2026-11-25T18:36:54+08:00",
-    "date": "2026-11-25",
+    "publishedAt": "2026-12-18T07:50:54+08:00",
+    "sourcePublishedAt": "2026-12-18T07:50:54+08:00",
+    "date": "2026-12-18",
     "kind": "release",
     "summary": "《峡湾》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/Rt2tVDYYu",
-    "weiboUrl": "https://m.weibo.cn/detail/Rt2tVDYYu",
-    "weiboLabel": "微博·爱看剧的小马达",
+    "source": "https://m.weibo.cn/detail/Rwt58hLVw",
+    "weiboUrl": "https://m.weibo.cn/detail/Rwt58hLVw",
+    "weiboLabel": "微博·找片大师伊万",
     "summaryEn": "Fjord is now streaming.",
     "resourceSources": [
-      "微博·爱看剧的小马达",
       "微博·找片大师伊万",
+      "微博·爱看剧的小马达",
       "微博·OtisMilburn_"
     ]
   },
@@ -8439,17 +8439,18 @@
   {
     "id": "movie-peek-movie-lib-ccfcb5b2-first-resource",
     "filmId": "movie-lib-ccfcb5b2",
-    "publishedAt": "2026-08-10T20:27:34+08:00",
-    "sourcePublishedAt": "2026-08-10T20:27:34+08:00",
-    "date": "2026-08-10",
+    "publishedAt": "2026-12-18T08:34:12+08:00",
+    "sourcePublishedAt": "2026-12-18T08:34:12+08:00",
+    "date": "2026-12-18",
     "kind": "release",
     "summary": "《激情邀约》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RcMtIffDo",
-    "weiboUrl": "https://m.weibo.cn/detail/RcMtIffDo",
-    "weiboLabel": "微博·OtisMilburn_",
+    "source": "https://m.weibo.cn/detail/RwtmI7Ej7",
+    "weiboUrl": "https://m.weibo.cn/detail/RwtmI7Ej7",
+    "weiboLabel": "微博·找片大师伊万",
     "resourceSources": [
+      "微博·找片大师伊万",
       "微博·OtisMilburn_",
       "微博·爱看剧的小马达"
     ],
@@ -14985,5 +14986,23 @@
       "微博·便民影音馆"
     ],
     "summaryEn": "All About Ah Long is now available to stream"
+  },
+  {
+    "id": "movie-peek-movie-douban-3804629-first-resource",
+    "filmId": "movie-douban-3804629",
+    "publishedAt": "2026-12-16T22:01:54+08:00",
+    "sourcePublishedAt": "2026-12-16T22:01:54+08:00",
+    "date": "2026-12-16",
+    "kind": "release",
+    "summary": "《招魂》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwfNyFEOr",
+    "weiboUrl": "https://m.weibo.cn/detail/RwfNyFEOr",
+    "weiboLabel": "微博·亿万二周目",
+    "resourceSources": [
+      "微博·亿万二周目"
+    ],
+    "summaryEn": "The Conjuring is now available to stream"
   }
 ]

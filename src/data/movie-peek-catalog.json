@@ -10701,7 +10701,18 @@
       "country": [
         "韩国"
       ],
-      "streaming": [],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2027-01-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "Shudder · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/zombie-thriller-colony-get-shudder-streaming-premiere-date/",
+          "source": "https://whentostream.com/zombie-thriller-colony-get-shudder-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:11:41+08:00"
+        }
+      ],
       "year": 2026,
       "poster": "/posters/movie-douban-37096700.jpg",
       "runtime": 122,

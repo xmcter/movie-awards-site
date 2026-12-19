@@ -678,13 +678,13 @@
       "streaming": [
         {
           "platform": "other",
-          "date": "2026-10-27",
+          "date": "2027-01-01",
           "status": "announced",
           "region": "美国",
-          "note": "PVOD · 地区：美国（定档来源；须以平台官方为准）",
-          "source": "https://whentostream.com/universal-confirms-forgotten-island-pvod-date-sets-4k-blu-ray-dvd-launch/",
+          "note": "Peacock · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/forgotten-island-sets-peacock-streaming-premiere-date/",
+          "source": "https://whentostream.com/forgotten-island-sets-peacock-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
-          "publishedAt": "2026-11-05T13:56:39+08:00"
+          "publishedAt": "2026-12-19T10:12:26+08:00"
         }
       ],
       "poster": "/posters/forgotten-island.jpg",
@@ -1386,13 +1386,13 @@
       "streaming": [
         {
           "platform": "other",
-          "date": "2026-11-24",
+          "date": "2027-01-22",
           "status": "announced",
           "region": "美国",
-          "note": "数字平台 · 地区：美国（定档来源；须以平台官方为准）",
-          "source": "https://whentostream.com/horror-thriller-breeder-sets-digital-streaming-release-date/",
+          "note": "Shudder · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/horror-thriller-breeder-gets-shudder-streaming-premiere-date/",
+          "source": "https://whentostream.com/horror-thriller-breeder-gets-shudder-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
-          "publishedAt": "2026-11-17T11:08:32+08:00"
+          "publishedAt": "2026-12-19T10:12:26+08:00"
         }
       ],
       "poster": "/posters/breeder.jpg",
@@ -2634,6 +2634,171 @@
           "source": "https://whentostream.com/fall-2-deadpoint-gets-starz-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
           "publishedAt": "2026-12-17T10:01:16+08:00"
+        }
+      ]
+    },
+    {
+      "id": "buddy",
+      "title": "Buddy",
+      "titleEn": "Buddy",
+      "year": 2026,
+      "synopsis": "Buddy。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Casper Kelly"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#7c2d12",
+        "#431407"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2027-01-01",
+          "status": "announced",
+          "region": "美国",
+          "note": "Shudder · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/casper-kellys-supernatural-black-comedy-slasher-buddy-gets-shudder-streaming-premiere-date/",
+          "source": "https://whentostream.com/casper-kellys-supernatural-black-comedy-slasher-buddy-gets-shudder-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:04:06+08:00"
+        }
+      ]
+    },
+    {
+      "id": "ghost-in-the-cell",
+      "title": "Ghost in the Cell",
+      "titleEn": "Ghost in the Cell",
+      "year": 2026,
+      "synopsis": "Ghost in the Cell。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Joko Anwar"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#111827",
+        "#374151"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2027-01-29",
+          "status": "announced",
+          "region": "美国",
+          "note": "Shudder · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/joko-anwars-horror-comedy-ghost-in-the-cell-gets-shudder-streaming-premiere-date/",
+          "source": "https://whentostream.com/joko-anwars-horror-comedy-ghost-in-the-cell-gets-shudder-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:04:06+08:00"
+        }
+      ]
+    },
+    {
+      "id": "it-ends",
+      "title": "It Ends",
+      "titleEn": "It Ends",
+      "year": 2026,
+      "synopsis": "It Ends。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Alexander Ullom"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#052e16",
+        "#14532d"
+      ],
+      "streaming": [
+        {
+          "platform": "hulu",
+          "date": "2027-01-29",
+          "status": "announced",
+          "region": "美国",
+          "note": "Hulu · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/neons-it-ends-gets-hulu-streaming-premiere-date/",
+          "source": "https://whentostream.com/neons-it-ends-gets-hulu-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:04:06+08:00"
+        }
+      ]
+    },
+    {
+      "id": "union-county",
+      "title": "Union County",
+      "titleEn": "Union County",
+      "year": 2026,
+      "synopsis": "Union County。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Adam Meeks"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1e3a5f",
+        "#334155"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2027-01-22",
+          "status": "announced",
+          "region": "美国",
+          "note": "Sundance Now · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/will-poulter-drama-union-county-gets-sundance-now-streaming-premiere-date/",
+          "source": "https://whentostream.com/will-poulter-drama-union-county-gets-sundance-now-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:04:06+08:00"
+        }
+      ]
+    },
+    {
+      "id": "ghost-soldier",
+      "title": "Ghost Soldier",
+      "titleEn": "Ghost Soldier",
+      "year": 2026,
+      "synopsis": "Ghost Soldier。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "William Eubank"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#292524",
+        "#44403c"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-26",
+          "status": "announced",
+          "region": "美国",
+          "note": "VOD/数字平台 · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/action-thriller-ghost-soldier-sets-digital-streaming-release-date/",
+          "source": "https://whentostream.com/action-thriller-ghost-soldier-sets-digital-streaming-release-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:04:06+08:00"
         }
       ]
     }

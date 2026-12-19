@@ -9,7 +9,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'v16-20261129-type';
+var CACHE_VERSION = 'v17-20261219-ressize';
 var SHELL_CACHE = 'news-shell-' + CACHE_VERSION;
 var STATIC_CACHE = 'news-static-' + CACHE_VERSION;
 

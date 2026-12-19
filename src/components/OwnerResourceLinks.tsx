@@ -21,6 +21,8 @@ export interface OwnerResourceLink {
   posted_at?: string;
   provider?: string;
   source?: string;
+  /** 分享内最大视频文件大小（字节），由服务端缓存提供；拿不到时不返回 */
+  video_size?: number;
 }
 
 const PROVIDER_META: Record<
@@ -118,6 +120,25 @@ function providerBadge(provider: unknown, safeUrl: string, locale: "zh" | "en") 
     label: locale === "en" ? "Other" : "其他",
     className: "border-cinema-border bg-cinema-elevated text-cinema-muted",
   };
+}
+
+/** 人类可读大小（1024 进制，与网盘显示一致）：4.82 GB / 850 MB */
+export function formatVideoSize(bytes: unknown): string | null {
+  if (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes <= 0) return null;
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let v = bytes;
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) {
+    v /= 1024;
+    i += 1;
+  }
+  const text = i === 0 ? String(Math.round(v)) : v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  return `${text} ${units[i]}`;
+}
+
+function videoSizeOf(l: OwnerResourceLink): number | null {
+  const v = l.video_size;
+  return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null;
 }
 
 function parsePostedTs(value?: string): number {
@@ -225,6 +246,11 @@ export default function OwnerResourceLinks({
 
   if (!links || links.length === 0) return null;
 
+  // 最大视频文件：至少两条可见资源有有效大小时才标识；并列最大都标识。
+  const knownSizes = links.map(videoSizeOf).filter((v): v is number => v !== null);
+  const maxSize =
+    links.length > 1 && knownSizes.length >= 2 ? Math.max(...knownSizes) : null;
+
   const handleCopy = async (link: OwnerResourceLink) => {
     const code = (link.code || link.passcode || "").trim();
     const payload = code
@@ -270,6 +296,9 @@ export default function OwnerResourceLinks({
             : undefined;
           const timeText = formatPublishedMinute(l.posted_at, locale);
           const copied = copiedUrl === l.url;
+          const size = videoSizeOf(l);
+          const sizeText = formatVideoSize(size);
+          const isLargest = maxSize !== null && size !== null && size === maxSize;
 
           return (
             <li
@@ -286,6 +315,24 @@ export default function OwnerResourceLinks({
                   <span className="text-cinema-text/90">{sourceLabel}</span>
                 ) : null}
                 <span className="text-cinema-muted tabular-nums">{timeText}</span>
+                {sizeText ? (
+                  <span
+                    data-video-size={size ?? undefined}
+                    className="inline-flex items-center gap-1 rounded-full border border-cinema-border bg-cinema-card px-2 py-0.5 font-medium tabular-nums text-cinema-text"
+                    title={en ? "Largest video file in this share" : "该分享内最大的视频文件"}
+                  >
+                    <span aria-hidden="true">🎬</span>
+                    <span>{sizeText}</span>
+                  </span>
+                ) : null}
+                {isLargest ? (
+                  <span
+                    data-largest-video
+                    className="inline-flex items-center rounded-full bg-cinema-gold px-2 py-0.5 font-semibold text-cinema-bg"
+                  >
+                    {en ? "Largest" : "最大文件"}
+                  </span>
+                ) : null}
               </div>
 
               {l.title ? (

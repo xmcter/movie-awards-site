@@ -53,6 +53,15 @@ export interface StreamingRelease {
   source?: string;
   /** 可选展示名；缺省时由 source URL host 推导（见 labels.streamingSourceLabel）。 */
   sourceLabel?: string;
+  /**
+   * 画质升级例外（2026-12-19）：已出资源/已首轮数字发行的影片，出现明确更高清或更高规格的
+   * 新资源/版本时置 true，并必须同时写 upgradeNote；否则二轮定档不进主时间线。
+   */
+  qualityUpgrade?: boolean;
+  /** 升级说明（中文），须写明好在哪里，如「4K HDR 版本」。 */
+  upgradeNote?: string;
+  /** 升级说明（英文），如 "4K HDR version"。缺省时英文站沿用中文说明。 */
+  upgradeNoteEn?: string;
 }
 
 export type FilmKind = "film" | "honor" | "jury";
@@ -180,6 +189,12 @@ export interface AuteurNews {
   weiboLabel?: string;
   /** 可见微博采集博主名单（按最新发帖倒序去重）。 */
   resourceSources?: string[];
+  /** 画质升级例外：更高清/更高规格的新资源再次通知时置 true，并写 upgradeNote。 */
+  qualityUpgrade?: boolean;
+  /** 升级说明（中文），须写明好在哪里，如「4K 版本」。 */
+  upgradeNote?: string;
+  /** 升级说明（英文）。 */
+  upgradeNoteEn?: string;
 }
 
 export type TimelineEventType = "nomination" | "win" | "streaming" | "auteur";

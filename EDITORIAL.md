@@ -95,3 +95,12 @@
 - 英文事件页整类不生成；英文站事件链接回退中文事件页，旧 `/en/event/*` 由托管层 301 回 `/event/*`。
 - 英文电影页只生成有像样英文简介的（`isIndexableFilmEn`，与 sitemap 口径一致）；无英文页的片，英文站列表链接回退中文电影页，旧 `/en/film/*` 301 回 `/film/*`。
 - 事件页「上一篇/下一篇」只传相邻窗口（±25），禁止把全部资讯目录嵌入每页。
+
+## 二轮流媒体定档过滤（2026-12-19 用户定）
+- 影片**已经出过资源**（站内有片库·微博资源动态 `movie-peek-*`），或**已完成首轮数字发行**（同一部片更早发布的 announced 数字版/流媒体上线日，在本条定档发布时已经到了，如 PVOD / Apple TV 数字版），之后 Hulu / Netflix / Max / Shudder 等平台的**二轮流媒体定档不再进主时间线**，也不列入「即将上线」。影片页的流媒体栏仍保留该日期。
+- 判断时点是这条定档的发布时间（`sourcePublishedAt` / `publishedAt`）：定档发布时还没出资源、首轮上线日也还没到的，照常保留；之后才出资源的，不追溯撤下早先的定档。同一批发布的多平台首发不算二轮。
+- 同一部片的重复记录按 `FILM_ALIASES` 归到规范 filmId 再判断（如 `hope-na` → `movie-lib-e895e44a`）。
+- **更高画质例外**：只有出现明确更高清/更高规格的新资源或版本时才允许重新上时间线，并且必须写明好在哪里：在该 streaming 行或资源动态上写 `"qualityUpgrade": true` 和 `upgradeNote`（中文，须含 4K / 8K / HDR / 杜比视界 / UHD / 更高清 等规格词），英文可写 `upgradeNoteEn`。只标记不写说明、或说明里没有规格词的，仍按二轮过滤。卡片标题追加「· 升级说明」，badge 显示「画质升级 / Quality upgrade」。**不得编造未经核实的画质升级**。
+- 代码：`src/lib/secondRun.ts`（`secondRunReason()` / `admitsStreamingToTimeline()` / `isVerifiedQualityUpgrade()`），接入 `src/lib/data.ts` 的 `getTimelineEvents()` 与 `getComingSoonReleases()`。回归：`node scripts/test-second-run.cjs`。
+- 实例：《峡湾》11/24 已 Apple TV 数字发行、12/18 已出资源 → 12/19 收录的 Hulu 2027-01-29 不进时间线；罗泓轸《希望》10/14 已出资源 → Hulu 2027-01-22 不进时间线。两者都不是画质升级。
+- 入库时同样遵守：WTS / WON / MotN 抓到的定档若属于上述二轮，不要为它新建影片条目或重复条目；可以挂在规范影片的 `streaming` 里留档，但不要标 `qualityUpgrade`，除非确有可核的更高规格版本。

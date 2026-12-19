@@ -525,18 +525,6 @@
     "synopsisEn": "Yoriko, a sculptor who has lost her way, continues working in the nature-rich town of Nagi; Yuri, an architect shuttling between Tokyo and Taiwan, comes to model for her, and the two realign their rhythms amid silence and sea breeze. Directed by Koji Fukada.",
     "backgroundEn": "Directed by Koji Fukada."
   },
-  "hope-na": {
-    "synopsis": "二十世纪七八十年代，非军事区附近被隔离的湖浦港村民，与不明外星生物对抗。罗泓轸将类型动作与韩国现代史阴影并置。",
-    "background": "罗泓轸执导。原题《호프》。第79届戛纳主竞赛。类型跨动作与科幻，同时回望韩国现代史氛围。",
-    "runtime": 157,
-    "title": "希望",
-    "titleEn": "Hope",
-    "directors": [
-      "罗泓轸"
-    ],
-    "synopsisEn": "In the 1970s and 1980s, villagers in the isolated port of Hopo near the demilitarized zone confront unidentified alien creatures. Na Hong-jin sets genre action against the shadows of modern Korean history.",
-    "backgroundEn": "Directed by Na Hong-jin. Original title: Hope. Main Competition, 79th Cannes Film Festival. The genre spans action and sci-fi while also evoking the atmosphere of modern Korean history."
-  },
   "bitter-christmas": {
     "synopsis": "广告总监埃尔莎在母亲于十二月去世后以工作麻痹伤痛，一次惊恐发作迫使她停下。佩德罗·阿尔莫多瓦以节日气氛反衬哀悼。",
     "background": "佩德罗·阿尔莫多瓦执导，节日气氛与哀悼并置。",
@@ -749,5 +737,17 @@
     "synopsis": "离婚的脱口秀演员麦克斯·伯纳尔努力抚养患有自闭症的儿子艾兹拉。面对关乎儿子未来的艰难决定，父子二人踏上横穿美国的公路之旅，这趟旅程深刻地改变了他们两个人的人生。",
     "synopsisSource": "https://app2.atmovies.com.tw/film/feen20315818/",
     "synopsisEn": "Divorced stand-up comedian Max Bernal struggles to raise his autistic son Ezra. Faced with a difficult decision about his son's future, father and son embark on a cross-country road trip across America, a journey that profoundly changes both of their lives."
+  },
+  "movie-lib-e895e44a": {
+    "synopsis": "二十世纪七八十年代，非军事区附近被隔离的湖浦港村民，与不明外星生物对抗。罗泓轸将类型动作与韩国现代史阴影并置。",
+    "background": "罗泓轸执导。原题《호프》。第79届戛纳主竞赛。类型跨动作与科幻，同时回望韩国现代史氛围。",
+    "runtime": 157,
+    "title": "希望",
+    "titleEn": "Hope",
+    "directors": [
+      "罗泓轸"
+    ],
+    "synopsisEn": "In the 1970s and 1980s, villagers in the isolated port of Hopo near the demilitarized zone confront unidentified alien creatures. Na Hong-jin sets genre action against the shadows of modern Korean history.",
+    "backgroundEn": "Directed by Na Hong-jin. Original title: Hope. Main Competition, 79th Cannes Film Festival. The genre spans action and sci-fi while also evoking the atmosphere of modern Korean history."
   }
 }

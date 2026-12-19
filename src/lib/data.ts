@@ -2,6 +2,12 @@ import { doubanIdFromFilmId } from "@/lib/crossSeenKeys";
 import verifiedFilmAwards from "@/data/verified-film-awards.json";
 import fs from "fs";
 import { comparePublicationTime, publicationTime } from "@/lib/timelineOrder";
+import {
+  admitsStreamingToTimeline,
+  buildSecondRunIndex,
+  isVerifiedQualityUpgrade,
+  qualityUpgradeNote,
+} from "@/lib/secondRun";
 import path from "path";
 import filmsData from "@/data/films.json";
 import orgsData from "@/data/orgs.json";
@@ -518,6 +524,10 @@ export const FILM_ALIASES: Record<string, string> = {
   "ha-chan-shake-your-booty": "movie-douban-37226713",
   /** MotN 的 being-heumann 与 Peek 的 movie-douban-37219614 是同一部《成为休曼》。 */
   "being-heumann": "movie-douban-37219614",
+  /** extra-catalog 的 hope-na 与 Peek 的 movie-lib-e895e44a 是同一部罗泓轸《希望》（豆瓣 36179101）。
+   *  规范页用绑定站内资源的 movie-lib-e895e44a；hope-na 记录已并入并从 extra-catalog 删除，
+   *  旧 /film/hope-na 仍跳到规范页。 */
+  "hope-na": "movie-lib-e895e44a",
 };
 
 function usableDoubanRating(rating: Film["doubanRating"]): boolean {
@@ -829,6 +839,13 @@ export function shouldAdmitStreaming(film: Film, platform: string, now = new Dat
   return hasTmdbScorePass(film);
 }
 
+/** 二轮定档判断用的索引：资源动态 + 各片 announced 发行（含别名记录）。 */
+const SECOND_RUN_INDEX = buildSecondRunIndex(films, auteurNews, FILM_ALIASES);
+
+function canonicalIdOf(id: string): string {
+  return FILM_ALIASES[id] || id;
+}
+
 export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
   const events: TimelineEvent[] = [];
   const today = todayISO();
@@ -876,6 +893,10 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
       if (!release.publishedAt || !isPublished(publicationTime(release).slice(0, 10), today)) continue;
       // 质量闸：口水定档不进主列表（影片档仍保留 streaming 字段）
       if (!shouldAdmitStreaming(film, release.platform)) continue;
+      // 二轮定档（2026-12-19 用户定）：已出资源或已完成首轮数字发行后的订阅平台定档不进主时间线，
+      // 除非是写明规格的更高清/更高规格版本（qualityUpgrade + upgradeNote）。
+      if (!admitsStreamingToTimeline(SECOND_RUN_INDEX, canonicalIdOf(film.id), film.id, release)) continue;
+      const upgradeNote = qualityUpgradeNote(release, en ? "en" : "zh");
       // 重复片（见 FILM_ALIASES）：定档数据仍用原记录，展示归到规范片名下，
       // 时间线按片去重时合并为一张卡，影片页由别名跳转兜底。
       const canonicalFilm =
@@ -890,7 +911,7 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
       // 日历经过不等于已核实资源：计划始终显示日期+上线，只有 peek 实证才标已上线。
       const streamBadge = en ? "Streaming planned" : "上线计划";
 
-      const headline = en
+      const baseHeadline = en
         ? buildStreamingHeadlineEn({
             film: canonicalFilm,
             date: release.date,
@@ -906,6 +927,8 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
             date: release.date,
             region: release.region,
           });
+      // 画质升级例外：标题里写明好在哪里（如「4K HDR 版本」）。
+      const headline = upgradeNote ? `${baseHeadline} · ${upgradeNote}` : baseHeadline;
       const body = en
         ? buildStreamingBodyEn()
         : dedupeSubtitleAgainstTitle(
@@ -954,7 +977,7 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
         plot: (en ? splitFilmCopy(canonicalFilm, "en").plot : scrubNegativeCopy(splitFilmCopy(canonicalFilm).plot)) || undefined,
         filmAwards: verifiedFilmAwards.filter(a => a.filmId === canonicalFilm.id && (a.result === "won" || a.result === "nominated")),
         detail: note || undefined,
-        badge: streamBadge,
+        badge: upgradeNote ? (en ? "Quality upgrade" : "画质升级") : streamBadge,
         directors: en ? directorNamesEn(canonicalFilm.directors) : canonicalFilm.directors,
         filmKind: filmKindOf(canonicalFilm),
         sourceLabel: srcLabel,
@@ -998,12 +1021,14 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
     else if (/上线|流出|熟肉|数字版|首发/i.test(blob)) badge = "已上线";
     else if (/critic|口碑|tomatometer|metacritic/i.test(blob)) continue; // 口碑不进时间线
 
+    // 更高画质资源再次通知：标题写明升级说明（如 4K）。
+    const newsUpgradeNote = verifiedResource ? qualityUpgradeNote(news, en ? "en" : "zh") : undefined;
     const headline = en
       ? verifiedResource
-        ? `${filmTitleEn(film)} is out now as of ${formatDateEnLong(news.date)}`
+        ? `${filmTitleEn(film)} is out now as of ${formatDateEnLong(news.date)}${newsUpgradeNote ? ` · ${newsUpgradeNote}` : ""}`
         : polishAuteurHeadlineEn(news.summaryEn || "", film)
       : verifiedResource
-        ? `《${film.title}》已上线`
+        ? `《${film.title}》已上线${newsUpgradeNote ? ` · ${newsUpgradeNote}` : ""}`
         : polishAuteurHeadline(news.summary, film);
     // 有独立 detail 时用 detail 作副文；否则用 summary，再与标题去重
     const rawSummary = en
@@ -1053,7 +1078,9 @@ export function getTimelineEvents(locale: Locale = "zh"): TimelineEvent[] {
         filmAwards: verifiedFilmAwards.filter(a => a.filmId === film.id && (a.result === "won" || a.result === "nominated")),
       // detail 已并入 summary 时不再挂一份，避免详情页标题/摘要/正文三重重复
       detail: undefined,
-      badge: en ? (verifiedResource ? "Out now" : badgeEn(badge) || badge) : verifiedResource ? "已上线" : badge,
+      badge: newsUpgradeNote
+        ? en ? "Quality upgrade" : "画质升级"
+        : en ? (verifiedResource ? "Out now" : badgeEn(badge) || badge) : verifiedResource ? "已上线" : badge,
       accentColor: badge === "已上线" ? "#34d399" : badge === "定档" ? "#38bdf8" : "#a78bfa",
       directors: en ? directorNamesEn(film.directors) : film.directors,
       filmKind: kind,
@@ -1146,6 +1173,8 @@ export function getComingSoonReleases(now = new Date(), locale: Locale = "zh"): 
       if (!release.publishedAt || !isPublished(publicationTime(release).slice(0, 10), today)) continue;
       if (!shouldAdmitStreaming(film, release.platform, now)) continue;
       if (release.date < today) continue;
+      // 与主时间线同口径：已出资源/已首轮数字发行后的二轮定档不列入，画质升级例外除外。
+      if (!admitsStreamingToTimeline(SECOND_RUN_INDEX, canonicalIdOf(film.id), film.id, release)) continue;
       out.push({
         filmId: canonicalFilm.id,
         filmTitle: en ? filmTitleEn(canonicalFilm) : canonicalFilm.title,

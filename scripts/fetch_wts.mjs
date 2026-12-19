@@ -42,6 +42,17 @@ const CATALOG_FILES = ["films.json", "major-awards.json", "more-catalog.json", "
 
 function loadExisting(repo) {
   const keys = new Set(), sources = new Set(), ids = new Set(), titles = new Map();
+  const resourceIds = new Set(), releaseDates = new Map(), aliasTo = {};
+  try {
+    for (const n of JSON.parse(readFileSync(join(repo, "src/data/auteur-news.json"), "utf8"))) {
+      if (String(n.id || "").startsWith("movie-peek-")) resourceIds.add(n.filmId);
+    }
+  } catch {}
+  try {
+    const src = readFileSync(join(repo, "src/lib/data.ts"), "utf8");
+    const block = src.match(/FILM_ALIASES[^=]*=\s*\{([\s\S]*?)\n\};/);
+    if (block) for (const m of block[1].matchAll(/"([^"]+)":\s*"([^"]+)"/g)) aliasTo[m[1]] = m[2];
+  } catch {}
   for (const f of CATALOG_FILES) {
     const p = join(repo, "src/data", f);
     if (!existsSync(p)) continue;
@@ -52,13 +63,17 @@ function loadExisting(repo) {
         ids.add(film.id);
         if (film.titleEn) titles.set(film.titleEn.toLowerCase(), film.id);
         for (const s of film.streaming || []) {
-          if (s.status === "announced" && s.date) keys.add(`${film.id}|${s.platform}|${s.date}|announced`);
+          if (s.status === "announced" && s.date) {
+            keys.add(`${film.id}|${s.platform}|${s.date}|announced`);
+            const k = aliasTo[film.id] || film.id;
+            releaseDates.set(k, [...(releaseDates.get(k) || []), s.date]);
+          }
           if (s.source) sources.add(s.source);
         }
       }
     } catch (e) { console.error("WARN parse", f, e.message); }
   }
-  return { keys, sources, ids, titles };
+  return { keys, sources, ids, titles, resourceIds, releaseDates, aliasTo };
 }
 
 function toTitleCase(s) {
@@ -141,6 +156,17 @@ function classify(post) {
   };
 }
 
+// 返回二轮原因或 undefined。片名匹配不到已有影片时不判断。
+function secondRunHint(existing, filmId, postDate) {
+  const alias = existing.aliasTo || {};
+  const canon = alias[filmId] || filmId;
+  const group = new Set([canon, filmId, ...Object.keys(alias).filter((a) => alias[a] === canon)]);
+  for (const id of group) if (existing.resourceIds && existing.resourceIds.has(id)) return "resource-already-out";
+  const day = String(postDate || "").slice(0, 10);
+  if (day && (existing.releaseDates?.get(canon) || []).some((d) => d <= day)) return "first-digital-release-passed";
+  return undefined;
+}
+
 async function main() {
   const existing = REPO ? loadExisting(REPO) : { keys: new Set(), sources: new Set(), ids: new Set(), titles: new Map() };
   const cutoff = Date.now() - DAYS * 86400 * 1000;
@@ -166,6 +192,10 @@ async function main() {
       }
       const filmId = existing.ids.has(c.slug) ? c.slug : existing.titles.get(c.titleEn.toLowerCase());
       if (filmId) {
+        // 二轮定档提示（2026-12-19）：已出资源或已完成首轮数字发行的影片，后续订阅平台定档
+        // 不进主时间线（src/lib/secondRun.ts）。这里只标记，供入库复核，不改变候选本身。
+        const sr = secondRunHint(existing, filmId, c.postDate);
+        if (sr) c.secondRun = sr;
         if (existing.keys.has(`${filmId}|${c.platform}|${c.date}|announced`)) {
           skipped.duplicate.push({ id: post.id, date: post.date.slice(0, 10), title: c.rawTitle, key: `${filmId}|${c.platform}|${c.date}|announced` });
           continue;
@@ -179,7 +209,7 @@ async function main() {
   const out = { generated_at: new Date().toISOString(), source: "whentostream.com categories=8", fetched, candidates, skipped };
   writeFileSync(OUT, JSON.stringify(out, null, 2));
   console.log(`fetched=${fetched} candidates=${candidates.length} ` + Object.entries(skipped).map(([k, v]) => `${k}=${v.length}`).join(" "));
-  for (const c of candidates) console.log(` - [${c.status}] ${c.titleEn} | ${c.platform} | ${c.date} | ${c.source}`);
+  for (const c of candidates) console.log(` - [${c.status}] ${c.titleEn} | ${c.platform} | ${c.date} | ${c.source}${c.secondRun ? ` | 二轮:${c.secondRun}（不进主时间线）` : ""}`);
 }
 
 main().catch((e) => { console.error("ERROR", e.message); process.exit(1); });

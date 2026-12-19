@@ -8105,13 +8105,39 @@
       "id": "movie-lib-e895e44a",
       "title": "希望",
       "synopsis": "《希望 HOPE》 导演：罗泓轸",
-      "directors": [],
+      "directors": [
+        "罗泓轸"
+      ],
       "cast": [],
-      "genres": [],
-      "country": [],
-      "streaming": [],
+      "genres": [
+        "剧情",
+        "惊悚"
+      ],
+      "country": [
+        "韩国"
+      ],
+      "streaming": [
+        {
+          "platform": "hulu",
+          "date": "2027-01-22",
+          "status": "announced",
+          "region": "美国",
+          "note": "Hulu · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/sci-fi-epic-hope-sets-hulu-streaming-premiere-date/",
+          "source": "https://whentostream.com/sci-fi-epic-hope-sets-hulu-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-19T10:04:06+08:00"
+        }
+      ],
       "poster": "/posters/movie-lib-e895e44a.jpg",
-      "synopsisEn": "Hope. Director: Na Hong-jin."
+      "synopsisEn": "Hope. Director: Na Hong-jin.",
+      "titleEn": "Hope",
+      "year": 2026,
+      "doubanRating": {
+        "score": 5.5,
+        "count": 30321,
+        "doubanId": "36179101",
+        "updatedAt": "2026-11-13T10:25:49.658Z"
+      }
     },
     {
       "id": "movie-lib-7e448b0b",

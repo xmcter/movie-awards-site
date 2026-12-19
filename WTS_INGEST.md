@@ -66,3 +66,10 @@ cron `muse-news-sources-scheduled-scrape` 每 12 小时（09:58 / 21:58 CST）�
 - `scripts/fetch_wts.mjs` — WTS 拉取（本流程）。
 - `scripts/fetch_whatson_netflix.py` — WON（What's On Netflix）拉取。
 - `~/workspace/goals/readcine/hidden_files/wts-ingest/backfill-posters.mjs` — TMDB 海报补齐（在仓库外）。
+
+## 二轮流媒体定档（2026-12-19 用户定）
+
+- 入库前先看这部片是否**已出资源**（`auteur-news.json` 有该片 `movie-peek-*` 资源动态）或**已完成首轮数字发行**（已有 announced 数字版/流媒体上线日且日期已过）。是的话，新抓到的 Hulu / Netflix / Max 等订阅平台定档属于二轮：**不新建影片条目、不制造重复条目**；可写入规范影片的 `streaming` 留档，主时间线会自动过滤（`src/lib/secondRun.ts`）。
+- 同一部片已在 Peek 以 `movie-lib-*` / `movie-douban-*` 收录时，追加定档要写到那条规范记录，不要另建 slug（例：`hope-na` 已并入 `movie-lib-e895e44a`）。
+- 只有确认是更高清/更高规格版本时才写 `qualityUpgrade: true` + `upgradeNote`（写明 4K / HDR 等），不得编造。
+- 详见 `EDITORIAL.md`「二轮流媒体定档过滤」。

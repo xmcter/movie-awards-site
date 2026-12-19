@@ -47,47 +47,6 @@
       "poster": "/posters/nagi-notes.jpg"
     },
     {
-      "id": "hope-na",
-      "title": "希望",
-      "titleEn": "Hope",
-      "year": 2026,
-      "synopsis": "罗泓轼执导。第79届戛纳电影节主竞赛入围。",
-      "directors": [
-        "罗泓轼"
-      ],
-      "cast": [],
-      "genres": [
-        "剧情",
-        "惊悚"
-      ],
-      "country": [
-        "韩国"
-      ],
-      "posterColors": [
-        "#7f1d1d",
-        "#fca5a5"
-      ],
-      "streaming": [
-        {
-          "platform": "hulu",
-          "date": "2027-01-22",
-          "status": "announced",
-          "region": "美国",
-          "note": "Hulu · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/sci-fi-epic-hope-sets-hulu-streaming-premiere-date/",
-          "source": "https://whentostream.com/sci-fi-epic-hope-sets-hulu-streaming-premiere-date/",
-          "sourceLabel": "定档追踪",
-          "publishedAt": "2026-12-19T10:04:06+08:00"
-        }
-      ],
-      "poster": "/posters/hope-na.jpg",
-      "doubanRating": {
-        "score": 5.5,
-        "count": 30321,
-        "doubanId": "36179101",
-        "updatedAt": "2026-11-13T10:25:49.658Z"
-      }
-    },
-    {
       "id": "bitter-christmas",
       "title": "苦涩的圣诞节",
       "titleEn": "Bitter Christmas",
@@ -912,9 +871,9 @@
         {
           "categoryId": "competition",
           "categoryName": "主竞赛入围",
-          "filmId": "hope-na",
+          "filmId": "movie-lib-e895e44a",
           "personNames": [
-            "罗泓轼"
+            "罗泓轸"
           ],
           "result": "nominated",
           "date": "2026-04-09"

@@ -63,7 +63,9 @@ CATALOGS = [
 # catalogued as movie-douban-5199173; reuse it, do not duplicate (2026-12-14).
 KNOWN_FILM_IDS = {"36847425": "possible-love", "36808876": "the-odyssey", "37168181": "fjord",
                   "30333877": "movie-douban-5199173", "2042284": "the-symphony-of-dance",
-                  "36885904": "i-play-rocky", "27621498": "5-arashi-no-jikan"}
+                  "36885904": "i-play-rocky", "27621498": "5-arashi-no-jikan",
+                  # 36179101 罗泓轸《希望》：已按 movie-lib-e895e44a 收录，勿再建重复条目（2026-12-19）
+                  "36179101": "movie-lib-e895e44a"}
 # Detail-page Douban mismatches confirmed by editorial review: the download
 # site's detail page pairs these Douban IDs with a different film's resource.
 # 36011202 is 《复仇者联盟5：毁灭日》 (2026-12-18) but the detail page pairs

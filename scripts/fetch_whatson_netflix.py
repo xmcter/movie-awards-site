@@ -107,6 +107,7 @@ MANUAL_REJECT_IDS = {
     "a-b-c-z-concert-tour-2024-f-o-r": "concert tour recording, not a film (2026-12-15)",
     "countdown-concert-2026-2027-starto-to-world": "concert special, not a film (2026-12-15)",
     "hey-say-jump-live-tour-2024-2025-h": "concert tour recording, not a film (2026-12-15)",
+    "travis-japan-concert-tour-2026-s-travelers": "concert tour recording, not a film (2026-12-20)",
     "prahaar-the-nikam-story": "duplicate of MotN entry prahaar-the-untold-story-of-ujjwal-nikam (same Netflix title 83075035, same date 2026-12-10); keep the MotN entry with full metadata (2026-12-09)",
 }
 ROUNDUP_RE = re.compile(

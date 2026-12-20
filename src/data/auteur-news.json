@@ -15046,17 +15046,19 @@
   {
     "id": "movie-peek-movie-douban-37077011-first-resource",
     "filmId": "movie-douban-37077011",
-    "publishedAt": "2026-12-18T17:33:54+08:00",
-    "sourcePublishedAt": "2026-12-18T17:33:54+08:00",
-    "date": "2026-12-18",
+    "publishedAt": "2026-12-19T17:12:43+08:00",
+    "sourcePublishedAt": "2026-12-19T17:12:43+08:00",
+    "date": "2026-12-19",
     "kind": "release",
     "summary": "《温柔以待》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RwwTM49oj",
-    "weiboUrl": "https://m.weibo.cn/detail/RwwTM49oj",
-    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "source": "https://m.weibo.cn/detail/RwGbFAqQt",
+    "weiboUrl": "https://m.weibo.cn/detail/RwGbFAqQt",
+    "weiboLabel": "微博·OtisMilburn_",
     "resourceSources": [
+      "微博·OtisMilburn_",
+      "微博·找片大师伊万",
       "微博·不爱吃饭的大马猴"
     ],
     "summaryEn": "Tender Loving Care is now available"
@@ -15097,5 +15099,41 @@
       "微博·OtisMilburn_"
     ],
     "summaryEn": "AnyMart is now available"
+  },
+  {
+    "id": "movie-peek-movie-lib-f45ee640-first-resource",
+    "filmId": "movie-lib-f45ee640",
+    "publishedAt": "2026-12-20T09:11:51+08:00",
+    "sourcePublishedAt": "2026-12-20T09:11:51+08:00",
+    "date": "2026-12-20",
+    "kind": "release",
+    "summary": "《龙兄虎弟》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwMsZbxh9",
+    "weiboUrl": "https://m.weibo.cn/detail/RwMsZbxh9",
+    "weiboLabel": "微博·便民影音馆",
+    "resourceSources": [
+      "微博·便民影音馆"
+    ],
+    "summaryEn": "Armour of God is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-2267372-first-resource",
+    "filmId": "movie-douban-2267372",
+    "publishedAt": "2026-12-19T13:03:47+08:00",
+    "sourcePublishedAt": "2026-12-19T13:03:47+08:00",
+    "date": "2026-12-19",
+    "kind": "release",
+    "summary": "《圣诞颂歌》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwEyD1VmX",
+    "weiboUrl": "https://m.weibo.cn/detail/RwEyD1VmX",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "A Christmas Carol is now available"
   }
 ]

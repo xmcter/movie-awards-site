@@ -2932,6 +2932,189 @@
         "synopsis"
       ],
       "poster": "/posters/udta-teer.jpg"
+    },
+    {
+      "id": "hail-mary",
+      "title": "Hail Mary",
+      "titleEn": "Hail Mary",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-21T21:59:59+08:00",
+          "platform": "netflix",
+          "date": "2026-12-23",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/hail-mary.jpg"
+    },
+    {
+      "id": "pehla-pyaar-doosri-baar",
+      "title": "Pehla Pyaar Doosri Baar",
+      "titleEn": "Pehla Pyaar Doosri Baar",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-21T22:00:01+08:00",
+          "platform": "netflix",
+          "date": "2026-12-23",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/pehla-pyaar-doosri-baar.jpg"
+    },
+    {
+      "id": "aakasam-lo-oka-tara",
+      "title": "Aakasam Lo Oka Tara",
+      "titleEn": "Aakasam Lo Oka Tara",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [
+        "Pavan Sadineni"
+      ],
+      "cast": [
+        "Dulquer Salmaan",
+        "Satvika Veeravalli",
+        "Shruti Haasan",
+        "Ruhani Sharma",
+        "Swasika",
+        "Murali Sharma",
+        "Gautham Vasudev Menon"
+      ],
+      "genres": [
+        "动作",
+        "冒险"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-21T22:00:02+08:00",
+          "platform": "netflix",
+          "date": "2026-12-24",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/aakasam-lo-oka-tara.jpg"
+    },
+    {
+      "id": "cosmic-samson",
+      "title": "Cosmic Samson",
+      "titleEn": "Cosmic Samson",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-21T22:00:03+08:00",
+          "platform": "netflix",
+          "date": "2026-12-24",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/cosmic-samson.jpg"
+    },
+    {
+      "id": "spider-man-brand-new-day-extended-cut",
+      "title": "Spider-Man Brand New Day (Extended Cut)",
+      "titleEn": "Spider-Man Brand New Day (Extended Cut)",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-21T22:00:04+08:00",
+          "platform": "netflix",
+          "date": "2026-12-29",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/spider-man-brand-new-day-extended-cut.jpg"
     }
   ],
   "ceremonies": []

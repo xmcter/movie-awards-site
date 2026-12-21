@@ -15139,5 +15139,59 @@
       "微博·华坚冯力士v"
     ],
     "summaryEn": "A Christmas Carol is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-37346752-first-resource",
+    "filmId": "movie-douban-37346752",
+    "publishedAt": "2026-12-21T15:38:08+08:00",
+    "sourcePublishedAt": "2026-12-21T15:38:08+08:00",
+    "date": "2026-12-21",
+    "kind": "release",
+    "summary": "《卖冰淇淋的人》已上线",
+    "summaryEn": "Ice Cream Man is now available",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwYqh55Es",
+    "weiboUrl": "https://m.weibo.cn/detail/RwYqh55Es",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ]
+  },
+  {
+    "id": "movie-peek-our-redemption-first-resource",
+    "filmId": "our-redemption",
+    "publishedAt": "2026-12-21T10:21:34+08:00",
+    "sourcePublishedAt": "2026-12-21T10:21:34+08:00",
+    "date": "2026-12-21",
+    "kind": "release",
+    "summary": "《我们的救赎》已上线",
+    "summaryEn": "A Man of His Time is now available",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwWlMmCfX",
+    "weiboUrl": "https://m.weibo.cn/detail/RwWlMmCfX",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ]
+  },
+  {
+    "id": "movie-peek-movie-douban-37806058-first-resource",
+    "filmId": "movie-douban-37806058",
+    "publishedAt": "2026-12-21T09:58:57+08:00",
+    "sourcePublishedAt": "2026-12-21T09:58:57+08:00",
+    "date": "2026-12-21",
+    "kind": "release",
+    "summary": "《寒夜怪谈》已上线",
+    "summaryEn": "Ebenezer is now available",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RwWcBtTya",
+    "weiboUrl": "https://m.weibo.cn/detail/RwWcBtTya",
+    "weiboLabel": "微博·OtisMilburn_",
+    "resourceSources": [
+      "微博·OtisMilburn_"
+    ]
   }
 ]

@@ -16827,6 +16827,94 @@
       "runtime": 98,
       "titleEn": "A Christmas Carol",
       "synopsisEn": "Miserly Ebenezer Scrooge, who hates Christmas and everyone celebrating it, is visited by the ghost of his late partner Jacob Marley and then by the spirits of Christmas Past, Present and Future, who force him to confront the life he has led. Robert Zemeckis adapts Charles Dickens' 1843 novella with performance-capture animation, with Jim Carrey voicing Scrooge and all three spirits."
+    },
+    {
+      "id": "movie-douban-37346752",
+      "title": "卖冰淇淋的人",
+      "synopsis": "一个美丽的小镇出现了一位神秘的冰淇淋小贩，他所供应的美味冰品让孩子们疯狂，全镇因此陷入失控……",
+      "synopsisEn": "A mysterious ice cream vendor arrives in a beautiful small town, and his delicious treats drive the children wild, plunging the whole town into chaos...",
+      "directors": [
+        "伊莱·罗斯"
+      ],
+      "cast": [
+        "查理·泽尔策",
+        "基奥里·米尔扎·沃尔德曼",
+        "希洛·奥赖利",
+        "萨拉·阿伯特",
+        "迪伦·霍科",
+        "卢克·迪茨",
+        "伊莱·罗斯",
+        "凯伦·克里奇",
+        "阿里·米伦",
+        "卡琳娜·巴特里克",
+        "伊瓦诺·迪卡罗",
+        "乔丹·普尔",
+        "马蒂亚斯·塔菲利卡",
+        "伊莱·马西隆",
+        "洛伦佐·安东尼",
+        "米歇尔·凯",
+        "科尔·帕克斯",
+        "瓦伦蒂娜·卡佩托拉",
+        "莱拉托·塔法",
+        "拜恩·霍夫曼",
+        "里克·雷德",
+        "阿曼达·巴克",
+        "索南·卡桑"
+      ],
+      "genres": [
+        "喜剧",
+        "惊悚",
+        "恐怖"
+      ],
+      "country": [
+        "美国",
+        "加拿大",
+        "英国",
+        "法国",
+        "日本"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37346752.jpg",
+      "runtime": 86
+    },
+    {
+      "id": "movie-douban-37806058",
+      "title": "寒夜怪谈",
+      "synopsis": "十九世纪的伦敦，刻薄吝啬的埃比尼泽·斯克鲁奇（约翰尼·德普 饰）冷漠自私，眼里只有金钱，对圣诞与人间温情嗤之以鼻。圣诞前夜，三位圣诞鬼魂接连造访，带着他穿梭过去、现在与未来，让他亲眼看见自己冷漠酿成的悲剧，也看清自己死后的凄凉结局。一夜超自然旅程，逼他直面荒芜的人生，抓住最后机会完成自我救赎。",
+      "synopsisEn": "In 19th-century London, the mean-spirited miser Ebenezer Scrooge (Johnny Depp) cares only about money and scorns Christmas and human warmth. On Christmas Eve, three ghosts visit him in turn, taking him through his past, present and future to witness the tragedy his coldness has caused and the desolation that awaits him after death. One supernatural night forces him to confront his barren life and seize his last chance at redemption.",
+      "directors": [
+        "缇·威斯特"
+      ],
+      "cast": [
+        "约翰尼·德普",
+        "鲁伯特·格林特",
+        "安德丽娅·赖斯伯勒",
+        "山姆·克拉弗林",
+        "黛西·雷德利",
+        "亚瑟·康提",
+        "艾丽·巴姆博",
+        "亨利·劳埃德-休斯",
+        "夏莉·墨菲",
+        "特拉梅尔·提尔曼",
+        "伊恩·麦克莱恩",
+        "罗伯特·斯特兰奇",
+        "扎克·威沙特",
+        "尼古拉斯·戴",
+        "伊娃·威莎特",
+        "马特·布鲁尔"
+      ],
+      "genres": [
+        "奇幻"
+      ],
+      "country": [
+        "英国",
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37806058.jpg",
+      "runtime": 116
     }
   ],
   "ceremonies": []

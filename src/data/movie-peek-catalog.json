@@ -16915,6 +16915,82 @@
       "year": 2026,
       "poster": "/posters/movie-douban-37806058.jpg",
       "runtime": 116
+    },
+    {
+      "id": "movie-douban-37496381",
+      "title": "夜店小子",
+      "synopsis": "一个事业失败的派对发起人被迫照顾一个他此前根本不知道自己有的儿子，人生面临大转折。",
+      "directors": [
+        "乔丹·菲尔斯特曼"
+      ],
+      "cast": [
+        "乔丹·菲尔斯特曼",
+        "雷吉·阿布索勒姆",
+        "卡拉·迪瓦伊",
+        "迭戈·卡尔瓦",
+        "柯尔比·豪威尔-巴普蒂斯特",
+        "考林·加普",
+        "艾丽·怀特",
+        "薇琪·佩珀代因",
+        "杰克·卡梅隆·凯",
+        "安德烈·金",
+        "阿莱娜·苏格纳",
+        "本·J·皮尔斯",
+        "弗兰克·伯克",
+        "贾米尔·兹雷卡特",
+        "弗兰克·艾殊文"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧",
+        "同性"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-37496381.jpg",
+      "runtime": 122,
+      "synopsisEn": "A washed-up party promoter is forced to care for a son he never knew he had, turning his life upside down."
+    },
+    {
+      "id": "movie-douban-36889244",
+      "title": "腓德烈大街站的英雄",
+      "synopsis": "Micha Hartung（Charly Hübner饰）经营着一家濒临破产的柏林录像带租赁店。在东德最大规模逃亡事件纪念日（柏林墙倒塌30周年）期间，一位新闻记者在旧档案中发现了他的名字，并把他包装成了所谓幕后策划者——“最大规模逃亡事件的英雄”。",
+      "directors": [
+        "沃尔夫冈·贝克",
+        "阿希姆·冯·博里斯"
+      ],
+      "cast": [
+        "查理·哈纳",
+        "克里斯蒂安娜·保罗",
+        "莱昂·乌尔里希",
+        "莉奥妮·贝尼希",
+        "丹尼尔·布鲁赫",
+        "索斯藤·默滕",
+        "于尔根·福格尔",
+        "沃尔夫冈·贝克",
+        "Dagmar Berghoff",
+        "克劳蒂亚·艾辛格",
+        "莉莉·菲希特纳",
+        "Franz Gnauck",
+        "Roderich Gramse",
+        "霍尔格·汉德克",
+        "Heike Hanold-Lynch"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧"
+      ],
+      "country": [
+        "德国"
+      ],
+      "streaming": [],
+      "year": 2025,
+      "poster": "/posters/movie-douban-36889244.jpg",
+      "runtime": 112,
+      "synopsisEn": "Micha Hartung (Charly Hübner) runs a Berlin video-rental shop on the verge of bankruptcy. During the 30th anniversary of the fall of the Berlin Wall, a journalist finds his name in old archives and packages him as the supposed mastermind behind East Germany's largest mass escape — the \"hero\" of Friedrichstrasse station."
     }
   ],
   "ceremonies": []

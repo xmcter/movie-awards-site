@@ -15193,5 +15193,43 @@
     "resourceSources": [
       "微博·OtisMilburn_"
     ]
+  },
+  {
+    "id": "movie-peek-movie-douban-37496381-first-resource",
+    "filmId": "movie-douban-37496381",
+    "publishedAt": "2026-12-22T20:07:41+08:00",
+    "sourcePublishedAt": "2026-12-22T20:07:41+08:00",
+    "date": "2026-12-22",
+    "kind": "release",
+    "summary": "《夜店小子》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rx9CbiegF",
+    "weiboUrl": "https://m.weibo.cn/detail/Rx9CbiegF",
+    "weiboLabel": "微博·守望电影",
+    "resourceSources": [
+      "微博·守望电影",
+      "微博·OtisMilburn_",
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "Club Kid is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-36889244-first-resource",
+    "filmId": "movie-douban-36889244",
+    "publishedAt": "2026-12-22T11:36:05+08:00",
+    "sourcePublishedAt": "2026-12-22T11:36:05+08:00",
+    "date": "2026-12-22",
+    "kind": "release",
+    "summary": "《腓德烈大街站的英雄》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rx6gx0Lam",
+    "weiboUrl": "https://m.weibo.cn/detail/Rx6gx0Lam",
+    "weiboLabel": "微博·丶眼泪君",
+    "resourceSources": [
+      "微博·丶眼泪君"
+    ],
+    "summaryEn": "The Hero of Friedrichstrasse Station is now available"
   }
 ]

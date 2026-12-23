@@ -7238,7 +7238,18 @@
       "cast": [],
       "genres": [],
       "country": [],
-      "streaming": [],
+      "streaming": [
+        {
+          "platform": "prime",
+          "date": "2026-12-23",
+          "status": "announced",
+          "region": "美国",
+          "note": "Prime Video · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/psychological-thriller-verity-gets-prime-video-streaming-premiere-date/",
+          "source": "https://whentostream.com/psychological-thriller-verity-gets-prime-video-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-23T10:02:00+08:00"
+        }
+      ],
       "poster": "/posters/movie-lib-verity-3be0882e.jpg",
       "synopsisEn": "Adapted from Colleen Hoover's best-selling novel of the same name. Bestselling novelist Verity (Anne Hathaway) is unable to write, and struggling writer Lowen (Dakota Johnson) accepts the job of ghostwriting for her. While sorting through the materials, Lowen discovers a deeply hidden..."
     },

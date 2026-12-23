@@ -2801,6 +2801,39 @@
           "publishedAt": "2026-12-19T10:04:06+08:00"
         }
       ]
+    },
+    {
+      "id": "the-stunt-driver",
+      "title": "The Stunt Driver",
+      "titleEn": "The Stunt Driver",
+      "year": 2026,
+      "synopsis": "The Stunt Driver。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Michael Dowse"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1c1917",
+        "#44403c"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2027-01-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "AMC+ · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/the-stunt-driver-sets-amc-streaming-premiere-date/",
+          "source": "https://whentostream.com/the-stunt-driver-sets-amc-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-23T10:02:00+08:00"
+        }
+      ]
     }
   ],
   "ceremonies": []

@@ -236,7 +236,18 @@
         "#0f172a",
         "#38bdf8"
       ],
-      "streaming": [],
+      "streaming": [
+        {
+          "platform": "max",
+          "date": "2027-01-29",
+          "status": "announced",
+          "region": "美国",
+          "note": "Max · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/a24s-primetime-sets-hbo-max-streaming-premiere-date/",
+          "source": "https://whentostream.com/a24s-primetime-sets-hbo-max-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-23T10:02:00+08:00"
+        }
+      ],
       "poster": "/posters/primetime.jpg",
       "doubanRating": {
         "score": 6.2,

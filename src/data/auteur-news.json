@@ -9329,17 +9329,18 @@
   {
     "id": "movie-peek-movie-lib-cd515a01-first-resource",
     "filmId": "movie-lib-cd515a01",
-    "publishedAt": "2026-06-16T00:28:58+08:00",
-    "sourcePublishedAt": "2026-06-16T00:28:58+08:00",
-    "date": "2026-06-16",
+    "publishedAt": "2026-12-23T11:51:04+08:00",
+    "sourcePublishedAt": "2026-12-23T11:51:04+08:00",
+    "date": "2026-12-23",
     "kind": "release",
     "summary": "《旅鼠》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/R4i7TewrS",
-    "weiboUrl": "https://m.weibo.cn/detail/R4i7TewrS",
-    "weiboLabel": "微博·林铭liming",
+    "source": "https://m.weibo.cn/detail/RxfN6gOLL",
+    "weiboUrl": "https://m.weibo.cn/detail/RxfN6gOLL",
+    "weiboLabel": "微博·找片大师伊万",
     "resourceSources": [
+      "微博·找片大师伊万",
       "微博·林铭liming",
       "微博·春天情书1号"
     ],
@@ -15231,5 +15232,60 @@
       "微博·丶眼泪君"
     ],
     "summaryEn": "The Hero of Friedrichstrasse Station is now available"
+  },
+  {
+    "id": "movie-peek-movie-douban-39157865-first-resource",
+    "filmId": "movie-douban-39157865",
+    "publishedAt": "2026-12-23T21:12:46+08:00",
+    "sourcePublishedAt": "2026-12-23T21:12:46+08:00",
+    "date": "2026-12-23",
+    "kind": "release",
+    "summary": "《一家人走进坏房子》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rxjt6g97P",
+    "weiboUrl": "https://m.weibo.cn/detail/Rxjt6g97P",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Family Go to the Bad House is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-27087724-first-resource",
+    "filmId": "movie-douban-27087724",
+    "publishedAt": "2026-12-23T16:21:13+08:00",
+    "sourcePublishedAt": "2026-12-23T16:21:13+08:00",
+    "date": "2026-12-23",
+    "kind": "release",
+    "summary": "《好莱坞往事》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxhyKAvsf",
+    "weiboUrl": "https://m.weibo.cn/detail/RxhyKAvsf",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Once Upon a Time in... Hollywood is now streaming."
+  },
+  {
+    "id": "movie-peek-the-further-mis-adventures-of-cliff-booth-first-resource",
+    "filmId": "the-further-mis-adventures-of-cliff-booth",
+    "publishedAt": "2026-12-23T17:36:22+08:00",
+    "sourcePublishedAt": "2026-12-23T17:36:22+08:00",
+    "date": "2026-12-23",
+    "kind": "release",
+    "summary": "《克里夫·布斯的惊险再冒险》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rxi3g06Es",
+    "weiboUrl": "https://m.weibo.cn/detail/Rxi3g06Es",
+    "weiboLabel": "微博·OtisMilburn_",
+    "resourceSources": [
+      "微博·OtisMilburn_",
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "The Further Mis-Adventures of Cliff Booth is now streaming."
   }
 ]

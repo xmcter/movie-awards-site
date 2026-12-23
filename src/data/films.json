@@ -749,7 +749,18 @@
       "#1c1917",
       "#7c2d12"
     ],
-    "streaming": [],
+    "streaming": [
+      {
+        "platform": "other",
+        "date": "2026-12-29",
+        "status": "announced",
+        "region": "美国",
+        "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/warner-bros-confirms-digger-digital-streaming-release-date-sets-4k-blu-ray-dvd-launch/",
+        "source": "https://whentostream.com/warner-bros-confirms-digger-digital-streaming-release-date-sets-4k-blu-ray-dvd-launch/",
+        "sourceLabel": "定档追踪",
+        "publishedAt": "2026-12-23T22:32:58+08:00"
+      }
+    ],
     "poster": "/posters/digger.jpg",
     "doubanRating": {
       "score": 6.9,

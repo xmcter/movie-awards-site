@@ -2834,6 +2834,72 @@
           "publishedAt": "2026-12-23T10:02:00+08:00"
         }
       ]
+    },
+    {
+      "id": "play-dead",
+      "title": "Play Dead",
+      "titleEn": "Play Dead",
+      "year": 2027,
+      "synopsis": "Play Dead。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Jaume Collet-Serra"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#111827",
+        "#374151"
+      ],
+      "streaming": [
+        {
+          "platform": "netflix",
+          "date": "2027-02-05",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/netflix-releases-first-look-images-sets-streaming-premiere-date-for-jaume-collet-serras-play-dead/",
+          "source": "https://whentostream.com/netflix-releases-first-look-images-sets-streaming-premiere-date-for-jaume-collet-serras-play-dead/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-23T22:32:58+08:00"
+        }
+      ]
+    },
+    {
+      "id": "focker-in-law",
+      "title": "Focker-in-Law",
+      "titleEn": "Focker-in-Law",
+      "year": 2026,
+      "synopsis": "Focker-in-Law。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "John Hamburg"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1c1917",
+        "#44403c"
+      ],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-29",
+          "status": "announced",
+          "region": "美国",
+          "note": "PVOD/VOD · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/universal-pictures-sets-digital-streaming-4k-blu-ray-dvd-release-dates-for-comedy-focker-in-law/",
+          "source": "https://whentostream.com/universal-pictures-sets-digital-streaming-4k-blu-ray-dvd-release-dates-for-comedy-focker-in-law/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-23T22:32:58+08:00"
+        }
+      ]
     }
   ],
   "ceremonies": []

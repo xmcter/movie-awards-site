@@ -2461,6 +2461,97 @@
         "synopsis"
       ],
       "poster": "/posters/our-fault-london.jpg"
+    },
+    {
+      "id": "jumanji-open-world",
+      "title": "Jumanji: Open World",
+      "titleEn": "Jumanji: Open World",
+      "year": 2026,
+      "synopsis": "",
+      "directors": [
+        "Jake Kasdan"
+      ],
+      "cast": [
+        "Dwayne Johnson",
+        "Kevin Hart",
+        "Jack Black",
+        "Karen Gillan",
+        "Alex Wolff",
+        "Morgan Turner",
+        "Madison Iseman"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-24T10:00:35+08:00",
+          "platform": "max",
+          "date": "2027-01-01",
+          "status": "announced",
+          "region": "美国",
+          "note": "HBO Max 美国区定档，以平台官方为准",
+          "source": "https://play.hbomax.com/movie/fdf4a03d-07e3-49f1-a159-183e301d0393",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/jumanji-open-world.jpg"
+    },
+    {
+      "id": "the-idea-of-you",
+      "title": "The Idea of You",
+      "titleEn": "The Idea of You",
+      "year": 2024,
+      "synopsis": "40-year-old single mom Solène begins an unexpected romance with 24-year-old Hayes Campbell, the lead singer of August Moon, the hottest boy band on the planet. As they begin a whirlwind romance, it isn't long before Hayes' superstar status poses unavoidable challenges to their relationship, and Solène soon discovers that life in the glare of his spotlight might be more than she bargained for.",
+      "directors": [
+        "Michael Showalter"
+      ],
+      "cast": [
+        "Anne Hathaway",
+        "Nicholas Galitzine",
+        "Ella Rubin",
+        "Annie Mumolo",
+        "Reid Scott",
+        "Perry Mattfeld",
+        "Jordan Aaron Hall"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Music"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-24T10:00:36+08:00",
+          "platform": "max",
+          "date": "2027-01-01",
+          "status": "announced",
+          "region": "美国",
+          "note": "HBO Max 美国区定档，以平台官方为准",
+          "source": "https://play.hbomax.com/movie/d89f780d-359f-4b53-bf9c-e83d44a10161",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/the-idea-of-you.jpg",
+      "synopsisEn": "40-year-old single mom Solène begins an unexpected romance with 24-year-old Hayes Campbell, the lead singer of August Moon, the hottest boy band on the planet. As they begin a whirlwind romance, it isn't long before Hayes' superstar status poses unavoidable challenges to their relationship, and Solène soon discovers that life in the glare of his spotlight might be more than she bargained for."
     }
   ],
   "ceremonies": []

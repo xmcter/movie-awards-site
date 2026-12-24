@@ -2764,7 +2764,18 @@
       "country": [
         "美国"
       ],
-      "streaming": [],
+      "streaming": [
+        {
+          "platform": "other",
+          "date": "2026-12-25",
+          "status": "announced",
+          "region": "美国",
+          "note": "VOD（限时一周，至2026-12-31） · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/acclaimed-mystery-chronovisor-gets-one-week-vod-release/",
+          "source": "https://whentostream.com/acclaimed-mystery-chronovisor-gets-one-week-vod-release/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-24T10:18:00+08:00"
+        }
+      ],
       "poster": "/posters/movie-douban-37931989.jpg",
       "runtime": 99
     },

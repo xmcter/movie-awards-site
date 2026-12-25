@@ -17124,6 +17124,103 @@
       "poster": "/posters/movie-douban-27087724.jpg",
       "runtime": 165,
       "synopsisEn": "Set in the late 1960s, as the world changes rapidly and Hollywood, the bellwether of entertainment, feels it most strongly. Once-popular Western star Rick Dalton (Leonardo DiCaprio) is getting few roles, and he and his longtime stunt double Cliff Booth (Brad Pitt) are struggling with few options. Cliff, full of character, might have built a career on Rick's recommendation, but his prospects dimmed after he beat up Bruce Lee (Mike Moh). Seeking a break, Rick moves to a star-studded neighbourhood where his next-door neighbours are director Roman Polanski and his wife Sharon Tate (Margot Robbie). Amid the glamour, opportunity and danger coexist, and no one knows what tomorrow will bring."
+    },
+    {
+      "id": "movie-douban-1438584",
+      "title": "圣诞快乐",
+      "synopsis": "第一次世界大战期间，战事胶着而残酷，不同阶层的人不断的卷入到战争的漩涡之中，徘徊在死亡的边缘。终于，平安夜来临。德国、法国和苏格兰军营宣布在圣诞之夜停战，相互约定度过一个和平安详的圣诞节。每个人都放下了手中的武器，手执蜡烛，互道“圣诞快乐”。应征入伍的德国男高音歌手斯普林克（本诺·福尔曼 Benno Fuehrmann饰）的女友安娜（黛安·克鲁格 Diane Kruger饰）在平安夜来看望他。士兵们被安娜柔美天籁的声音所深深温暖，苏格兰牧师（卡瑞·刘易斯 Gary Lewis饰）也吹响了风笛，划过寂静寒冷的雪夜，久久飘荡在战场上空。 影片根据1914年圣诞节前夕发生的真实故事改编而成。本片荣获2006年第78届奥斯卡金像奖最佳外语片提名，2006年第63届金球奖电影类-最佳外语片提名，2006年第31届恺撒奖最佳影片提名，2006年第19届欧洲电影奖观众奖-最佳影片提名等多项大奖。",
+      "directors": [
+        "克里斯蒂安·卡里翁"
+      ],
+      "cast": [
+        "黛安·克鲁格",
+        "纳塔莉·德赛",
+        "本诺·菲尔曼",
+        "罗兰多·比利亚松",
+        "吉约姆·卡内",
+        "加里·刘易斯",
+        "丹尼·伯恩",
+        "丹尼尔·布鲁赫",
+        "卢卡斯·贝尔沃克斯",
+        "亚历克斯·费恩斯",
+        "史蒂文·罗伯特森",
+        "弗兰克·威特",
+        "贝尔纳·勒科克",
+        "伊恩·理查森",
+        "托马斯·施毛瑟尔",
+        "尤沃钦·毕斯梅尔",
+        "罗宾·莱因",
+        "米歇尔·塞罗尔",
+        "苏珊娜·弗罗恩",
+        "克里斯蒂安·卡里翁",
+        "克里斯托弗·富尔福德",
+        "迈克尔·格林姆"
+      ],
+      "genres": [
+        "剧情",
+        "音乐",
+        "历史"
+      ],
+      "country": [
+        "法国",
+        "德国",
+        "英国",
+        "比利时",
+        "罗马尼亚",
+        "挪威",
+        "日本",
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2005,
+      "poster": "/posters/movie-douban-1438584.jpg",
+      "runtime": 116,
+      "synopsisEn": "During World War I, German, French and Scottish troops declare a truce on Christmas Eve 1914 and lay down their weapons to share a peaceful Christmas, based on a true story. The film was nominated for the Academy Award for Best Foreign Language Film."
+    },
+    {
+      "id": "movie-lib-c01dca3b",
+      "title": "缠结",
+      "synopsis": "美国动画长片，获第84届金球奖电影类最佳动画长片提名、第50届安纳西国际动画电影节长篇动画单元长片水晶奖提名。",
+      "directors": [
+        "利娅·纳尔逊"
+      ],
+      "cast": [],
+      "genres": [
+        "动画"
+      ],
+      "country": [],
+      "streaming": [],
+      "poster": "/posters/movie-lib-c01dca3b.jpg",
+      "synopsisEn": "An American animated feature nominated for Best Animated Feature Film at the 84th Golden Globe Awards and for the Cristal Award for a Feature Film at the 50th Annecy International Animation Film Festival."
+    },
+    {
+      "id": "movie-douban-36575610",
+      "title": "未知",
+      "synopsis": "当代巴黎，摄影师大卫·齐默曼靠婚礼摄影维生。跨年夜，他在朋友亨利带去的派对上遇见一位神秘黑发女子并跟随离开。第二天他醒来发现自己进入了对方的身体。",
+      "directors": [
+        "亚瑟·阿拉里"
+      ],
+      "cast": [
+        "蕾雅·赛杜",
+        "尼尔斯·施内德",
+        "维克图瓦尔·杜布瓦",
+        "莉莉丝·格拉斯穆格",
+        "瓦莱丽·德维尔",
+        "Victor Chakravarty",
+        "Alexandre Pallu",
+        "Shanti Masud"
+      ],
+      "genres": [
+        "奇幻"
+      ],
+      "country": [
+        "法国"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-36575610.jpg",
+      "runtime": 139,
+      "synopsisEn": "In contemporary Paris, wedding photographer David Zimmerman meets a mysterious dark-haired woman at a New Year's Eve party and follows her home, only to wake up the next day inside her body."
     }
   ],
   "ceremonies": []

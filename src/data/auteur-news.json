@@ -15287,5 +15287,60 @@
       "微博·华坚冯力士v"
     ],
     "summaryEn": "The Further Mis-Adventures of Cliff Booth is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-1438584-first-resource",
+    "filmId": "movie-douban-1438584",
+    "publishedAt": "2026-12-25T06:37:02+08:00",
+    "sourcePublishedAt": "2026-12-25T06:37:02+08:00",
+    "date": "2026-12-25",
+    "kind": "release",
+    "summary": "《圣诞快乐》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxwACC8GT",
+    "weiboUrl": "https://m.weibo.cn/detail/RxwACC8GT",
+    "weiboLabel": "微博·悬吧电影大金刚",
+    "resourceSources": [
+      "微博·悬吧电影大金刚"
+    ],
+    "summaryEn": "Merry Christmas is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-lib-c01dca3b-first-resource",
+    "filmId": "movie-lib-c01dca3b",
+    "publishedAt": "2026-12-24T19:35:17+08:00",
+    "sourcePublishedAt": "2026-12-24T19:35:17+08:00",
+    "date": "2026-12-24",
+    "kind": "release",
+    "summary": "《缠结》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rxsg1pxmc",
+    "weiboUrl": "https://m.weibo.cn/detail/Rxsg1pxmc",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万"
+    ],
+    "summaryEn": "Tangles is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-36575610-first-resource",
+    "filmId": "movie-douban-36575610",
+    "publishedAt": "2026-12-24T14:40:53+08:00",
+    "sourcePublishedAt": "2026-12-24T14:40:53+08:00",
+    "date": "2026-12-24",
+    "kind": "release",
+    "summary": "《未知》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxqkwuWY0",
+    "weiboUrl": "https://m.weibo.cn/detail/RxqkwuWY0",
+    "weiboLabel": "微博·OtisMilburn_",
+    "resourceSources": [
+      "微博·OtisMilburn_",
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "L'Inconnue is now streaming."
   }
 ]

@@ -2552,6 +2552,127 @@
       ],
       "poster": "/posters/the-idea-of-you.jpg",
       "synopsisEn": "40-year-old single mom Solène begins an unexpected romance with 24-year-old Hayes Campbell, the lead singer of August Moon, the hottest boy band on the planet. As they begin a whirlwind romance, it isn't long before Hayes' superstar status poses unavoidable challenges to their relationship, and Solène soon discovers that life in the glare of his spotlight might be more than she bargained for."
+    },
+    {
+      "id": "faceless",
+      "title": "Faceless",
+      "titleEn": "Faceless",
+      "year": 2027,
+      "synopsis": "",
+      "directors": [
+        "Fabio Guaglione"
+      ],
+      "cast": [
+        "Edoardo Leo",
+        "Anita Leo",
+        "Fortunato Cerlino",
+        "Mauro Aversano",
+        "Lucia Ceracchi"
+      ],
+      "genres": [],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-25T09:59:25+08:00",
+          "platform": "netflix",
+          "date": "2027-01-06",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/81906584",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/faceless.jpg"
+    },
+    {
+      "id": "you-deserve-each-other",
+      "title": "You Deserve Each Other",
+      "titleEn": "You Deserve Each Other",
+      "year": 2027,
+      "synopsis": "",
+      "directors": [
+        "Marc Silverstein",
+        "Abby Kohn"
+      ],
+      "cast": [
+        "Penn Badgley",
+        "Meghann Fahy",
+        "Justin Long",
+        "Natalie Morales",
+        "Ana Gasteyer",
+        "Hope Davis",
+        "Kyle MacLachlan"
+      ],
+      "genres": [],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-25T09:59:26+08:00",
+          "platform": "prime",
+          "date": "2027-01-06",
+          "status": "announced",
+          "region": "美国",
+          "note": "Prime Video 美国区定档，以平台官方为准",
+          "source": "https://www.movieofthenight.com/",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/you-deserve-each-other.jpg"
+    },
+    {
+      "id": "the-stranger-in-my-bed",
+      "title": "The Stranger in My Bed",
+      "titleEn": "The Stranger in My Bed",
+      "year": 2027,
+      "synopsis": "",
+      "directors": [
+        "Esmir Filho"
+      ],
+      "cast": [
+        "Paolla Oliveira",
+        "Bella Campos",
+        "Emílio Dantas",
+        "Kelner Macêdo",
+        "Vera Fischer",
+        "Paulo Betti"
+      ],
+      "genres": [],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-25T09:59:28+08:00",
+          "platform": "netflix",
+          "date": "2027-01-20",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix 美国区定档，以平台官方为准",
+          "source": "https://www.netflix.com/title/81974256",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/the-stranger-in-my-bed.jpg"
     }
   ],
   "ceremonies": []

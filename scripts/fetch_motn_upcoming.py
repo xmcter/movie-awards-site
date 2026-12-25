@@ -242,6 +242,7 @@ MANUAL_REJECT_IDS = {
     "frankenstein": "duplicate title variant: Netflix 2027-01-01 is Frankenstein: The Reborn Cut, already in wts catalog (2026-12-17)",
     "o-m-operation-mole": "duplicate title variant of o-m-operation-mole-udhiram-the-blood-wood already in won catalog (2026-12-17)",
     "aakasamlo-oka-tara": "duplicate title variant of aakasam-lo-oka-tara already in won catalog, same Netflix 2026-12-24 date (2026-12-21)",
+    "mat-franco-magic-reinvented": "magic stage special, not a feature film (2026-12-25)",
 }
 
 

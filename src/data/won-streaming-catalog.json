@@ -2589,13 +2589,26 @@
     },
     {
       "id": "mission-cross-2",
-      "title": "Mission: Cross 2",
+      "title": "跨界任务2",
       "titleEn": "Mission: Cross 2",
       "year": 2026,
-      "synopsis": "",
-      "directors": [],
-      "cast": [],
-      "genres": [],
+      "synopsis": "曾是特工的家庭主夫江武（黄政民 饰）被卷入危险的任务，同样牵连其中的刑警妻子美善（廉晶雅 饰）却浑然不知他的过去，婚姻这下受到了终极考验。",
+      "directors": [
+        "李明勋"
+      ],
+      "cast": [
+        "黄政民",
+        "廉晶雅",
+        "全慧珍",
+        "郑满植",
+        "金柱宪",
+        "车来亨",
+        "李家晴"
+      ],
+      "genres": [
+        "喜剧",
+        "动作"
+      ],
       "country": [
         "美国"
       ],
@@ -2615,11 +2628,8 @@
           "sourceLabel": "Netflix上新日历"
         }
       ],
-      "copyPending": [
-        "title",
-        "synopsis"
-      ],
-      "poster": "/posters/mission-cross-2.jpg"
+      "poster": "/posters/mission-cross-2.jpg",
+      "synopsisEn": "Househusband Jiang Wu, once a secret agent, is pulled into a dangerous mission that also ensnares his detective wife Meishan, who knows nothing of his past — putting their marriage to the ultimate test."
     },
     {
       "id": "chelot",

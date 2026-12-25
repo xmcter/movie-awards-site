@@ -1373,18 +1373,19 @@
   {
     "id": "movie-peek-movie-douban-37487816-first-resource",
     "filmId": "movie-douban-37487816",
-    "publishedAt": "2026-12-01T21:06:57+08:00",
-    "sourcePublishedAt": "2026-12-01T21:06:57+08:00",
-    "date": "2026-12-01",
+    "publishedAt": "2026-12-25T16:07:50+08:00",
+    "sourcePublishedAt": "2026-12-25T16:07:50+08:00",
+    "date": "2026-12-25",
     "kind": "release",
     "summary": "《故土》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RtY1OhfXy",
-    "weiboUrl": "https://m.weibo.cn/detail/RtY1OhfXy",
-    "weiboLabel": "微博·OtisMilburn_",
+    "source": "https://m.weibo.cn/detail/RxAkjqR0A",
+    "weiboUrl": "https://m.weibo.cn/detail/RxAkjqR0A",
+    "weiboLabel": "微博·华坚冯力士v",
     "summaryEn": "Fatherland is now available.",
     "resourceSources": [
+      "微博·华坚冯力士v",
       "微博·OtisMilburn_",
       "微博·不爱吃饭的大马猴"
     ]
@@ -15342,5 +15343,61 @@
       "微博·不爱吃饭的大马猴"
     ],
     "summaryEn": "L'Inconnue is now streaming."
+  },
+  {
+    "id": "movie-peek-mission-cross-2-first-resource",
+    "filmId": "mission-cross-2",
+    "publishedAt": "2026-12-25T19:20:28+08:00",
+    "sourcePublishedAt": "2026-12-25T19:20:28+08:00",
+    "date": "2026-12-25",
+    "kind": "release",
+    "summary": "《跨界任务2》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxBAvkMJE",
+    "weiboUrl": "https://m.weibo.cn/detail/RxBAvkMJE",
+    "weiboLabel": "微博·爱看剧的小马达",
+    "resourceSources": [
+      "微博·爱看剧的小马达"
+    ],
+    "summaryEn": "Mission: Cross 2 is now streaming."
+  },
+  {
+    "id": "movie-peek-movie-douban-36809919-first-resource",
+    "filmId": "movie-douban-36809919",
+    "publishedAt": "2026-12-25T19:02:53+08:00",
+    "sourcePublishedAt": "2026-12-25T19:02:53+08:00",
+    "date": "2026-12-25",
+    "kind": "release",
+    "summary": "《无名火之歃血同盟》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxBtnix7f",
+    "weiboUrl": "https://m.weibo.cn/detail/RxBtnix7f",
+    "weiboLabel": "微博·爱看剧的小马达",
+    "resourceSources": [
+      "微博·爱看剧的小马达"
+    ],
+    "summaryEn": "《无名火之歃血同盟》 is now streaming."
+  },
+  {
+    "id": "movie-peek-minotaur-first-resource",
+    "filmId": "minotaur",
+    "publishedAt": "2026-12-25T12:55:07+08:00",
+    "sourcePublishedAt": "2026-12-25T12:55:07+08:00",
+    "date": "2026-12-25",
+    "kind": "release",
+    "summary": "《米诺陶》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rxz45ylZn",
+    "weiboUrl": "https://m.weibo.cn/detail/Rxz45ylZn",
+    "weiboLabel": "微博·找片大师伊万",
+    "resourceSources": [
+      "微博·找片大师伊万",
+      "微博·守望电影",
+      "微博·OtisMilburn_"
+    ],
+    "summaryEn": "Minotaur is now streaming."
   }
 ]

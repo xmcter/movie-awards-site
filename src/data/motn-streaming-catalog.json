@@ -2673,6 +2673,47 @@
         "synopsis"
       ],
       "poster": "/posters/the-stranger-in-my-bed.jpg"
+    },
+    {
+      "id": "painter",
+      "title": "Painter",
+      "titleEn": "Painter",
+      "year": 2027,
+      "synopsis": "",
+      "directors": [
+        "Garrett Warren"
+      ],
+      "cast": [
+        "Amber Midthunder",
+        "Walton Goggins",
+        "Claes Bang",
+        "Florian Munteanu",
+        "Daniel Bernhardt",
+        "Ving Rhames",
+        "Matthew Needham"
+      ],
+      "genres": [],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-25T21:58:51+08:00",
+          "platform": "disney-plus",
+          "date": "2027-01-15",
+          "status": "announced",
+          "region": "美国",
+          "note": "Disney+ 美国区定档，以平台官方为准",
+          "source": "https://www.disneyplus.com/browse/entity-fd27d1a0-04ca-4744-a07b-0a1a70b8e932",
+          "sourceLabel": "片夜定档"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/painter.jpg"
     }
   ],
   "ceremonies": []

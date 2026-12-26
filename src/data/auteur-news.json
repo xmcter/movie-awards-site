@@ -1373,21 +1373,21 @@
   {
     "id": "movie-peek-movie-douban-37487816-first-resource",
     "filmId": "movie-douban-37487816",
-    "publishedAt": "2026-12-25T16:07:50+08:00",
-    "sourcePublishedAt": "2026-12-25T16:07:50+08:00",
-    "date": "2026-12-25",
+    "publishedAt": "2026-12-26T15:18:01+08:00",
+    "sourcePublishedAt": "2026-12-26T15:18:01+08:00",
+    "date": "2026-12-26",
     "kind": "release",
     "summary": "《故土》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RxAkjqR0A",
-    "weiboUrl": "https://m.weibo.cn/detail/RxAkjqR0A",
-    "weiboLabel": "微博·华坚冯力士v",
+    "source": "https://m.weibo.cn/detail/RxJqAs8yL",
+    "weiboUrl": "https://m.weibo.cn/detail/RxJqAs8yL",
+    "weiboLabel": "微博·找片大师伊万",
     "summaryEn": "Fatherland is now available.",
     "resourceSources": [
+      "微博·找片大师伊万",
       "微博·华坚冯力士v",
-      "微博·OtisMilburn_",
-      "微博·不爱吃饭的大马猴"
+      "微博·OtisMilburn_"
     ]
   },
   {
@@ -15399,5 +15399,95 @@
       "微博·OtisMilburn_"
     ],
     "summaryEn": "Minotaur is now streaming."
+  },
+  {
+    "id": "movie-peek-ghost-soldier-first-resource",
+    "filmId": "ghost-soldier",
+    "publishedAt": "2026-12-26T17:30:00+08:00",
+    "sourcePublishedAt": "2026-12-26T17:30:00+08:00",
+    "date": "2026-12-26",
+    "kind": "release",
+    "summary": "《鬼影战士》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxKiaeFhy",
+    "weiboUrl": "https://m.weibo.cn/detail/RxKiaeFhy",
+    "weiboLabel": "微博·爱看剧的小马达",
+    "resourceSources": [
+      "微博·爱看剧的小马达"
+    ],
+    "summaryEn": "Ghost Soldier is now available."
+  },
+  {
+    "id": "movie-peek-focker-in-law-first-resource",
+    "filmId": "focker-in-law",
+    "publishedAt": "2026-12-26T17:01:37+08:00",
+    "sourcePublishedAt": "2026-12-26T17:01:37+08:00",
+    "date": "2026-12-26",
+    "kind": "release",
+    "summary": "《拜见岳父大人4》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxK6DF9YY",
+    "weiboUrl": "https://m.weibo.cn/detail/RxK6DF9YY",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "Focker-in-Law is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-1295273-first-resource",
+    "filmId": "movie-douban-1295273",
+    "publishedAt": "2026-12-26T15:41:33+08:00",
+    "sourcePublishedAt": "2026-12-26T15:41:33+08:00",
+    "date": "2026-12-26",
+    "kind": "release",
+    "summary": "《笑拳怪招》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxJA94RyH",
+    "weiboUrl": "https://m.weibo.cn/detail/RxJA94RyH",
+    "weiboLabel": "微博·便民影音馆",
+    "resourceSources": [
+      "微博·便民影音馆"
+    ],
+    "summaryEn": "The Fearless Hyena is now available."
+  },
+  {
+    "id": "movie-peek-mr-nelson-first-resource",
+    "filmId": "mr-nelson",
+    "publishedAt": "2026-12-26T09:32:25+08:00",
+    "sourcePublishedAt": "2026-12-26T09:32:25+08:00",
+    "date": "2026-12-26",
+    "kind": "release",
+    "summary": "《尼尔森先生，你杀人了吗？》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxHajkFIS",
+    "weiboUrl": "https://m.weibo.cn/detail/RxHajkFIS",
+    "weiboLabel": "微博·不爱吃饭的大马猴",
+    "resourceSources": [
+      "微博·不爱吃饭的大马猴"
+    ],
+    "summaryEn": "Mr. Nelson, Did You Kill People? is now available."
+  },
+  {
+    "id": "movie-peek-movie-douban-36628532-first-resource",
+    "filmId": "movie-douban-36628532",
+    "publishedAt": "2026-12-26T06:31:41+08:00",
+    "sourcePublishedAt": "2026-12-26T06:31:41+08:00",
+    "date": "2026-12-26",
+    "kind": "release",
+    "summary": "《失踪者之夜》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxFYXpy7e",
+    "weiboUrl": "https://m.weibo.cn/detail/RxFYXpy7e",
+    "weiboLabel": "微博·悬吧电影大金刚",
+    "resourceSources": [
+      "微博·悬吧电影大金刚"
+    ],
+    "summaryEn": "Night of the Missing is now available."
   }
 ]

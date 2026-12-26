@@ -17259,6 +17259,81 @@
       "year": 2026,
       "poster": "/posters/movie-douban-36809919.jpg",
       "synopsisEn": "Bodyguard Xu Shilong is ordered by his boss, Mr. De, to track down his long-missing lover, only to discover she is hiding an unspeakable secret. Hunted relentlessly by a mysterious assailant, the bodyguard and the killer are forced to join forces against an unknown threat as the powers behind the scenes emerge."
+    },
+    {
+      "id": "movie-douban-1295273",
+      "title": "笑拳怪招",
+      "titleEn": "The Fearless Hyena",
+      "synopsis": "清朝时，由岳飞创立的形意门一派勇于抗清，朝廷鹰犬任天化（任世官 饰）武功高强，四处搜寻形意门高手陈鹏飞（田俊 饰）。僻静的青龙镇上，隐姓埋名的陈鹏飞和孙子陈兴龙（成龙 饰）每日辛勤练功，陈鹏飞为了避免暴露身份严令兴龙惹是生非。这日，兴龙上街赌钱显露身手拆穿庄家骗局，当地富户随即邀请兴龙到自己的武馆中担任教头。兴龙将武馆改名为形意门，又隐藏幕后替馆主料理各方挑战者。青龙镇的形意门名声渐起，将任天化引来，懵然不知的兴龙将任天化一行引到家中，任天化将陈鹏飞杀害。幸有陈鹏飞好友八脚麒麟及时赶到，兴龙才免于一死，自此兴龙跟随八脚麒麟苦练武功，矢志为爷爷复仇……",
+      "synopsisEn": "In Qing-dynasty China, the Xingyi school founded by Yue Fei dares to resist the Qing, while imperial enforcer Ren Tianhua (Yam Sai-kwoon) hunts down its masters, including Chen Pengfei (James Tien). In the quiet town of Qinglong, Chen lives under an assumed name with his grandson Chen Xinglong (Jackie Chan), training daily and forbidding the boy from causing trouble lest their identity be exposed. When Xinglong shows off his skills at a gambling stall and exposes the dealer's cheating, a local wealthy man hires him as a martial-arts instructor. Xinglong renames the school Xingyi, stays behind the scenes, and deals with challengers on the owner's behalf. The school's growing fame draws Ren Tianhua to town; the unwitting Xinglong leads Ren's party to his home, and Ren kills Chen Pengfei. Saved by his grandfather's friend Eight-Legged Qilin, Xinglong trains hard under him, vowing to avenge his grandfather.",
+      "directors": [
+        "成龙"
+      ],
+      "cast": [
+        "成龙",
+        "田俊",
+        "李昆",
+        "石天",
+        "任世官",
+        "程天赐",
+        "韩鹰",
+        "金世玉",
+        "万里鹏",
+        "朱少华",
+        "江志平",
+        "徐沅",
+        "陈慧楼",
+        "马场",
+        "王耀",
+        "王圻生",
+        "何兴南"
+      ],
+      "genres": [
+        "喜剧",
+        "动作"
+      ],
+      "country": [
+        "中国香港",
+        "韩国"
+      ],
+      "streaming": [],
+      "year": 1979,
+      "poster": "/posters/movie-douban-1295273.jpg",
+      "runtime": 97
+    },
+    {
+      "id": "movie-douban-36628532",
+      "title": "失踪者之夜",
+      "titleEn": "Night of the Missing",
+      "synopsis": "一个暴风雨的夜晚，小镇警署里只有一个清洁工在打扫，一个神秘的女人突然进来声称要找女警长哈德森。。。",
+      "synopsisEn": "On a stormy night, only a janitor is cleaning the small-town sheriff's station when a mysterious woman suddenly walks in, saying she is looking for Sheriff Hudson...",
+      "directors": [
+        "小塞缪尔·冈萨雷斯",
+        "马修·赫什"
+      ],
+      "cast": [
+        "梅雷迪思·托马斯",
+        "吉尔·奥布雷",
+        "吉吉·古斯汀",
+        "比尔·莫斯利",
+        "Sheila Ball",
+        "莫里亚·布恩",
+        "Philip Estrin",
+        "珍娜·凯内尔",
+        "Joseph JoJo Martinez",
+        "贾斯汀·迈尔斯",
+        "斯蒂芬·斯特里克兰"
+      ],
+      "genres": [
+        "恐怖"
+      ],
+      "country": [
+        "美国"
+      ],
+      "streaming": [],
+      "year": 2023,
+      "poster": "/posters/movie-douban-36628532.jpg",
+      "runtime": 73
     }
   ],
   "ceremonies": []

@@ -15403,17 +15403,18 @@
   {
     "id": "movie-peek-ghost-soldier-first-resource",
     "filmId": "ghost-soldier",
-    "publishedAt": "2026-12-26T17:30:00+08:00",
-    "sourcePublishedAt": "2026-12-26T17:30:00+08:00",
-    "date": "2026-12-26",
+    "publishedAt": "2026-12-27T13:50:37+08:00",
+    "sourcePublishedAt": "2026-12-27T13:50:37+08:00",
+    "date": "2026-12-27",
     "kind": "release",
     "summary": "《鬼影战士》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RxKiaeFhy",
-    "weiboUrl": "https://m.weibo.cn/detail/RxKiaeFhy",
-    "weiboLabel": "微博·爱看剧的小马达",
+    "source": "https://m.weibo.cn/detail/RxShC3ZCB",
+    "weiboUrl": "https://m.weibo.cn/detail/RxShC3ZCB",
+    "weiboLabel": "微博·华坚冯力士v",
     "resourceSources": [
+      "微博·华坚冯力士v",
       "微博·爱看剧的小马达"
     ],
     "summaryEn": "Ghost Soldier is now available."

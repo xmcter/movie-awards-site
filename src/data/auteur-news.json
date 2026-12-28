@@ -1896,22 +1896,22 @@
   {
     "id": "movie-peek-digger-first-resource",
     "filmId": "digger",
-    "publishedAt": "2026-12-28T08:19:08+08:00",
-    "sourcePublishedAt": "2026-12-28T08:19:08+08:00",
+    "publishedAt": "2026-12-28T10:47:06+08:00",
+    "sourcePublishedAt": "2026-12-28T10:47:06+08:00",
     "date": "2026-12-28",
     "kind": "release",
     "summary": "《挖掘者》已上线",
     "detail": "",
     "sourceLabel": "片库·微博",
-    "source": "https://m.weibo.cn/detail/RxZxyxKd1",
-    "weiboUrl": "https://m.weibo.cn/detail/RxZxyxKd1",
-    "weiboLabel": "微博·找片大师伊万",
+    "source": "https://m.weibo.cn/detail/Ry0vCgTGS",
+    "weiboUrl": "https://m.weibo.cn/detail/Ry0vCgTGS",
+    "weiboLabel": "微博·OtisMilburn_",
     "summaryEn": "Digger is now available",
     "resourceSources": [
-      "微博·找片大师伊万",
       "微博·OtisMilburn_",
-      "微博·华坚冯力士v",
-      "微博·不爱吃饭的大马猴"
+      "微博·不爱吃饭的大马猴",
+      "微博·找片大师伊万",
+      "微博·华坚冯力士v"
     ]
   },
   {
@@ -15491,5 +15491,23 @@
       "微博·悬吧电影大金刚"
     ],
     "summaryEn": "Night of the Missing is now available."
+  },
+  {
+    "id": "movie-peek-the-uprising-first-resource",
+    "filmId": "the-uprising",
+    "publishedAt": "2026-12-28T17:09:23+08:00",
+    "sourcePublishedAt": "2026-12-28T17:09:23+08:00",
+    "date": "2026-12-28",
+    "kind": "release",
+    "summary": "《起义》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Ry30N2zTw",
+    "weiboUrl": "https://m.weibo.cn/detail/Ry30N2zTw",
+    "weiboLabel": "微博·华坚冯力士v",
+    "summaryEn": "The Uprising is now available",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ]
   }
 ]

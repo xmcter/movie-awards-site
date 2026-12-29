@@ -17399,6 +17399,49 @@
       "poster": "/posters/movie-douban-36899714.jpg",
       "runtime": 193,
       "titleEn": "Ramayana: Rise of a Legend"
+    },
+    {
+      "id": "movie-douban-37455042",
+      "title": "我们是伯利恒",
+      "titleEn": "Belén",
+      "synopsis": "2014年，阿根廷图库曼省；一名年轻女性因剧烈腹痛入院，当时她并不知道自己已有身孕。醒来时，她发现自己被手铐铐在轮床上，周围全是警察。她被指控自行堕胎，在拘留两年后，因加重杀人罪被判处八年监禁。 图库曼省的一位女律师将为她的自由而战，数千名女性与众多组织纷纷声援，她们团结起来，试图改变历史的走向。",
+      "synopsisEn": "In 2014, in Argentina's Tucumán province, a young woman is rushed to hospital with severe abdominal pain, unaware she is pregnant. She wakes up handcuffed to a gurney, surrounded by police, accused of inducing her own abortion. After two years in detention she is sentenced to eight years for aggravated homicide. A Tucumán lawyer fights for her freedom as thousands of women and organizations rally behind her, uniting to change the course of history.",
+      "directors": [
+        "多洛蕾斯·方齐"
+      ],
+      "cast": [
+        "多洛蕾斯·方齐",
+        "卡米拉·普拉阿特",
+        "劳拉·帕雷德斯",
+        "朱丽叶塔·卡迪纳利",
+        "塞尔吉奥·普里纳",
+        "路易斯·马辛",
+        "凯撒·特龙科索",
+        "Lili Juarez",
+        "Ruth Plaate",
+        "盖娅·加里波第",
+        "Susi Andersen",
+        "Eugenia Blanc",
+        "Daniel Cabot",
+        "Camila Caram",
+        "Aquiles Casabella",
+        "Edgardo Castro",
+        "Tamara Dawidowicz",
+        "Pilar Mestre Del Bono",
+        "Fabio Di Tomaso",
+        "Sofía Diambra"
+      ],
+      "genres": [
+        "剧情",
+        "犯罪"
+      ],
+      "country": [
+        "阿根廷"
+      ],
+      "streaming": [],
+      "year": 2025,
+      "poster": "/posters/movie-douban-37455042.jpg",
+      "runtime": 105
     }
   ],
   "ceremonies": []

@@ -17334,6 +17334,71 @@
       "year": 2023,
       "poster": "/posters/movie-douban-36628532.jpg",
       "runtime": 73
+    },
+    {
+      "id": "movie-douban-36733269",
+      "title": "暴雪",
+      "synopsis": "一座位于偏远山区的车站，任职多年的站长甲洙（金伦奭 饰），原本只要完成最后一天工作，将职务交接给新任站务员，就能正式告别工作岗位，迎接退休生活。然而，一场突如其来的暴雪，却彻底打乱了所有安排。交通全面受阻，接班人迟迟未能抵达，整座车站也逐渐陷入与外界隔绝的孤立处境。直到隔天，自称 是新任站务员的玄宅（具教焕 饰）终于现身，没想到在两人进行职务交接之际，竟意外在铁路隧道内发现一具来路不明的尸体。面对这起离奇命案，玄宅主动提出应该立即报警，然而，随着调查逐渐展开，他的真实身份与来到车站的真正目的，却开始令人起疑……究竟玄宅是真正的杀人凶手，还是被刻意推上台面的代罪羔羊？当暴雪封锁所有退路，隐藏在这座孤立车站里的惊人真相，也将逐步浮出水面……",
+      "synopsisEn": "At a remote mountain station, longtime stationmaster Gapsu (Kim Yoon-seok) has only one final day of work left before handing over to his replacement and retiring. A sudden blizzard upends everything: transport is cut off, the new station attendant is nowhere to be seen, and the station is gradually sealed off from the outside world. The next day, a man calling himself the new attendant, Hyeontaek (Koo Kyo-hwan), finally appears — but during the handover, the two discover an unidentified body in the railway tunnel. Hyeontaek insists they call the police at once, yet as the investigation unfolds, his true identity and his real reason for coming to the station begin to look suspicious. Is he the real killer, or a scapegoat set up to take the fall? With the blizzard cutting off every escape route, the shocking truth hidden inside the isolated station slowly comes to light.",
+      "directors": [
+        "洪宜廷",
+        "朴善宇"
+      ],
+      "cast": [
+        "金伦奭",
+        "具教焕",
+        "卢允瑞"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚"
+      ],
+      "country": [
+        "韩国"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-36733269.jpg",
+      "runtime": 88
+    },
+    {
+      "id": "movie-douban-36899714",
+      "title": "罗摩衍那：传奇崛起",
+      "synopsis": "魔王罗波那作恶多端，欲用武力一统三界。毗湿奴神化身罗摩降临凡尘，担起守护众生的重任。十四年流放间罗摩降妖除魔，一步步激怒了罗波那。当妻子悉多被掳走，彻底点燃了罗摩心中的战意！当复仇之主遇上守护之神，横跨三界的神魔宿命大战一触即发！",
+      "synopsisEn": "The demon king Ravana, bent on ruling the three worlds by force, spreads evil across the land. Vishnu descends to earth as Rama to shoulder the duty of protecting all beings. During fourteen years of exile, Rama slays demons and monsters, provoking Ravana step by step. When his wife Sita is abducted, Rama's will to fight is fully ignited. As the lord of vengeance meets the god of protection, a fated battle between gods and demons across the three worlds is about to erupt.",
+      "directors": [
+        "涅提·蒂瓦里"
+      ],
+      "cast": [
+        "兰比尔·卡普尔",
+        "亚什",
+        "赛·帕拉维",
+        "拉维·杜贝",
+        "桑尼·戴尔",
+        "卡加·艾嘉",
+        "阿伦·戈维尔",
+        "英迪拉·克里希南",
+        "拉腊·杜塔",
+        "拉库尔·普雷特·辛格",
+        "谢巴·查达",
+        "阿米达普·巴强",
+        "萨蒂扬·查图尔维迪",
+        "坎昌·切坦",
+        "帕明德·查达"
+      ],
+      "genres": [
+        "剧情",
+        "动作",
+        "奇幻"
+      ],
+      "country": [
+        "印度"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-36899714.jpg",
+      "runtime": 193,
+      "titleEn": "Ramayana: Rise of a Legend"
     }
   ],
   "ceremonies": []

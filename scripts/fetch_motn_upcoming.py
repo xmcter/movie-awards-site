@@ -243,6 +243,7 @@ MANUAL_REJECT_IDS = {
     "o-m-operation-mole": "duplicate title variant of o-m-operation-mole-udhiram-the-blood-wood already in won catalog (2026-12-17)",
     "aakasamlo-oka-tara": "duplicate title variant of aakasam-lo-oka-tara already in won catalog, same Netflix 2026-12-24 date (2026-12-21)",
     "mat-franco-magic-reinvented": "magic stage special, not a feature film (2026-12-25)",
+    "nfl-netflix-gameday-christmas-packers-vs-bears": "live sports event (NFL game), not a film (2026-12-29)",
 }
 
 

@@ -15509,5 +15509,41 @@
     "resourceSources": [
       "微博·华坚冯力士v"
     ]
+  },
+  {
+    "id": "movie-peek-movie-douban-36733269-first-resource",
+    "filmId": "movie-douban-36733269",
+    "publishedAt": "2026-12-28T22:49:47+08:00",
+    "sourcePublishedAt": "2026-12-28T22:49:47+08:00",
+    "date": "2026-12-28",
+    "kind": "release",
+    "summary": "《暴雪》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Ry5eXcuJf",
+    "weiboUrl": "https://m.weibo.cn/detail/Ry5eXcuJf",
+    "weiboLabel": "微博·爱看剧的小马达",
+    "summaryEn": "Blizzard is now available.",
+    "resourceSources": [
+      "微博·丶眼泪君"
+    ]
+  },
+  {
+    "id": "movie-peek-movie-douban-36899714-first-resource",
+    "filmId": "movie-douban-36899714",
+    "publishedAt": "2026-12-27T22:06:13+08:00",
+    "sourcePublishedAt": "2026-12-27T22:06:13+08:00",
+    "date": "2026-12-27",
+    "kind": "release",
+    "summary": "《罗摩衍那：传奇崛起》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RxVwMdQG9",
+    "weiboUrl": "https://m.weibo.cn/detail/RxVwMdQG9",
+    "weiboLabel": "微博·好雨时节gly",
+    "summaryEn": "Ramayana: Rise of a Legend is now available.",
+    "resourceSources": [
+      "微博·好雨时节gly"
+    ]
   }
 ]

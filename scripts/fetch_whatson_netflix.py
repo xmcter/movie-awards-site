@@ -109,6 +109,7 @@ MANUAL_REJECT_IDS = {
     "hey-say-jump-live-tour-2024-2025-h": "concert tour recording, not a film (2026-12-15)",
     "travis-japan-concert-tour-2026-s-travelers": "concert tour recording, not a film (2026-12-20)",
     "prahaar-the-nikam-story": "duplicate of MotN entry prahaar-the-untold-story-of-ujjwal-nikam (same Netflix title 83075035, same date 2026-12-10); keep the MotN entry with full metadata (2026-12-09)",
+    "nfl-netflix-gameday": "live sports event (NFL game), not a film (2026-12-29)",
 }
 ROUNDUP_RE = re.compile(
     r"(?i)\b(what'?s coming|first look|this week|guide to|slate|round[- ]?up|"

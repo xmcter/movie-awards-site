@@ -1352,6 +1352,16 @@
           "source": "https://whentostream.com/your-mother-your-mother-your-mother-gets-mgm-streaming-premiere-date/",
           "sourceLabel": "定档追踪",
           "publishedAt": "2026-11-14T10:03:00+08:00"
+        },
+        {
+          "platform": "prime",
+          "date": "2026-12-30",
+          "status": "announced",
+          "region": "美国",
+          "note": "Prime Video · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/your-mother-your-mother-your-mother-gets-prime-video-streaming-premiere-date/",
+          "source": "https://whentostream.com/your-mother-your-mother-your-mother-gets-prime-video-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-30T09:58:00+08:00"
         }
       ],
       "poster": "/posters/your-mother-your-mother-your-mother.jpg",
@@ -2956,6 +2966,72 @@
           "source": "https://whentostream.com/dark-comedy-the-fox-gets-digital-streaming-release-date/",
           "sourceLabel": "定档追踪",
           "publishedAt": "2026-12-28T09:58:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "romy-and-michele-2",
+      "title": "罗米与米歇尔2",
+      "titleEn": "Romy and Michele 2",
+      "year": 2027,
+      "synopsis": "Romy and Michele 2。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Tim Federle"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1c1917",
+        "#44403c"
+      ],
+      "streaming": [
+        {
+          "platform": "hulu",
+          "date": "2027-04-08",
+          "status": "announced",
+          "region": "美国",
+          "note": "Hulu · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/comedy-sequel-romy-and-michele-2-sets-hulu-streaming-premiere-date/",
+          "source": "https://whentostream.com/comedy-sequel-romy-and-michele-2-sets-hulu-streaming-premiere-date/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-30T09:58:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "greyhound-2",
+      "title": "灰猎犬2",
+      "titleEn": "Greyhound 2",
+      "year": 2027,
+      "synopsis": "Greyhound 2。流媒体定档来自 When To Stream（美国区）。",
+      "directors": [
+        "Aaron Schneider"
+      ],
+      "cast": [],
+      "genres": [
+        "剧情"
+      ],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#1e293b",
+        "#0f172a"
+      ],
+      "streaming": [
+        {
+          "platform": "apple-tv",
+          "date": "2027-05-28",
+          "status": "announced",
+          "region": "美国",
+          "note": "Apple TV+ · 地区：美国（When To Stream；须以平台官方为准） · 来源 https://whentostream.com/apple-unveils-first-look-images-sets-streaming-premiere-date-for-tom-hanks-world-war-ii-sequel-greyhound-2/",
+          "source": "https://whentostream.com/apple-unveils-first-look-images-sets-streaming-premiere-date-for-tom-hanks-world-war-ii-sequel-greyhound-2/",
+          "sourceLabel": "定档追踪",
+          "publishedAt": "2026-12-30T09:58:00+08:00"
         }
       ]
     }

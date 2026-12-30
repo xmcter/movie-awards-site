@@ -15565,5 +15565,23 @@
     "resourceSources": [
       "微博·守望电影"
     ]
+  },
+  {
+    "id": "movie-peek-movie-douban-38574029-first-resource",
+    "filmId": "movie-douban-38574029",
+    "publishedAt": "2026-12-30T17:30:14+08:00",
+    "sourcePublishedAt": "2026-12-30T17:30:14+08:00",
+    "date": "2026-12-30",
+    "kind": "release",
+    "summary": "《无间特警 CHELOT》已上线",
+    "summaryEn": "Chelot is now available.",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/Rym0f5xAu",
+    "weiboUrl": "https://m.weibo.cn/detail/Rym0f5xAu",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ]
   }
 ]

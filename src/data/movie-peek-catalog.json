@@ -17442,6 +17442,36 @@
       "year": 2025,
       "poster": "/posters/movie-douban-37455042.jpg",
       "runtime": 105
+    },
+    {
+      "id": "movie-douban-38574029",
+      "title": "无间特警 CHELOT",
+      "titleEn": "Chelot",
+      "synopsis": "故事讲述了哈基姆的故事，他是一名特种行动警察，为了摆脱经济困境并拯救家人，被迫成为犯罪集团的线人。这一不顾一切的举动使他本人以及他的亲人陷入了危险之中。",
+      "synopsisEn": "Hakim, a special operations police officer, is forced to become an informant for a crime syndicate to escape financial hardship and save his family — a desperate move that puts both him and his loved ones in danger.",
+      "directors": [
+        "郑建国"
+      ],
+      "cast": [
+        "Shukri Yahaya",
+        "贝托·库西亚伊",
+        "阿赞·拉尼",
+        "莎黑兹·萨姆",
+        "Nadhir Nasar",
+        "Alicia Amin",
+        "Hannah Delisha"
+      ],
+      "genres": [
+        "动作",
+        "惊悚",
+        "犯罪"
+      ],
+      "country": [
+        "马来西亚"
+      ],
+      "streaming": [],
+      "year": 2026,
+      "poster": "/posters/movie-douban-38574029.jpg"
     }
   ],
   "ceremonies": []

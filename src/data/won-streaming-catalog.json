@@ -3159,6 +3159,74 @@
         "synopsis"
       ],
       "poster": "/posters/alias-rukmini.jpg"
+    },
+    {
+      "id": "strings-that-bind",
+      "title": "Strings That Bind",
+      "titleEn": "Strings That Bind",
+      "year": 2027,
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-31T21:59:28+08:00",
+          "platform": "netflix",
+          "date": "2027-01-14",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/strings-that-bind.jpg"
+    },
+    {
+      "id": "sonic-the-hedgehog-3",
+      "title": "Sonic the Hedgehog 3",
+      "titleEn": "Sonic the Hedgehog 3",
+      "year": 2024,
+      "synopsis": "",
+      "directors": [],
+      "cast": [],
+      "genres": [],
+      "country": [
+        "美国"
+      ],
+      "posterColors": [
+        "#0f172a",
+        "#1e3a5f"
+      ],
+      "streaming": [
+        {
+          "publishedAt": "2026-12-31T21:59:29+08:00",
+          "platform": "netflix",
+          "date": "2027-01-18",
+          "status": "announced",
+          "region": "美国",
+          "note": "Netflix · 地区：美国（What's on Netflix；须以平台官方为准） · 来源 https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "source": "https://www.whats-on-netflix.com/coming-soon/calendar/",
+          "sourceLabel": "Netflix上新日历"
+        }
+      ],
+      "copyPending": [
+        "title",
+        "synopsis"
+      ],
+      "poster": "/posters/sonic-the-hedgehog-3.jpg"
     }
   ],
   "ceremonies": []

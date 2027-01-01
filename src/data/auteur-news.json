@@ -15583,5 +15583,23 @@
     "resourceSources": [
       "微博·华坚冯力士v"
     ]
+  },
+  {
+    "id": "movie-peek-movie-douban-37518575-first-resource",
+    "filmId": "movie-douban-37518575",
+    "publishedAt": "2027-01-01T14:51:12+08:00",
+    "sourcePublishedAt": "2027-01-01T14:51:12+08:00",
+    "date": "2027-01-01",
+    "kind": "release",
+    "summary": "《你最后留下的歌》已上线",
+    "detail": "",
+    "sourceLabel": "片库·微博",
+    "source": "https://m.weibo.cn/detail/RyDOGquYB",
+    "weiboUrl": "https://m.weibo.cn/detail/RyDOGquYB",
+    "weiboLabel": "微博·华坚冯力士v",
+    "resourceSources": [
+      "微博·华坚冯力士v"
+    ],
+    "summaryEn": "《你最后留下的歌》 is now available."
   }
 ]

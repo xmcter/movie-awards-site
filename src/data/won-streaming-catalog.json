@@ -3259,7 +3259,8 @@
       "copyPending": [
         "title",
         "synopsis"
-      ]
+      ],
+      "poster": "/posters/35-days.jpg"
     },
     {
       "id": "just-picture-it",
@@ -3292,7 +3293,8 @@
       "copyPending": [
         "title",
         "synopsis"
-      ]
+      ],
+      "poster": "/posters/just-picture-it.jpg"
     },
     {
       "id": "love-is-a-dangerous-thing",
@@ -3325,7 +3327,8 @@
       "copyPending": [
         "title",
         "synopsis"
-      ]
+      ],
+      "poster": "/posters/love-is-a-dangerous-thing.jpg"
     }
   ],
   "ceremonies": []
